@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🚀 Start Frontend (Bun Dev)",
+      "type": "shell",
+      "command": "export PATH=\"$HOME/.bun/bin:$PATH\" && bun run dev",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "🦀 Start Rust Backend Engine",
+      "type": "shell",
+      "command": "cd backend && cargo run",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "🧪 Run Automated Tests (Bun Test)",
+      "type": "shell",
+      "command": "export PATH=\"$HOME/.bun/bin:$PATH\" && bun test",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}
