@@ -13,19 +13,42 @@ import {
   UserCheck,
   ChevronDown,
   RotateCcw,
+  Zap,
 } from 'lucide-react';
 import storageService from '../services/storageService';
 import { useToast } from '../context/ToastContext';
+import NeonLogo from './NeonLogo';
 
 export default function Navbar({ currentView, onNavigate }) {
   const { showToast } = useToast();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeRole, setActiveRole] = useState('Frontend Developer');
   const [roleDropdownOpen, setRoleDropdownOpen] = useState(false);
+  const [neonMode, setNeonMode] = useState(() => {
+    if (typeof localStorage !== 'undefined') {
+      return localStorage.getItem('apiforge_neon_mode') || 'low';
+    }
+    return 'low';
+  });
 
   useEffect(() => {
     setActiveRole(storageService.getActiveRole());
   }, []);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('data-neon', neonMode);
+      try {
+        localStorage.setItem('apiforge_neon_mode', neonMode);
+      } catch (e) {}
+    }
+  }, [neonMode]);
+
+  const cycleNeonMode = () => {
+    const next = neonMode === 'low' ? 'vivid' : neonMode === 'vivid' ? 'muted' : 'low';
+    setNeonMode(next);
+    showToast(`Neon Glow set to: ${next.toUpperCase()}`, 'info');
+  };
 
   const handleRoleSwitch = (newRole) => {
     storageService.setActiveRole(newRole);
@@ -65,27 +88,12 @@ export default function Navbar({ currentView, onNavigate }) {
     <header className="sticky top-0 z-50 bg-[#090A0F]/90 backdrop-blur-xl border-b border-[#1b202e]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         
-        {/* Brand */}
+        {/* Brand with Neon Feel Logo */}
         <div
           onClick={() => handleSelect('platform')}
-          className="flex items-center gap-3 cursor-pointer group"
+          className="cursor-pointer"
         >
-          <div className="w-8 h-8 rounded-lg bg-kiwi flex items-center justify-center font-extrabold text-black text-sm shadow-[0_0_15px_rgba(184,255,44,0.4)] group-hover:scale-105 transition-transform">
-            ⚡
-          </div>
-          <div className="flex flex-col">
-            <div className="flex items-center gap-2">
-              <span className="font-extrabold text-white text-base tracking-tight font-sans">
-                APIFORGE<span className="text-kiwi">PORTAL</span>
-              </span>
-              <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold rounded bg-kiwi/15 border border-kiwi/30 text-kiwi">
-                PRD v1.0
-              </span>
-            </div>
-            <span className="text-[10px] font-mono text-zinc-500 hidden sm:inline">
-              REST ➔ GraphQL Schema Transformer
-            </span>
-          </div>
+          <NeonLogo />
         </div>
 
         {/* Desktop Navigation Tabs */}
@@ -146,6 +154,20 @@ export default function Navbar({ currentView, onNavigate }) {
               </div>
             )}
           </div>
+
+          {/* Neon Feel Mode Selector (Vivid / Low / Muted) */}
+          <button
+            onClick={cycleNeonMode}
+            className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#141826] border border-[#273046] hover:border-kiwi/50 text-zinc-300 hover:text-white transition group"
+            title="Toggle Neon Feel: Low (subtle) / Vivid (high-glow) / Muted"
+          >
+            <Zap className={`w-3.5 h-3.5 transition-colors ${
+              neonMode === 'vivid' ? 'text-kiwi animate-pulse' : neonMode === 'low' ? 'text-amber-300' : 'text-zinc-500'
+            }`} />
+            <span className="text-[11px] text-zinc-400">
+              Neon: <span className="font-bold text-white capitalize">{neonMode}</span>
+            </span>
+          </button>
 
           {/* Quick Reset Demo Button (PRD Section 4) */}
           <button

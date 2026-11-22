@@ -53,6 +53,64 @@ body {
   box-shadow: 0 0 15px rgba(184, 255, 44, 0.15);
 }
 
+/* Neon Glow & Tube Aesthetics */
+.neon-glow-filter {
+  filter: drop-shadow(0 0 3px #B8FF2C) drop-shadow(0 0 10px rgba(184, 255, 44, 0.65));
+}
+
+.neon-text-glow {
+  text-shadow: 0 0 6px rgba(184, 255, 44, 0.7), 0 0 18px rgba(184, 255, 44, 0.35);
+}
+
+.neon-box-glow {
+  box-shadow: 0 0 12px rgba(184, 255, 44, 0.35), inset 0 0 8px rgba(184, 255, 44, 0.12);
+}
+
+/* Low Neon Mode: Softened, subtle, elegant glows */
+[data-neon="low"] .kiwi-glow,
+[data-neon="low"] .kiwi-glow-lg {
+  box-shadow: 0 0 12px rgba(184, 255, 44, 0.12) !important;
+}
+
+[data-neon="low"] .neon-glow-filter {
+  filter: drop-shadow(0 0 2px rgba(184, 255, 44, 0.4)) drop-shadow(0 0 5px rgba(184, 255, 44, 0.2)) !important;
+}
+
+[data-neon="low"] .neon-text-glow {
+  text-shadow: 0 0 4px rgba(184, 255, 44, 0.3) !important;
+}
+
+[data-neon="low"] .neon-box-glow {
+  box-shadow: 0 0 6px rgba(184, 255, 44, 0.12) !important;
+}
+
+/* Muted Mode */
+[data-neon="muted"] .neon-glow-filter {
+  filter: none !important;
+}
+[data-neon="muted"] .neon-text-glow {
+  text-shadow: none !important;
+}
+[data-neon="muted"] .kiwi-glow,
+[data-neon="muted"] .kiwi-glow-lg,
+[data-neon="muted"] .neon-box-glow {
+  box-shadow: none !important;
+}
+
+/* Animated Neon Breathing */
+@keyframes neon-breath {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px #B8FF2C) drop-shadow(0 0 8px rgba(184, 255, 44, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 5px #CDFF6A) drop-shadow(0 0 16px rgba(184, 255, 44, 0.85));
+  }
+}
+
+.animate-neon-pulse {
+  animation: neon-breath 3s ease-in-out infinite;
+}
+
 /* Grid Backdrop */
 .grid-backdrop {
   position: absolute;
