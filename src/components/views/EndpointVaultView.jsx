@@ -91,19 +91,19 @@ export default function EndpointVaultView({ onOpenPlayground, onOpenForge }) {
     showToast(`Schema for "${name}" copied to clipboard.`, 'success');
   };
 
-  // Export .graphql file (PRD FR-04)
-  const handleExportGraphql = (sdl, name) => {
+  // Export .graphql or .txt file (PRD Section 4 & FR-04)
+  const handleExportGraphql = (sdl, name, ext = 'graphql') => {
     const blob = new Blob([sdl], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     const safeName = (name || 'schema').toLowerCase().replace(/[^a-z0-9]/g, '_');
     link.href = url;
-    link.download = `${safeName}.graphql`;
+    link.download = `${safeName}.${ext}`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-    showToast(`Exported "${safeName}.graphql".`, 'success');
+    showToast(`Exported "${safeName}.${ext}".`, 'success');
   };
 
   // Reset to default sample data (PRD Section 4: Reset Portal & Saved Schemas)

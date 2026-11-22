@@ -240,4 +240,20 @@ export const setActiveRole = (role) => storageService.setActiveRole(role);
 export const getQueryHistory = () => storageService.getQueryHistory();
 export const saveQueryToHistory = (q, id) => storageService.saveQueryToHistory(q, id);
 
+/**
+ * PRD Section 9 Service Contract: saveEndpointSchema(endpointObj)
+ * Input: endpointObj
+ * Output: Saved Record
+ * Errors: ERR_STORAGE
+ */
+export function saveEndpointSchema(endpointObj) {
+  try {
+    return storageService.saveEndpoint(endpointObj);
+  } catch (err) {
+    const storageErr = new Error(err.message || 'Storage write failed');
+    storageErr.code = 'ERR_STORAGE';
+    throw storageErr;
+  }
+}
+
 export default storageService;

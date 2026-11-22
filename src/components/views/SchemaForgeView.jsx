@@ -454,8 +454,8 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
     setTimeout(() => setIsCopied(false), 2000);
   };
 
-  // Download .graphql file (PRD FR-04: One-click .graphql schema file download)
-  const handleDownloadSchema = () => {
+  // Download .graphql or .txt file (PRD Section 4 & FR-04)
+  const handleDownloadSchema = (ext = 'graphql') => {
     if (!synthesisResult?.sdl) {
       showToast('No schema generated to download.', 'warning');
       return;
@@ -466,13 +466,13 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
     const link = document.createElement('a');
     const safeName = (endpointName || 'schema').toLowerCase().replace(/[^a-z0-9]/g, '_');
     link.href = url;
-    link.download = `${safeName}.graphql`;
+    link.download = `${safeName}.${ext}`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    showToast(`Downloaded schema as "${safeName}.graphql".`, 'success');
+    showToast(`Downloaded schema as "${safeName}.${ext}".`, 'success');
   };
 
   // Save to Endpoint Vault (PRD FR-05)

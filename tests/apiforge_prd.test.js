@@ -1,5 +1,10 @@
 import { describe, it, expect, beforeEach } from 'bun:test';
-import { generateGraphQLSDL, parseJsonSafe } from '../src/services/schemaGenerator.js';
+import {
+  generateGraphQLSDL,
+  parseJsonSafe,
+  parseRestJson,
+  generateGraphQLSchema,
+} from '../src/services/schemaGenerator.js';
 import { executeMockQuery, parseQueryFields } from '../src/services/queryExecutor.js';
 import {
   getStoredEndpoints,
@@ -8,7 +13,8 @@ import {
   deleteEndpoint,
   resetToSampleData,
   getActiveRole,
-  setActiveRole
+  setActiveRole,
+  saveEndpointSchema,
 } from '../src/services/storageService.js';
 
 describe('APIForge PRD: FR-01 JSON Parsing & Validation', () => {
@@ -206,5 +212,46 @@ describe('APIForge PRD: FR-05 Storage Service & Vault Persistence', () => {
     expect(getActiveRole()).toBe('API Team Member');
     setActiveRole('Frontend Developer');
     expect(getActiveRole()).toBe('Frontend Developer');
+  });
+});
+
+describe('APIForge PRD: Section 9 API/Service Contract Specification', () => {
+  it('parseRestJson should return abstract type tree or throw ERR_INVALID_JSON', () => {
+    const tree = parseRestJson('{"status": "active", "code": 200}');
+    expect(tree.status).toBe('active');
+    expect(tree.code).toBe(200);
+
+    expect(() => parseRestJson('{ broken: json }')).toThrow();
+  });
+
+  it('generateGraphQLSchema should return GraphQL SDL string', () => {
+    const sdl = generateGraphQLSchema({ id: 101, username: 'alex' }, { rootTypeName: 'UserProfile' });
+    expect(sdl).toContain('type UserProfile');
+    expect(sdl).toContain('username: String');
+  });
+
+  it('executeMockQuery should execute query by endpointId directly', () => {
+    resetToSampleData();
+    const query = `
+      query {
+        id
+        username
+      }
+    `;
+    const res = executeMockQuery(query, 'ep_101');
+    expect(res.data).toBeDefined();
+    expect(res.data.id).toBe(101);
+    expect(res.data.username).toBe('dev_alex');
+  });
+
+  it('saveEndpointSchema should persist endpoint record', () => {
+    const saved = saveEndpointSchema({
+      name: 'Contract Test API',
+      url: 'https://api.contract.test',
+      sampleJson: '{"version": 1}',
+      schemaSDL: 'type Version { version: Int }',
+    });
+    expect(saved.id).toBeDefined();
+    expect(saved.name).toBe('Contract Test API');
   });
 });

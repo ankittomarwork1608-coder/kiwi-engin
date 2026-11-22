@@ -14,6 +14,9 @@ import {
   Database,
   History,
   BookOpen,
+  Activity,
+  BarChart3,
+  TrendingUp,
 } from 'lucide-react';
 import { executeMockQuery } from '../../services/queryExecutor';
 import storageService from '../../services/storageService';
@@ -32,6 +35,15 @@ export default function QueryPlaygroundView({ initialEndpointData }) {
   const [isExecuting, setIsExecuting] = useState(false);
   const [executionTime, setExecutionTime] = useState(null);
   const [httpStatus, setHttpStatus] = useState(200);
+
+  // PRD Section 5 Stretch: API Execution Latency & Request Volume Telemetry
+  const [telemetryList, setTelemetryList] = useState([
+    { id: 1, latency: 1.2, status: 200, time: '12:00:10' },
+    { id: 2, latency: 0.8, status: 200, time: '12:01:25' },
+    { id: 3, latency: 2.1, status: 200, time: '12:02:40' },
+    { id: 4, latency: 0.6, status: 200, time: '12:03:15' },
+    { id: 5, latency: 1.4, status: 200, time: '12:04:02' },
+  ]);
 
   // Copy state
   const [copiedQuery, setCopiedQuery] = useState(false);
@@ -165,6 +177,19 @@ export default function QueryPlaygroundView({ initialEndpointData }) {
       // Save to query history
       storageService.saveQueryToHistory(queryString, activeEndpoint.id);
       setHistoryList(storageService.getQueryHistory());
+
+      // PRD Section 5: Log telemetry for latency & volume chart
+      const runTime = res.executionTimeMs || 0.4;
+      const statusCode = res.errors && res.errors.length > 0 ? 400 : 200;
+      setTelemetryList((prev) => [
+        ...prev.slice(-14),
+        {
+          id: Date.now(),
+          latency: runTime,
+          status: statusCode,
+          time: new Date().toLocaleTimeString(),
+        },
+      ]);
 
       if (res.errors && res.errors.length > 0) {
         showToast(res.errors[0].message, 'error');
@@ -432,6 +457,99 @@ export default function QueryPlaygroundView({ initialEndpointData }) {
               <span>Latency: {executionTime !== null ? `${executionTime}ms` : '--'}</span>
             </span>
             <span className="text-zinc-500">Live GraphQL Validation</span>
+          </div>
+        </div>
+      </div>
+
+      {/* PRD Section 5 Stretch: API Query Execution Latency & Volume Telemetry */}
+      <div className="mt-8 rounded-xl border border-[#1f2433] bg-[#0c0e16] p-5 shadow-2xl">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#1f2433] gap-3">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-kiwi/10 border border-kiwi/30 flex items-center justify-center text-kiwi">
+              <Activity className="w-4 h-4" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h3 className="text-sm font-bold text-white">Execution Latency &amp; Request Volume</h3>
+                <span className="px-1.5 py-0.5 text-[9px] font-mono bg-kiwi/10 text-kiwi border border-kiwi/30 rounded">
+                  PRD Section 5 Stretch
+                </span>
+              </div>
+              <p className="text-xs text-zinc-400">
+                Live micro-telemetry tracking GraphQL mock query performance and volume.
+              </p>
+            </div>
+          </div>
+
+          {/* Quick Metrics */}
+          <div className="flex items-center gap-3 font-mono text-xs">
+            <div className="px-3 py-1.5 rounded-lg bg-[#111420] border border-[#1f2433]">
+              <span className="text-zinc-500 block text-[10px]">TOTAL RUNS</span>
+              <span className="text-white font-bold text-sm">{telemetryList.length}</span>
+            </div>
+            <div className="px-3 py-1.5 rounded-lg bg-[#111420] border border-[#1f2433]">
+              <span className="text-zinc-500 block text-[10px]">AVG LATENCY</span>
+              <span className="text-kiwi font-bold text-sm">
+                {(telemetryList.reduce((acc, t) => acc + t.latency, 0) / (telemetryList.length || 1)).toFixed(2)}ms
+              </span>
+            </div>
+            <div className="px-3 py-1.5 rounded-lg bg-[#111420] border border-[#1f2433]">
+              <span className="text-zinc-500 block text-[10px]">SUCCESS RATE</span>
+              <span className="text-emerald-400 font-bold text-sm">
+                {Math.round(
+                  (telemetryList.filter((t) => t.status === 200).length / (telemetryList.length || 1)) * 100
+                )}%
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Telemetry Visualizer Bar Chart */}
+        <div className="mt-4 pt-2">
+          <div className="h-32 w-full flex items-end gap-2 px-2 pb-2 bg-[#07080e] rounded-lg border border-[#171b26] relative">
+            {/* Background Grid Lines */}
+            <div className="absolute inset-0 flex flex-col justify-between p-2 pointer-events-none opacity-20">
+              <div className="border-b border-dashed border-zinc-600 w-full" />
+              <div className="border-b border-dashed border-zinc-600 w-full" />
+              <div className="border-b border-dashed border-zinc-600 w-full" />
+            </div>
+
+            {telemetryList.map((item, idx) => {
+              const maxLatency = Math.max(...telemetryList.map((t) => t.latency), 3);
+              const heightPct = Math.max((item.latency / maxLatency) * 100, 12);
+              const isOk = item.status === 200;
+
+              return (
+                <div
+                  key={item.id || idx}
+                  className="flex-1 flex flex-col items-center justify-end h-full group relative z-10"
+                >
+                  {/* Tooltip on Hover */}
+                  <div className="absolute -top-10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none bg-[#111420] border border-[#262f44] text-[10px] font-mono text-zinc-200 px-2 py-1 rounded shadow-xl whitespace-nowrap z-20">
+                    <div>{item.latency}ms ({item.status})</div>
+                    <div className="text-zinc-500 text-[9px]">{item.time}</div>
+                  </div>
+
+                  {/* Latency Bar */}
+                  <div
+                    style={{ height: `${heightPct}%` }}
+                    className={`w-full rounded-t transition-all duration-300 ${
+                      isOk
+                        ? 'bg-kiwi/70 group-hover:bg-kiwi group-hover:shadow-[0_0_12px_rgba(184,255,44,0.6)]'
+                        : 'bg-rose-500/70 group-hover:bg-rose-400 group-hover:shadow-[0_0_12px_rgba(244,63,94,0.6)]'
+                    }`}
+                  />
+                  <span className="text-[9px] font-mono text-zinc-500 mt-1 truncate max-w-full">
+                    {item.latency}ms
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          <div className="flex justify-between items-center text-[10px] font-mono text-zinc-500 mt-2 px-1">
+            <span>← Earlier queries</span>
+            <span>Real-Time Execution Latency (ms)</span>
+            <span>Most recent →</span>
           </div>
         </div>
       </div>
