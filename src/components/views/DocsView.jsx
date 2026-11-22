@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BookOpen, Terminal, Code, Settings, Container, Search } from 'lucide-react';
 
 const DOC_TOPICS = [
+  { id: 'apiforge_prd', label: '★ APIForge Portal PRD Spec', icon: BookOpen },
   { id: 'quickstart', label: '1. Quickstart Guide', icon: Terminal },
   { id: 'installation', label: '2. Installation via Bun / NPM', icon: Code },
   { id: 'config', label: '3. kiwi.config.ts Specification', icon: Settings },
@@ -63,6 +64,68 @@ export default function DocsView() {
 
         {/* Content Area */}
         <div className="rounded-xl border border-[#1f2433] bg-[#0c0e16] p-6 sm:p-8 space-y-6">
+          {activeTopic === 'apiforge_prd' && (
+            <div className="space-y-6">
+              <div>
+                <span className="px-2 py-0.5 text-[10px] font-mono bg-kiwi/10 text-kiwi border border-kiwi/20 rounded">
+                  PRD Track: PST_PD_175
+                </span>
+                <h2 className="text-2xl font-bold text-white mt-2">APIForge Portal: REST-to-GraphQL SDL &amp; Mock Playground</h2>
+                <p className="text-sm text-zinc-400 mt-1">
+                  Product Requirements Document (PRD) specification, functional requirements, and verification criteria.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="p-4 rounded-lg bg-[#07080d] border border-[#1f2433]">
+                  <div className="text-xs font-bold text-white mb-2 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-kiwi"></span>
+                    FR-01: JSON Ingestion &amp; Validation
+                  </div>
+                  <p className="text-xs text-zinc-400">
+                    Accept raw REST payloads via paste, file upload (.json), or live endpoint URL. Validate JSON with syntax checks: <code className="text-amber-300">"Invalid JSON format. Check syntax for missing quotes or commas."</code>
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-lg bg-[#07080d] border border-[#1f2433]">
+                  <div className="text-xs font-bold text-white mb-2 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-kiwi"></span>
+                    FR-02: Type Deduction &amp; SDL Generation
+                  </div>
+                  <p className="text-xs text-zinc-400">
+                    Infers String, Int, Float, Boolean, ID, custom object types, and lists. Empty arrays default to <code className="text-amber-300">[String]</code> with <code className="text-amber-300"># Review type</code> notation. Handles nulls and recursion depth up to 5.
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-lg bg-[#07080d] border border-[#1f2433]">
+                  <div className="text-xs font-bold text-white mb-2 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-kiwi"></span>
+                    FR-03: Interactive Mock Playground
+                  </div>
+                  <p className="text-xs text-zinc-400">
+                    Runs client-side mock query execution against active JSON data. Validates requested query fields against the generated schema and flags <code className="text-rose-400">"Cannot query field 'X' on type 'Y'."</code>
+                  </p>
+                </div>
+
+                <div className="p-4 rounded-lg bg-[#07080d] border border-[#1f2433]">
+                  <div className="text-xs font-bold text-white mb-2 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-kiwi"></span>
+                    FR-05: Endpoint Vault &amp; Persistence
+                  </div>
+                  <p className="text-xs text-zinc-400">
+                    Persists schemas and endpoints in <code className="text-kiwi">localStorage</code> under <code className="text-kiwi">apiforge_endpoint_vault</code>. Supports inline renaming, export (.graphql), copy SDL, delete, and demo data reset.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-4 rounded-lg bg-[#07080d] border border-kiwi/20">
+                <div className="text-xs font-bold text-kiwi mb-1">Active Demo Roles</div>
+                <p className="text-xs text-zinc-300">
+                  Switch between <strong>Frontend Developer</strong> (quick schema inspection, copy SDL, mock queries) and <strong>API Team Member</strong> (deep directives, Apollo Federation, field annotation, batching) via the top navigation bar.
+                </p>
+              </div>
+            </div>
+          )}
           {activeTopic === 'quickstart' && (
             <div className="space-y-4">
               <h2 className="text-2xl font-bold text-white">Quickstart: From Zero to GraphQL in 60s</h2>

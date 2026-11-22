@@ -1,16 +1,47 @@
-import React, { useState } from 'react';
-import { Terminal, Shield, BookOpen, Layers, Play, Cpu, Menu, X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import {
+  Terminal,
+  Shield,
+  BookOpen,
+  Layers,
+  Play,
+  Cpu,
+  Menu,
+  X,
+  Database,
+  Sparkles,
+  UserCheck,
+  ChevronDown,
+  RotateCcw,
+} from 'lucide-react';
+import storageService from '../services/storageService';
+import { useToast } from '../context/ToastContext';
 
 export default function Navbar({ currentView, onNavigate }) {
+  const { showToast } = useToast();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeRole, setActiveRole] = useState('Frontend Developer');
+  const [roleDropdownOpen, setRoleDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    setActiveRole(storageService.getActiveRole());
+  }, []);
+
+  const handleRoleSwitch = (newRole) => {
+    storageService.setActiveRole(newRole);
+    setActiveRole(newRole);
+    setRoleDropdownOpen(false);
+    showToast(`Switched active demo role to: ${newRole}`, 'info');
+  };
 
   const navItems = [
     { id: 'platform', label: 'Platform', icon: Cpu },
-    { id: 'playground', label: 'Workbench', icon: Play },
+    { id: 'forge', label: 'Schema Forge', icon: Sparkles },
+    { id: 'playground', label: 'Query Playground', icon: Play },
+    { id: 'vault', label: 'Endpoint Vault', icon: Database },
     { id: 'architecture', label: 'Architecture', icon: Layers },
-    { id: 'functions', label: 'Functions', icon: Terminal },
-    { id: 'docs', label: 'Docs', icon: BookOpen },
     { id: 'auth', label: 'Security & Auth', icon: Shield },
+    { id: 'docs', label: 'Docs', icon: BookOpen },
   ];
 
   const handleSelect = (id) => {
@@ -18,35 +49,47 @@ export default function Navbar({ currentView, onNavigate }) {
     setMobileMenuOpen(false);
   };
 
+  const handleResetPortal = () => {
+    if (window.confirm('Reset all saved schemas back to initial sample-data.json?')) {
+      storageService.resetToSampleData();
+      showToast('APIForge Portal reset to initial sample data.', 'success');
+      // Trigger view refresh if on vault
+      if (currentView === 'vault') {
+        onNavigate('platform');
+        setTimeout(() => onNavigate('vault'), 50);
+      }
+    }
+  };
+
   return (
-    <header className="sticky top-0 z-50 bg-[#090A0F]/85 backdrop-blur-xl border-b border-[#1b202e]">
+    <header className="sticky top-0 z-50 bg-[#090A0F]/90 backdrop-blur-xl border-b border-[#1b202e]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         
         {/* Brand */}
-        <div 
+        <div
           onClick={() => handleSelect('platform')}
           className="flex items-center gap-3 cursor-pointer group"
         >
           <div className="w-8 h-8 rounded-lg bg-kiwi flex items-center justify-center font-extrabold text-black text-sm shadow-[0_0_15px_rgba(184,255,44,0.4)] group-hover:scale-105 transition-transform">
-            🥝
+            ⚡
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
               <span className="font-extrabold text-white text-base tracking-tight font-sans">
-                KIWI<span className="text-kiwi">HQ</span>
+                APIFORGE<span className="text-kiwi">PORTAL</span>
               </span>
-              <span className="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded bg-kiwi/15 border border-kiwi/30 text-kiwi">
-                v2.4
+              <span className="px-1.5 py-0.5 text-[9px] font-mono font-bold rounded bg-kiwi/15 border border-kiwi/30 text-kiwi">
+                PRD v1.0
               </span>
             </div>
             <span className="text-[10px] font-mono text-zinc-500 hidden sm:inline">
-              REST ➔ GraphQL Compiler
+              REST ➔ GraphQL Schema Transformer
             </span>
           </div>
         </div>
 
-        {/* Desktop Navigation Pill Tabs */}
-        <nav className="hidden md:flex items-center gap-1 bg-[#0e111a] p-1 rounded-xl border border-[#1f2433]">
+        {/* Desktop Navigation Tabs */}
+        <nav className="hidden lg:flex items-center gap-1 bg-[#0e111a] p-1 rounded-xl border border-[#1f2433]">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = currentView === item.id;
@@ -67,28 +110,66 @@ export default function Navbar({ currentView, onNavigate }) {
           })}
         </nav>
 
-        {/* Right Action Buttons */}
+        {/* Right Section: Role Switcher & Action Buttons */}
         <div className="flex items-center gap-2.5">
+          {/* Demo Role Selector (PRD Section 4) */}
+          <div className="relative hidden sm:block">
+            <button
+              onClick={() => setRoleDropdownOpen(!roleDropdownOpen)}
+              className="px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#141826] border border-[#273046] text-zinc-300 hover:text-white flex items-center gap-1.5 transition"
+              title="Select Active Role (Demo Sign-In)"
+            >
+              <UserCheck className="w-3.5 h-3.5 text-kiwi" />
+              <span className="text-[11px] font-bold text-white truncate max-w-[120px]">{activeRole}</span>
+              <ChevronDown className="w-3 h-3 text-zinc-500" />
+            </button>
+
+            {roleDropdownOpen && (
+              <div className="absolute right-0 mt-2 w-48 bg-[#0e111a] border border-[#273046] rounded-xl shadow-2xl z-50 p-1.5 font-mono text-xs">
+                <span className="text-[10px] text-zinc-500 uppercase tracking-wider px-2.5 py-1 block">
+                  Select Active Demo Role
+                </span>
+                {['Frontend Developer', 'API Team Member'].map((role) => (
+                  <button
+                    key={role}
+                    onClick={() => handleRoleSwitch(role)}
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition flex items-center justify-between ${
+                      activeRole === role
+                        ? 'bg-kiwi/10 text-kiwi font-bold'
+                        : 'text-zinc-300 hover:bg-[#181d2c] hover:text-white'
+                    }`}
+                  >
+                    <span>{role}</span>
+                    {activeRole === role && <span className="w-1.5 h-1.5 rounded-full bg-kiwi" />}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Quick Reset Demo Button (PRD Section 4) */}
           <button
-            onClick={() => handleSelect('auth')}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-[#141826] border border-kiwi/30 text-kiwi hover:bg-kiwi hover:text-black transition-all"
+            onClick={handleResetPortal}
+            className="hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-mono text-zinc-400 hover:text-rose-400 bg-[#121520] border border-[#22283a] hover:border-rose-500/40 transition"
+            title="Reset Portal & Saved Schemas"
           >
-            <Shield className="w-3.5 h-3.5" />
-            <span>3-Step Verify</span>
+            <RotateCcw className="w-3 h-3" />
+            <span>Reset</span>
           </button>
 
+          {/* Launch Studio Button */}
           <button
-            onClick={() => handleSelect('playground')}
+            onClick={() => handleSelect('forge')}
             className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-kiwi text-black hover:bg-kiwi-bright transition shadow-[0_0_15px_rgba(184,255,44,0.25)] flex items-center gap-1.5"
           >
-            <span>Launch Studio</span>
+            <span>Schema Forge</span>
             <span className="text-black font-mono">→</span>
           </button>
 
           {/* Mobile Hamburger Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-zinc-400 hover:text-white rounded-lg bg-[#141826] border border-[#22283a]"
+            className="lg:hidden p-2 text-zinc-400 hover:text-white rounded-lg bg-[#141826] border border-[#22283a]"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -97,7 +178,25 @@ export default function Navbar({ currentView, onNavigate }) {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0c0e16] border-b border-[#1f2433] px-4 py-3 space-y-1">
+        <div className="lg:hidden bg-[#0c0e16] border-b border-[#1f2433] px-4 py-3 space-y-1">
+          {/* Role selector in mobile */}
+          <div className="pb-2 mb-2 border-b border-[#1f2433] flex items-center justify-between text-xs font-mono">
+            <span className="text-zinc-400">Active Role:</span>
+            <div className="flex gap-1">
+              {['Frontend Developer', 'API Team Member'].map((role) => (
+                <button
+                  key={role}
+                  onClick={() => handleRoleSwitch(role)}
+                  className={`px-2 py-0.5 rounded text-[10px] ${
+                    activeRole === role ? 'bg-kiwi text-black font-bold' : 'text-zinc-400 bg-[#141826]'
+                  }`}
+                >
+                  {role.split(' ')[0]}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = currentView === item.id;
@@ -116,6 +215,16 @@ export default function Navbar({ currentView, onNavigate }) {
               </button>
             );
           })}
+
+          <div className="pt-2 border-t border-[#1f2433]">
+            <button
+              onClick={handleResetPortal}
+              className="w-full text-left px-3 py-2 text-xs font-mono text-rose-400 hover:bg-rose-500/10 rounded-lg flex items-center gap-2"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Reset Portal & Saved Schemas</span>
+            </button>
+          </div>
         </div>
       )}
     </header>

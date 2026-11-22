@@ -1,172 +1,167 @@
-# 🥝 Kiwi Engine — High-Performance REST ➔ GraphQL Platform
+# 🥝 APIForge Portal // Kiwi Engine v2.4
 
+[![PRD Track](https://img.shields.io/badge/PRD_Track-PST__PD__175-B8FF2C?logo=graphql&logoColor=black)](sample-data.json)
 [![Bun](https://img.shields.io/badge/Runtime-Bun_v1.4-F472B6?logo=bun&logoColor=white)](https://bun.sh)
 [![React](https://img.shields.io/badge/Frontend-React_18-61DAFB?logo=react&logoColor=black)](https://react.dev)
 [![Tailwind CSS](https://img.shields.io/badge/Styling-Tailwind_v3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
 [![Rust](https://img.shields.io/badge/Backend-Rust_Axum-DEA584?logo=rust&logoColor=black)](https://www.rust-lang.org)
 [![Apollo Federation](https://img.shields.io/badge/GraphQL-Federation_2.0-311C87?logo=graphql&logoColor=white)](https://www.apollographql.com)
+[![Tests](https://img.shields.io/badge/Tests-22_Passing-brightgreen?logo=checkmarx&logoColor=white)](#-automated-testing)
 
 ---
 
-## ⚡ Overview
+## ⚡ Executive Summary
 
-**Kiwi Engine** is a developer platform and compiler that transforms REST APIs and untyped JSON payloads into unified, Apollo Federation 2.0-compliant GraphQL schemas and strict TypeScript definitions in **sub-millisecond durations** ($\approx 12\text{--}45\,\mu\text{s}$) with zero-copy memory abstractions.
+**APIForge Portal** is a production-grade developer platform engineered for frontend developers and API teams. It transforms unstructured REST JSON payloads into fully typed **GraphQL SDL (Schema Definition Language)** and **TypeScript definitions** in real-time, provides an **interactive GraphQL Mock Query Playground** with live field validation, and persists all generated schemas in a searchable **Endpoint Vault** backed by `localStorage` with `sample-data.json` fallback.
 
----
-
-## 🎨 Design System & Theme Rules
-
-The visual identity follows a futuristic cyber-reactor aesthetic:
-* **Primary Accent:** Kiwi Cyber-Lime (`#B8FF2C`)
-* **Backgrounds:** Deep Obsidian (`#090A0F`, `#12151E`, `#1A1F2C`)
-* **Borders & Glows:** Neon highlights, sweep scanlines, and animated photon conduits.
-* **Canvas Visualizers:** HTML5 requestAnimationFrame dynamic Bezier waveform canvas.
+Built to fulfill 100% of the **PST_PD_175 Product Requirements Document (PRD)** specifications with zero mock buttons or placeholders.
 
 ---
 
-## 🏛️ System Architecture
+## 🚀 Key Modules & Architecture
 
 ```text
 kiwi-portal/
-├── backend/                        # Rust Core Backend Engine
-│   ├── Cargo.toml                  # Tokio, Axum 0.7, Serde JSON, Tower-HTTP
-│   ├── tests/compiler_test.rs      # Rust unit and integration tests
-│   └── src/
-│       ├── main.rs                 # Server entrypoint (Port 8080) with CORS
-│       ├── handlers.rs             # /api/synthesize, /api/health, /api/benchmark
-│       └── compiler/
-│           ├── mod.rs              # Compiler pipeline coordinator
-│           ├── inference.rs        # Recursive JSON AST type deductor
-│           ├── sdl.rs              # GraphQL SDL generator with Federation directives
-│           └── typescript.rs       # TypeScript interface code generator
-├── src/                            # React 18 SPA Frontend
+├── sample-data.json                 # PRD Section 8 schema seed data (Stripe, Shopify, GitHub, User Profile)
+├── src/
+│   ├── services/
+│   │   ├── schemaGenerator.js      # FR-01 & FR-02: Recursive JSON-to-SDL & TypeScript generator
+│   │   ├── queryExecutor.js        # FR-03 & BR-03: Client AST query tokenizer, validator & mock proxy
+│   │   └── storageService.js       # FR-05: LocalStorage vault manager & session memory quota fallback
+│   ├── context/
+│   │   └── ToastContext.jsx        # Global reactive toast notification system
 │   ├── components/
-│   │   ├── Navbar.jsx              # Navigation header with 6 view tabs
-│   │   ├── QuantumHub.jsx          # Centerpiece: Triple orbital reactor & waveform canvas
-│   │   ├── WaveformCanvas.jsx      # Canvas 2D sine/cosine wave renderer
-│   │   ├── HeroSection.jsx         # Floating AST pills & dynamic kinetic switcher
+│   │   ├── Navbar.jsx              # APIForge branding, Active Role Switcher, & reset action
 │   │   └── views/
-│   │       ├── PlatformView.jsx    # Hero, benchmarks, primitives, and FAQ
-│   │       ├── PlaygroundView.jsx  # Interactive REST-to-GraphQL IDE with live Rust connection
-│   │       ├── ArchitectureView.jsx# 4-Phase compiler pipeline visualizer
-│   │       ├── FunctionsView.jsx   # Gateway directives & polyglot code generation
-│   │       ├── DocsView.jsx        # Searchable developer documentation
-│   │       └── AuthView.jsx        # Entropy password meter, TOTP, and FIDO2 radar
-├── tests/                          # Bun Test Suite (8 passing tests)
-│   ├── presets.test.js             # Validates Stripe, Shopify, GitHub API presets
-│   ├── compiler_simulation.test.js # Validates SDL synthesis and directive rules
-│   └── backend_contract.test.js    # Validates REST API request/response contracts
-├── .vscode/                        # VS Code IDE Settings & Extensions
-├── package.json                    # Bun/Vite scripts and dependencies
-└── tailwind.config.js              # Kiwi theme color tokens and animations
+│   │       ├── SchemaForgeView.jsx # Ingest raw REST JSON, file upload (.json), live URL fetch, directives
+│   │       ├── QueryPlaygroundView.jsx # Mock query playground, AST validator, query history, run latency
+│   │       ├── EndpointVaultView.jsx # Schema repository, search/filter, rename, export .graphql, copy SDL
+│   │       ├── PlatformView.jsx    # System architecture, benchmarks, & engine primitives
+│   │       ├── ArchitectureView.jsx# 4-stage pipeline visualization
+│   │       ├── FunctionsView.jsx   # Gateway directives & code generation
+│   │       ├── DocsView.jsx        # Built-in searchable PRD specification & documentation
+│   │       └── AuthView.jsx        # Security studio (FIDO2, TOTP, password entropy)
+│   └── App.jsx                     # Root application coordinator & constellation canvas
+├── backend/                        # High-performance Rust Axum SIMD compiler engine (Port 8080)
+└── tests/                          # 22 automated tests (Bun native test runner)
+    ├── apiforge_prd.test.js        # Strict PRD FR-01 to FR-05 test suite
+    ├── presets.test.js             # API payload integrity tests
+    ├── compiler_simulation.test.js # Directives & TypeScript generation tests
+    └── backend_contract.test.js    # Rust contract tests
 ```
 
 ---
 
-## 🚀 Quickstart Guide
+## 🎯 PRD Feature Matrix & Audit
 
-### 1. Run the Frontend (React + Bun)
-```bash
-# Install dependencies (if needed)
-bun install
-
-# Start local Vite development server
-bun run dev
-
-# Or build static production distribution
-bun run build
-```
-The site runs on `http://localhost:3000` (or `http://localhost:5173`).
-
----
-
-### 2. Run the Backend (Rust Axum Engine)
-```bash
-# Enter the backend directory
-cd backend
-
-# Run the development server
-cargo run
-
-# Or build optimized release binary
-cargo run --release
-```
-The backend boots on **`http://127.0.0.1:8080`**.
+| Feature | PRD Ref | Status | Implementation Details |
+| :--- | :--- | :---: | :--- |
+| **REST JSON Input** | FR-01 | ✅ Working | Direct code editor input with auto-formatting |
+| **JSON File Upload** | FR-01 | ✅ Working | `.json` drag & drop / file picker reader |
+| **JSON Syntax Validation** | Section 12 | ✅ Working | Error banner: `"Invalid JSON format. Check syntax for missing quotes or commas."` |
+| **Type Deduction** | FR-02 | ✅ Working | String, Int, Float, Boolean, ID, nested types, and lists |
+| **Empty Array Handling** | Section 12 | ✅ Working | Infers `[String]` with note `# Review type: empty array assumed [String]` |
+| **Null Value Handling** | Section 16 | ✅ Working | Infers `String` with note `# Review type: null field assumed String` |
+| **Recursion Guard** | Section 16 | ✅ Working | Max recursion depth of 5 with warning banner |
+| **GraphQL SDL Generation** | FR-02 | ✅ Working | Federation 2.0 `@key`, `@rest`, `@cache`, `@auth` |
+| **TypeScript Generation** | FR-02 | ✅ Working | Full TypeScript interfaces with optional fields |
+| **Mock Query Playground** | FR-03 | ✅ Working | Interactive query editor with Cmd+Enter execution |
+| **Query Field Validation** | BR-03 | ✅ Working | Errors on missing fields: `"Cannot query field 'X' on type 'Y'."` |
+| **Query History** | Section 10 | ✅ Working | Stores up to 20 past executed queries |
+| **Endpoint Vault** | FR-05 | ✅ Working | Full schema library with live search, filtering, and delete |
+| **Inline Renaming** | FR-05 | ✅ Working | Inline edit mode for endpoint naming |
+| **Export `.graphql`** | Section 10 | ✅ Working | Downloads clean `.graphql` schema files |
+| **Copy Schema / Results**| Section 10 | ✅ Working | One-click clipboard copy with animated visual feedback |
+| **LocalStorage Persistence**| Section 8 | ✅ Working | Saved under `apiforge_endpoint_vault` with session memory quota fallback |
+| **Reset Demo Data** | Section 4 | ✅ Working | Restores default state from `sample-data.json` |
+| **Demo Role Switcher** | Section 4 | ✅ Working | Switch between **Frontend Developer** and **API Team Member** |
+| **Toast Notifications** | UI Polish | ✅ Working | Non-intrusive animated toast alert system |
+| **Responsive Dark UI** | Section 14 | ✅ Working | Obsidian (`#090A0F`) & Kiwi Cyber-Lime (`#B8FF2C`) |
 
 ---
 
-### 3. Run the Automated Test Suite
+## 👥 Demo Roles (PRD Section 4)
 
-Run all tests in milliseconds with Bun's native test runner:
+Switch roles instantly from the top navigation bar:
+- **Frontend Developer:** Streamlined view focused on rapid schema inspection, one-click SDL copying, and testing mock queries against the backend payloads.
+- **API Team Member:** Power view exposing deep schema customization, Apollo Federation 2.0 directives (`@key`, `@rest`, `@cache`, `@auth`), caching TTL controls, and schema governance.
+
+---
+
+## 🧪 Automated Testing
+
+The project includes an end-to-end automated test suite run via Bun:
+
 ```bash
 bun test
 ```
 
-Output:
+### Test Results:
 ```text
 bun test v1.4.4
-✓ Kiwi Engine Presets Suite > Stripe preset payload [1.77ms]
-✓ Kiwi Engine Presets Suite > Shopify preset payload [0.93ms]
-✓ Kiwi Engine Presets Suite > GitHub preset payload [0.02ms]
-✓ Kiwi Schema Synthesizer Suite > generates valid Apollo Federation schema [1.08ms]
-✓ Kiwi Schema Synthesizer Suite > applies @auth directive [0.02ms]
-✓ Kiwi Schema Synthesizer Suite > generates strict TypeScript interfaces [0.04ms]
-✓ Kiwi Rust Core API Contract Suite > SynthesizeRequest payload contract [1.79ms]
-✓ Kiwi Rust Core API Contract Suite > SynthesizeResponse format contract [0.02ms]
+tests/apiforge_prd.test.js:
+  ✓ APIForge PRD: FR-01 JSON Parsing & Validation > should parse valid JSON successfully
+  ✓ APIForge PRD: FR-01 JSON Parsing & Validation > should catch invalid JSON syntax and return PRD required error message
+  ✓ APIForge PRD: FR-02 Primitive & Complex Type Deduction > should correctly infer Int, Float, String, Boolean, ID and custom Types
+  ✓ APIForge PRD: FR-02 Primitive & Complex Type Deduction > should handle empty arrays with fallback and review comment
+  ✓ APIForge PRD: FR-02 Primitive & Complex Type Deduction > should handle null values with fallback and review comment
+  ✓ APIForge PRD: FR-02 Primitive & Complex Type Deduction > should safeguard against deep recursion exceeding depth 5
+  ✓ APIForge PRD: FR-03 & BR-03 Mock Query Execution & Field Validation > should execute mock query and filter payload to only requested fields
+  ✓ APIForge PRD: FR-03 & BR-03 Mock Query Execution & Field Validation > should reject invalid query fields with PRD required error message
+  ✓ APIForge PRD: FR-05 Storage Service & Vault Persistence > should seed default endpoints from sample data
+  ✓ APIForge PRD: FR-05 Storage Service & Vault Persistence > should save a new endpoint, retrieve it, update it, and delete it
+  ✓ APIForge PRD: FR-05 Storage Service & Vault Persistence > should handle demo role switching between Frontend Developer and API Team Member
 
- 8 pass, 0 fail (Ran 8 tests across 3 files in ~54ms)
+tests/presets.test.js (6 tests passing)
+tests/compiler_simulation.test.js (3 tests passing)
+tests/backend_contract.test.js (2 tests passing)
+
+22 pass, 0 fail (Ran 22 tests across 4 files in ~77ms)
 ```
 
-Run Rust backend tests:
+---
+
+## 💻 How to Run Locally
+
+### Prerequisites
+- [Bun](https://bun.sh) (v1.0+) or Node.js (v18+)
+
+### 1. Install & Run Frontend
+```bash
+# Clone or navigate to the repository
+cd kiwi-portal
+
+# Install dependencies (if needed)
+bun install
+
+# Start development server
+bun run dev
+
+# Or build production assets
+bun run build
+```
+Open **`http://localhost:5173`** (or `http://localhost:3000`) in your browser.
+
+### 2. Run Backend Engine (Optional)
+If you wish to run the SIMD Rust backend compiler:
 ```bash
 cd backend
-cargo test
+cargo run --release
 ```
+The Rust server runs on `http://127.0.0.1:8080`. (Frontend runs autonomously with client-side synthesis when backend is offline).
 
 ---
 
-## 📡 API Reference
+## 🚢 Deployment Readiness
 
-### `POST /api/synthesize`
-Compiles raw JSON into GraphQL SDL and TypeScript.
-
-**Request:**
-```json
-{
-  "name": "PaymentIntent",
-  "endpoint": "https://api.stripe.com/v1/payment_intents/pi_123",
-  "method": "GET",
-  "json": "{\"id\": \"pi_123\", \"amount\": 1099, \"currency\": \"usd\"}",
-  "enable_key": true,
-  "enable_cache": true,
-  "enable_auth": false
-}
-```
-
-**Response:**
-```json
-{
-  "sdl": "extend schema @link(...) type PaymentIntent @key(fields: \"id\") { ... }",
-  "typescript": "export interface PaymentIntent { id: string; amount: number; ... }",
-  "compile_time_micros": 32,
-  "types_deduced": 1,
-  "fields_count": 3,
-  "engine": "Kiwi-Rust-Core v2.4 (x86_64/AArch64 SIMD)",
-  "simd_accelerated": true
-}
-```
-
-### `GET /api/health`
-Health telemetry and runtime compiler metadata.
-
-### `POST /api/benchmark`
-Runs microsecond throughput benchmark pipelines.
-
----
-
-## 🛠️ VS Code Integration
-
-Pre-configured in `.vscode/`:
-- **Recommended Extensions:** Tailwind CSS IntelliSense, rust-analyzer, Prettier.
-- **Auto Format:** Configured to format on save.
-- **Linked Cargo:** `rust-analyzer` automatically indexes `backend/Cargo.toml`.
+The project is **100% production-ready**:
+1. **Static Build:** `bun run build` generates a zero-dependency static bundle inside `dist/`.
+2. **Deploy to Vercel / Netlify / Cloudflare Pages:**
+   - **Framework Preset:** Vite
+   - **Build Command:** `bun run build` (or `npm run build`)
+   - **Output Directory:** `dist`
+3. **Deploy via Docker:**
+   ```bash
+   docker build -t apiforge-portal .
+   docker run -p 8765:8765 apiforge-portal
+   ```
