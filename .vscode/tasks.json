@@ -34,6 +34,17 @@
         "reveal": "always",
         "panel": "shared"
       }
+    },
+    {
+      "label": "⚡ Push to GitHub (kiwi-engin)",
+      "type": "shell",
+      "command": "./push_to_github.sh",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      }
     }
   ]
 }
