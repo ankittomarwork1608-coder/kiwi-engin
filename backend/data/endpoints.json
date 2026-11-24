@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ep_101",
+    "name": "User Profile Endpoint",
+    "restUrl": "https://api.example.com/v1/users/1",
+    "sampleJson": "{\n  \"id\": 101,\n  \"username\": \"dev_alex\",\n  \"isActive\": true,\n  \"email\": \"alex@apiforge.dev\",\n  \"role\": \"senior_architect\"\n}",
+    "generatedSdl": "type UserProfile {\n  id: Int!\n  username: String!\n  isActive: Boolean!\n  email: String!\n  role: String!\n}\n\ntype Query {\n  userProfile(id: ID!): UserProfile\n}",
+    "createdAt": "2026-10-30T10:30:00Z"
+  },
+  {
+    "id": "ep_102",
+    "name": "Stripe Payment Intent",
+    "restUrl": "https://api.stripe.com/v1/payment_intents/pi_3MtwBw",
+    "sampleJson": "{\n  \"id\": \"pi_3MtwBwLkdIwHu7ix\",\n  \"amount\": 10999,\n  \"currency\": \"usd\",\n  \"status\": \"succeeded\",\n  \"created\": 1698242000,\n  \"customer\": {\n    \"id\": \"cus_NjhKqW2L3489aK\",\n    \"email\": \"sarah@cyberdyne.org\",\n    \"delinquent\": false\n  },\n  \"payment_method\": {\n    \"type\": \"card\",\n    \"card\": {\n      \"brand\": \"visa\",\n      \"last4\": \"4242\"\n    }\n  }\n}",
+    "generatedSdl": "type Customer {\n  id: ID!\n  email: String!\n  delinquent: Boolean!\n}\n\ntype Card {\n  brand: String!\n  last4: String!\n}\n\ntype PaymentMethod {\n  type: String!\n  card: Card!\n}\n\ntype PaymentIntent {\n  id: ID!\n  amount: Int!\n  currency: String!\n  status: String!\n  created: Int!\n  customer: Customer!\n  payment_method: PaymentMethod!\n}\n\ntype Query {\n  paymentIntent(id: ID!): PaymentIntent\n}",
+    "createdAt": "2026-11-02T14:15:00Z"
+  },
+  {
+    "id": "ep_103",
+    "name": "Shopify Order Details",
+    "restUrl": "https://myshop.myshopify.com/admin/api/orders/820982.json",
+    "sampleJson": "{\n  \"id\": 820982,\n  \"total_price\": 149.95,\n  \"financial_status\": \"paid\",\n  \"customer\": {\n    \"id\": 99281,\n    \"email\": \"elena@berlin-tech.de\",\n    \"verified\": true\n  },\n  \"line_items\": [\n    {\n      \"id\": 512,\n      \"title\": \"Mechanical Keyboard\",\n      \"quantity\": 1,\n      \"price\": 129.99\n    }\n  ]\n}",
+    "generatedSdl": "type Customer {\n  id: Int!\n  email: String!\n  verified: Boolean!\n}\n\ntype LineItem {\n  id: Int!\n  title: String!\n  quantity: Int!\n  price: Float!\n}\n\ntype ShopifyOrder {\n  id: Int!\n  total_price: Float!\n  financial_status: String!\n  customer: Customer!\n  line_items: [LineItem!]!\n}\n\ntype Query {\n  shopifyOrder(id: ID!): ShopifyOrder\n}",
+    "createdAt": "2026-11-05T09:45:00Z"
+  },
+  {
+    "id": "ep_104",
+    "name": "GitHub Pull Request",
+    "restUrl": "https://api.github.com/repos/apiforge/engine/pulls/842",
+    "sampleJson": "{\n  \"id\": 13491024,\n  \"number\": 842,\n  \"state\": \"open\",\n  \"title\": \"feat(engine): Rust AST zero-copy\",\n  \"user\": {\n    \"login\": \"octocat-senior\",\n    \"site_admin\": false\n  },\n  \"additions\": 482,\n  \"deletions\": 61\n}",
+    "generatedSdl": "type GitHubUser {\n  login: String!\n  site_admin: Boolean!\n}\n\ntype PullRequest {\n  id: Int!\n  number: Int!\n  state: String!\n  title: String!\n  user: GitHubUser!\n  additions: Int!\n  deletions: Int!\n}\n\ntype Query {\n  pullRequest(id: ID!): PullRequest\n}",
+    "createdAt": "2026-11-10T16:20:00Z"
+  }
+]
