@@ -54,8 +54,18 @@ export default function AuthView({ onNavigate }) {
   };
 
   return (
-    <div className="min-h-[calc(100vh-140px)] flex items-center justify-center bg-[#080808] px-4 py-12 relative">
-      {/* Subtle Static Orange Ambient Glow */}
+    <div className="w-full min-h-screen flex flex-col items-center justify-center bg-[#080808] px-4 py-12 relative">
+      {/* Return to Public Site */}
+      <div className="absolute top-6 left-6 z-20">
+        <button
+          onClick={() => onNavigate && onNavigate('landing')}
+          className="text-xs font-mono text-[#858585] hover:text-[#FF7900] transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[#101010] border border-[#292929]"
+        >
+          ← Back to Public Website
+        </button>
+      </div>
+
+      {/* Subtle Static Orange Ambient Lighting */}
       <div className="absolute w-[500px] h-[500px] bg-[#FF7900]/5 rounded-full blur-[140px] pointer-events-none" />
 
       {/* Centered Login Card */}

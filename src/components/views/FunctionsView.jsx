@@ -5,7 +5,7 @@ const DIRECTIVES = [
   {
     name: '@rest',
     params: '(endpoint: String!, method: HTTPMethod = GET)',
-    desc: 'Binds any remote REST or gRPC-JSON endpoint to a GraphQL query or mutation field.',
+    desc: 'Binds any remote REST or gRPC-JSON payment endpoint to a GraphQL query or mutation field.',
     example: `type Query {
   user(id: ID!): User
     @rest(endpoint: "https://api.stripe.com/v1/customers/:id", method: GET)
@@ -119,32 +119,32 @@ export default function FunctionsView() {
   };
 
   return (
-    <div className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10 font-sans">
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <span className="font-mono text-xs font-bold text-kiwi uppercase tracking-widest">
-          Gateway Directives &amp; SDKs
+      <div className="pb-6 border-b border-[#292929]">
+        <span className="font-mono text-[13px] font-bold text-[#FF7900] uppercase tracking-wider">
+          GATEWAY DIRECTIVES &amp; SDKS
         </span>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white mt-2">
-          Declarative Gateway Directives
+        <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-1">
+          Declarative Gateway Directives &amp; Ledger Rules
         </h1>
-        <p className="text-zinc-400 mt-3 text-sm sm:text-base">
+        <p className="text-[15px] text-[#B0B0B0] mt-1">
           Attach enterprise-grade caching, authentication, and rate limiting directly into your GraphQL SDL definitions.
         </p>
       </div>
 
       {/* Directives Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {DIRECTIVES.map((d, i) => (
-          <div key={i} className="p-6 rounded-xl bg-[#0c0e16] border border-[#1f2433] flex flex-col justify-between">
+          <div key={i} className="p-6 rounded-[4px] bg-[#171717] border border-[#292929] flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 mb-2 font-mono">
-                <span className="text-base font-bold text-kiwi">{d.name}</span>
-                <span className="text-xs text-zinc-500">{d.params}</span>
+                <span className="text-base font-bold text-[#FF7900]">{d.name}</span>
+                <span className="text-xs text-[#858585]">{d.params}</span>
               </div>
-              <p className="text-xs text-zinc-300 leading-relaxed mb-4">{d.desc}</p>
+              <p className="text-[14px] text-[#B0B0B0] leading-relaxed mb-4">{d.desc}</p>
             </div>
-            <pre className="p-3 rounded-lg bg-[#07080d] border border-[#1a1f2e] font-mono text-xs text-emerald-300/90 overflow-x-auto m-0">
+            <pre className="p-4 rounded-[3px] bg-[#101010] border border-[#292929] font-mono text-xs text-[#FF9F43] overflow-x-auto m-0">
               {d.example}
             </pre>
           </div>
@@ -152,10 +152,10 @@ export default function FunctionsView() {
       </div>
 
       {/* Code Generation Studio */}
-      <div className="rounded-xl border border-[#1f2433] bg-[#0c0e16] overflow-hidden shadow-2xl">
-        <div className="p-4 bg-[#111420] border-b border-[#1f2433] flex flex-wrap items-center justify-between gap-3">
+      <div className="rounded-[4px] border border-[#292929] bg-[#171717] overflow-hidden shadow-2xl">
+        <div className="p-4 bg-[#101010] border-b border-[#292929] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Code className="w-4 h-4 text-kiwi" />
+            <Code className="w-4 h-4 text-[#FF7900]" />
             <span className="font-mono text-xs font-bold text-white uppercase tracking-wider">
               Multi-Language Client Generation
             </span>
@@ -166,10 +166,10 @@ export default function FunctionsView() {
               <button
                 key={key}
                 onClick={() => setSelectedLang(key)}
-                className={`px-3 py-1 rounded text-xs font-mono font-medium transition ${
+                className={`px-3 py-1.5 rounded-[2px] text-xs font-mono font-medium transition-colors ${
                   selectedLang === key
-                    ? 'bg-kiwi text-black font-semibold'
-                    : 'text-zinc-400 hover:text-white bg-[#181d2c]'
+                    ? 'bg-[#FF7900] text-black font-semibold'
+                    : 'text-[#B0B0B0] hover:text-white bg-[#171717] border border-[#292929]'
                 }`}
               >
                 {CODEGEN[key].name}
@@ -178,16 +178,16 @@ export default function FunctionsView() {
 
             <button
               onClick={copyCode}
-              className="ml-2 px-3 py-1 rounded bg-[#181d2c] border border-[#273046] text-zinc-300 hover:text-white font-mono text-xs flex items-center gap-1.5 transition"
+              className="ml-2 px-3 py-1.5 rounded-[2px] bg-[#202020] border border-[#292929] text-white font-mono text-xs flex items-center gap-1.5 transition-colors"
             >
-              {isCopied ? <Check className="w-3.5 h-3.5 text-kiwi" /> : <Copy className="w-3.5 h-3.5" />}
+              {isCopied ? <Check className="w-3.5 h-3.5 text-[#22C55E]" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{isCopied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
         </div>
 
-        <div className="p-6 bg-[#07080d] overflow-x-auto font-mono text-xs leading-relaxed text-zinc-200">
-          <pre className="m-0 text-emerald-300/95">{CODEGEN[selectedLang].code}</pre>
+        <div className="p-6 bg-[#080808] overflow-x-auto font-mono text-xs leading-relaxed text-[#FF9F43]">
+          <pre className="m-0">{CODEGEN[selectedLang].code}</pre>
         </div>
       </div>
     </div>
