@@ -18,8 +18,8 @@ export default function Footer({ onNavigate }) {
           </div>
         </div>
 
-        {/* Quick Nav Links */}
-        <div className="flex flex-wrap items-center gap-5 text-[15px]">
+        {/* Quick Nav Links — Centered */}
+        <div className="flex flex-wrap items-center justify-center gap-5 text-[15px]">
           <button onClick={() => onNavigate('platform')} className="hover:text-[#FF7900] transition-colors">Platform</button>
           <button onClick={() => onNavigate('workbench')} className="hover:text-[#FF7900] transition-colors">Workbench</button>
           <button onClick={() => onNavigate('architecture')} className="hover:text-[#FF7900] transition-colors">Architecture</button>

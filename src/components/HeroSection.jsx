@@ -65,6 +65,30 @@ export default function HeroSection({ onNavigate }) {
             </button>
           </div>
         </div>
+
+        {/* Centered Feature Shortcuts Strip */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+          <span className="text-xs font-mono text-[#858585] uppercase tracking-wider mr-1">
+            Engine Features:
+          </span>
+          {[
+            { id: 'platform', label: 'Platform' },
+            { id: 'workbench', label: 'Workbench' },
+            { id: 'architecture', label: 'Architecture' },
+            { id: 'functions', label: 'Functions' },
+            { id: 'docs', label: 'Docs' },
+            { id: 'security', label: 'Security' },
+            { id: 'dashboard', label: 'Dashboard' }
+          ].map((feat) => (
+            <button
+              key={feat.id}
+              onClick={() => onNavigate(feat.id)}
+              className="px-3.5 py-1.5 rounded-[2px] bg-[#171717] hover:bg-[#202020] hover:text-[#FF7900] border border-[#292929] text-[#B0B0B0] hover:border-[#FF7900]/40 text-xs font-mono font-medium transition-colors"
+            >
+              {feat.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Centerpiece Visualizer */}

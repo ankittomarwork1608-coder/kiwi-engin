@@ -6,6 +6,12 @@ import {
   ChevronRight,
   Shield,
   Layers,
+  Terminal,
+  Cpu,
+  FileCode,
+  BookOpen,
+  ShieldCheck,
+  BarChart3,
   Zap
 } from 'lucide-react';
 
@@ -14,6 +20,16 @@ export default function AppHeader({
   onOpenMobile,
   onNavigate
 }) {
+  const navItems = [
+    { id: 'platform', label: 'Platform', icon: Layers },
+    { id: 'workbench', label: 'Workbench', icon: Terminal },
+    { id: 'architecture', label: 'Architecture', icon: Cpu },
+    { id: 'functions', label: 'Functions', icon: FileCode },
+    { id: 'docs', label: 'Docs', icon: BookOpen },
+    { id: 'security', label: 'Security', icon: ShieldCheck },
+    { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
+  ];
+
   const getBreadcrumbTitle = () => {
     switch (currentView) {
       case 'platform':
@@ -38,66 +54,110 @@ export default function AppHeader({
   };
 
   return (
-    <header className="h-16 bg-[#101010] border-b border-[#292929] px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
-      <div className="flex items-center gap-3">
-        {/* Mobile Hamburger Button */}
-        <button
-          onClick={onOpenMobile}
-          className="lg:hidden p-2 rounded-[2px] bg-[#171717] border border-[#292929] text-[#B0B0B0] hover:text-white"
-        >
-          <Menu className="w-5 h-5" />
-        </button>
+    <header className="bg-[#101010] border-b border-[#292929] sticky top-0 z-30 select-none">
+      <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-3 shrink-0">
+          {/* Mobile Hamburger Button */}
+          <button
+            onClick={onOpenMobile}
+            className="lg:hidden p-2 rounded-[2px] bg-[#171717] border border-[#292929] text-[#B0B0B0] hover:text-white"
+          >
+            <Menu className="w-5 h-5" />
+          </button>
 
-        {/* Breadcrumb Navigation */}
-        <div className="flex items-center gap-2 text-sm font-mono">
-          <span className="text-[#858585] hidden sm:inline">Kiwi Engine</span>
-          <ChevronRight className="w-3.5 h-3.5 text-[#858585] hidden sm:inline" />
-          <span className="text-white font-semibold">{getBreadcrumbTitle()}</span>
+          {/* Breadcrumb Navigation */}
+          <div className="flex items-center gap-2 text-sm font-mono">
+            <button
+              onClick={() => onNavigate('platform')}
+              className="text-[#858585] hover:text-[#FF7900] transition-colors hidden sm:inline"
+            >
+              Kiwi Engine
+            </button>
+            <ChevronRight className="w-3.5 h-3.5 text-[#858585] hidden sm:inline" />
+            <span className="text-white font-semibold">{getBreadcrumbTitle()}</span>
+          </div>
+        </div>
+
+        {/* Center: Large Desktop Navigation Links — CENTER-ALIGNED */}
+        <nav className="hidden xl:flex items-center justify-center gap-1 bg-[#171717] p-1 border border-[#292929] rounded-[3px] mx-auto">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = currentView === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => onNavigate(item.id)}
+                className={`px-3 py-1 text-xs font-mono font-semibold rounded-[2px] transition-colors flex items-center gap-1.5 ${
+                  active
+                    ? 'bg-[#FF7900] text-black font-bold shadow-sm'
+                    : 'text-[#B0B0B0] hover:text-white hover:bg-[#202020]'
+                }`}
+              >
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-black' : 'text-[#858585]'}`} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Center/Right Action items */}
+        <div className="flex items-center justify-end gap-3 sm:gap-4 shrink-0">
+          {/* Search Bar */}
+          <div className="relative hidden 2xl:block w-56">
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#858585]" />
+            <input
+              type="text"
+              placeholder="Search (⌘K)..."
+              className="w-full pl-9 pr-3 py-1.5 rounded-[2px] bg-[#171717] border border-[#292929] text-xs text-white placeholder-[#858585] focus:outline-none focus:border-[#FF7900]"
+            />
+          </div>
+
+          {/* Environment Badge */}
+          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[#171717] border border-[#292929] text-xs font-mono">
+            <span className="w-2 h-2 rounded-[1px] bg-[#22C55E]" />
+            <span className="text-[#B0B0B0]">Live Core :8080</span>
+          </div>
+
+          {/* SIMD Status */}
+          <div className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[#202020] border border-[#292929] text-xs font-mono text-[#FF9F43]">
+            <Zap className="w-3.5 h-3.5 text-[#FF7900]" />
+            <span>SIMD Active</span>
+          </div>
+
+          {/* Notifications */}
+          <button
+            onClick={() => onNavigate('settings')}
+            className="p-2 rounded-[2px] bg-[#171717] hover:bg-[#202020] border border-[#292929] text-[#B0B0B0] hover:text-white relative transition-colors"
+            title="Notification Center"
+          >
+            <Bell className="w-4 h-4" />
+            <span className="absolute top-1 right-1 w-2 h-2 rounded-[1px] bg-[#FF7900]" />
+          </button>
         </div>
       </div>
 
-      {/* Center/Right Action items */}
-      <div className="flex items-center gap-3 sm:gap-4">
-        {/* Search Bar */}
-        <div className="relative hidden md:block w-64">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#858585]" />
-          <input
-            type="text"
-            placeholder="Search schemas, types (⌘K)..."
-            className="w-full pl-9 pr-3 py-1.5 rounded-[2px] bg-[#171717] border border-[#292929] text-xs text-white placeholder-[#858585] focus:outline-none focus:border-[#FF7900]"
-          />
+      {/* Sub-Bar for Screens under xl: Always Visible & CENTER-ALIGNED */}
+      <div className="xl:hidden bg-[#101010] border-t border-[#292929] px-4 py-2 overflow-x-auto scrollbar-none flex justify-center">
+        <div className="flex items-center justify-center gap-1.5 min-w-max mx-auto">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = currentView === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => onNavigate(item.id)}
+                className={`px-3 py-1 text-xs font-mono font-semibold rounded-[2px] transition-colors flex items-center gap-1.5 shrink-0 ${
+                  active
+                    ? 'bg-[#FF7900] text-black font-bold shadow-sm'
+                    : 'text-[#B0B0B0] bg-[#171717] hover:text-white hover:bg-[#202020] border border-[#292929]'
+                }`}
+              >
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-black' : 'text-[#858585]'}`} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
         </div>
-
-        {/* Environment Badge */}
-        <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[#171717] border border-[#292929] text-xs font-mono">
-          <span className="w-2 h-2 rounded-[1px] bg-[#22C55E]" />
-          <span className="text-[#B0B0B0]">Live Core :8080</span>
-        </div>
-
-        {/* SIMD Status */}
-        <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[#202020] border border-[#292929] text-xs font-mono text-[#FF9F43]">
-          <Zap className="w-3.5 h-3.5 text-[#FF7900]" />
-          <span>SIMD Accelerated</span>
-        </div>
-
-        {/* Notifications */}
-        <button
-          onClick={() => onNavigate('settings')}
-          className="p-2 rounded-[2px] bg-[#171717] hover:bg-[#202020] border border-[#292929] text-[#B0B0B0] hover:text-white relative transition-colors"
-          title="Notification Center"
-        >
-          <Bell className="w-4 h-4" />
-          <span className="absolute top-1 right-1 w-2 h-2 rounded-[1px] bg-[#FF7900]" />
-        </button>
-
-        {/* Workbench Quick Toggle */}
-        <button
-          onClick={() => onNavigate('workbench')}
-          className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[#171717] hover:bg-[#202020] border border-[#292929] text-xs font-mono text-white transition-colors"
-        >
-          <Layers className="w-3.5 h-3.5 text-[#FF7900]" />
-          <span>PRD Studio</span>
-        </button>
       </div>
     </header>
   );

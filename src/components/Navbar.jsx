@@ -51,12 +51,12 @@ export default function Navbar({ currentView, onNavigate }) {
   return (
     <header className="sticky top-0 z-50 bg-[#080808] border-b border-[#292929] select-none">
       {/* Primary Brand & Top Actions Row */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <div className="w-full px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
         
         {/* Brand: Kiwi Engine */}
         <div
           onClick={() => handleSelect('platform')}
-          className="flex items-center gap-3 cursor-pointer shrink-0"
+          className="flex items-center gap-3 cursor-pointer shrink-0 min-w-[220px]"
         >
           <div className="w-9 h-9 bg-[#FF7900] rounded-[2px] flex items-center justify-center font-bold text-black text-base shadow-sm font-mono shrink-0">
             KE
@@ -76,8 +76,8 @@ export default function Navbar({ currentView, onNavigate }) {
           </div>
         </div>
 
-        {/* Large Desktop Navigation Links */}
-        <nav className="hidden 2xl:flex items-center gap-1 bg-[#101010] p-1.5 border border-[#292929] rounded-[3px]">
+        {/* Large Desktop Navigation Links — CENTER-ALIGNED */}
+        <nav className="hidden xl:flex items-center justify-center gap-1.5 bg-[#101010] p-1.5 border border-[#292929] rounded-[3px] mx-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = currentView === item.id;
@@ -85,9 +85,9 @@ export default function Navbar({ currentView, onNavigate }) {
               <button
                 key={item.id}
                 onClick={() => handleSelect(item.id)}
-                className={`px-3.5 py-2 text-[15px] font-semibold rounded-[2px] transition-colors flex items-center gap-1.5 ${
+                className={`px-3.5 py-1.5 text-[14px] font-semibold rounded-[2px] transition-colors flex items-center gap-1.5 ${
                   active
-                    ? 'bg-[#FF7900] text-black shadow-sm'
+                    ? 'bg-[#FF7900] text-black shadow-sm font-bold'
                     : 'text-[#B0B0B0] hover:text-white hover:bg-[#171717]'
                 }`}
               >
@@ -99,7 +99,7 @@ export default function Navbar({ currentView, onNavigate }) {
         </nav>
 
         {/* Right Action Section */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center justify-end gap-3 shrink-0 min-w-[220px]">
           {/* Role Dropdown */}
           <div className="relative hidden sm:block">
             <button
@@ -150,7 +150,7 @@ export default function Navbar({ currentView, onNavigate }) {
           {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="2xl:hidden p-2 text-[#858585] hover:text-white border border-[#292929] rounded-[2px] bg-[#171717]"
+            className="xl:hidden p-2 text-[#858585] hover:text-white border border-[#292929] rounded-[2px] bg-[#171717]"
             title="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -158,9 +158,9 @@ export default function Navbar({ currentView, onNavigate }) {
         </div>
       </div>
 
-      {/* Sub-Bar for ALL Screens under 2xl: Always Visible, Scrollable Navigation Strip */}
-      <div className="2xl:hidden bg-[#101010] border-t border-[#292929] px-4 py-2 overflow-x-auto scrollbar-none">
-        <div className="flex items-center gap-1.5 min-w-max">
+      {/* Sub-Bar for Screens under xl: Always Visible, Scrollable, AND PERFECTLY CENTER-ALIGNED */}
+      <div className="xl:hidden bg-[#101010] border-t border-[#292929] px-4 py-2.5 overflow-x-auto scrollbar-none w-full flex items-center justify-center">
+        <div className="flex items-center justify-center gap-1.5 min-w-max mx-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = currentView === item.id;
@@ -184,25 +184,27 @@ export default function Navbar({ currentView, onNavigate }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="2xl:hidden bg-[#101010] border-t border-[#292929] px-4 py-4 space-y-2">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = currentView === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => handleSelect(item.id)}
-                className={`w-full text-left px-4 py-3 rounded-[2px] text-[15px] font-semibold flex items-center gap-3 transition-colors ${
-                  active
-                    ? 'bg-[#FF7900] text-black font-bold'
-                    : 'text-[#B0B0B0] hover:bg-[#171717] hover:text-white'
-                }`}
-              >
-                <Icon className={`w-4 h-4 ${active ? 'text-black' : 'text-[#858585]'}`} />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
+        <div className="xl:hidden bg-[#101010] border-t border-[#292929] px-4 py-4 space-y-2 flex flex-col items-center">
+          <div className="w-full max-w-sm space-y-2">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const active = currentView === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => handleSelect(item.id)}
+                  className={`w-full justify-center px-4 py-3 rounded-[2px] text-[15px] font-semibold flex items-center gap-3 transition-colors ${
+                    active
+                      ? 'bg-[#FF7900] text-black font-bold'
+                      : 'text-[#B0B0B0] hover:bg-[#171717] hover:text-white'
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 ${active ? 'text-black' : 'text-[#858585]'}`} />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
     </header>
