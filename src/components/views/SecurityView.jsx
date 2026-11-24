@@ -185,7 +185,7 @@ export default function SecurityView() {
       {/* Cryptographic Verification Keys */}
       <div className="bg-[#171717] border border-[#292929] rounded-[4px] p-6 shadow-sm">
         <h3 className="text-xl font-bold text-white mb-2">Cryptographic Public Keys</h3>
-        <p className="text-[14px] text-[#B0B0B0] mb-6">Verify webhook signatures and schema ledger mutations using the engine's public Ed25519 identity key.</p>
+        <p className="text-[14px] text-[#B0B0B0] mb-6">Verify webhook signatures and schema mutations using the engine's public Ed25519 identity key.</p>
 
         <div className="p-4 rounded-[3px] bg-[#101010] border border-[#292929] font-mono text-xs text-[#FF9F43] flex items-center justify-between gap-4">
           <div className="overflow-x-auto truncate">

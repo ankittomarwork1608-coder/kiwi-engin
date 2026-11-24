@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { BookOpen, Terminal, Code, Settings, Container, Search } from 'lucide-react';
 
 const DOC_TOPICS = [
-  { id: 'apiforge_prd', label: '★ APIForge & Ledger PRD Spec', icon: BookOpen },
+  { id: 'apiforge_prd', label: '★ APIForge Portal PRD Spec', icon: BookOpen },
   { id: 'quickstart', label: '1. Quickstart Guide', icon: Terminal },
   { id: 'installation', label: '2. Installation via Bun / NPM', icon: Code },
-  { id: 'config', label: '3. ledger.config.ts Specification', icon: Settings },
+  { id: 'config', label: '3. kiwi.config.ts Specification', icon: Settings },
   { id: 'docker', label: '4. Docker & Enterprise Deployment', icon: Container }
 ];
 
@@ -21,7 +21,7 @@ export default function DocsView() {
           TECHNICAL REFERENCE // v2.4 ENTERPRISE
         </span>
         <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-1">
-          Payment Ledger &amp; Engine Documentation
+          Kiwi Engine Technical Reference &amp; Documentation
         </h1>
         <p className="text-[15px] text-[#B0B0B0] mt-1">
           Complete architecture manuals, PRD verification guides, and production deployment references.
@@ -73,7 +73,7 @@ export default function DocsView() {
                   PRD Track: PST_PD_175
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-bold text-white mt-2">
-                  APIForge Portal &amp; Payment Ledger PRD Specification
+                  APIForge Portal &amp; AST Engine PRD Specification
                 </h2>
                 <p className="text-[15px] text-[#B0B0B0] mt-1">
                   Product Requirements Document (PRD) specification, functional requirements, and verification criteria.
@@ -133,9 +133,9 @@ export default function DocsView() {
 
           {activeTopic === 'quickstart' && (
             <div className="space-y-4">
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">Quickstart: Initialize Ledger in 60s</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white">Quickstart: Initialize Kiwi Engine in 60s</h2>
               <p className="text-[15px] text-[#B0B0B0] leading-relaxed">
-                Initialize the Kiwi compiler proxy and double-entry ledger inside any payment pipeline. Automatically ingests incoming Stripe, Shopify, or banking payloads into reconciled journal entries.
+                Initialize the Kiwi compiler proxy inside any API pipeline. Automatically ingests incoming REST payloads into Apollo Federation GraphQL schemas with zero manual mapping.
               </p>
 
               <div className="p-5 rounded-[3px] bg-[#101010] border border-[#292929] font-mono text-xs text-[#B0B0B0] space-y-2">
@@ -172,7 +172,7 @@ export default function DocsView() {
 
           {activeTopic === 'config' && (
             <div className="space-y-4">
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">ledger.config.ts Specification</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white">kiwi.config.ts Specification</h2>
               <p className="text-[15px] text-[#B0B0B0] leading-relaxed">
                 Configure your upstream REST endpoints, DataLoader batch limits, and Apollo Federation supergraph registry in full type-safety.
               </p>
@@ -181,7 +181,7 @@ export default function DocsView() {
 {`import { defineConfig } from '@kiwihq/engine';
 
 export default defineConfig({
-  ledgerName: 'enterprise-clearing',
+  subgraphName: 'core-service',
   federationVersion: '2.0',
   port: 8765,
   cache: {
@@ -194,8 +194,8 @@ export default defineConfig({
   },
   routes: [
     {
-      path: '/v1/settlements',
-      type: 'Settlement',
+      path: '/v1/users',
+      type: 'User',
       primaryKey: 'id',
     }
   ]

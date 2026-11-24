@@ -14,7 +14,7 @@ export default function Footer({ onNavigate }) {
           <div className="text-[15px]">
             <span className="font-bold text-white tracking-tight">KIWI ENGINE</span>
             <span className="text-[#858585] mx-2">•</span>
-            <span className="text-[#858585]">Real-Time GraphQL Compiler &amp; Payment Ledger v2.4</span>
+            <span className="text-[#858585]">Real-Time GraphQL Compiler &amp; Apollo Federation Engine v2.4</span>
           </div>
         </div>
 
@@ -33,7 +33,7 @@ export default function Footer({ onNavigate }) {
         {/* Status Indicator */}
         <div className="flex items-center gap-2 text-[14px]">
           <span className="w-2 h-2 rounded-[1px] bg-[#22C55E]" />
-          <span className="text-white font-medium">Engine &amp; Ledger: Operational</span>
+          <span className="text-white font-medium">Compiler Engine: Operational</span>
         </div>
       </div>
     </footer>

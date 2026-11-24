@@ -20,8 +20,8 @@ export default function SettingsView() {
 
   // Profile Form State
   const [name, setName] = useState('Marcus Vance');
-  const [email, setEmail] = useState('marcus.vance@ledger.corp');
-  const [org, setOrg] = useState('Ledger Enterprise Global Ltd');
+  const [email, setEmail] = useState('marcus.vance@kiwihq.internal');
+  const [org, setOrg] = useState('Kiwi Systems Enterprise Ltd');
   const [timezone, setTimezone] = useState('UTC-05:00 (Eastern Time)');
 
   // Notification Preferences
@@ -49,7 +49,7 @@ export default function SettingsView() {
           Settings &amp; Preferences
         </h1>
         <p className="text-[15px] text-[#B0B0B0] mt-1">
-          Manage your organization profile, security policies, and ledger settlement alerts.
+          Manage your organization profile, security policies, and compiler edge alerts.
         </p>
       </div>
 
@@ -89,7 +89,7 @@ export default function SettingsView() {
             <form onSubmit={handleSave} className="space-y-6 max-w-2xl">
               <div>
                 <h3 className="text-xl font-bold text-white">Organization Profile</h3>
-                <p className="text-[14px] text-[#B0B0B0] mt-0.5">Contact information attached to general ledger statements</p>
+                <p className="text-[14px] text-[#B0B0B0] mt-0.5">Contact information attached to API compiler accounts</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -186,7 +186,7 @@ export default function SettingsView() {
           {activeTab === 'notifications' && (
             <div className="space-y-6 max-w-2xl">
               <div>
-                <h3 className="text-xl font-bold text-white">Ledger Notification Rules</h3>
+                <h3 className="text-xl font-bold text-white">Engine Notification Rules</h3>
                 <p className="text-[14px] text-[#B0B0B0] mt-0.5">Configure automated alert dispatch channels</p>
               </div>
 
@@ -199,8 +199,8 @@ export default function SettingsView() {
                     className="w-4 h-4 mt-1 rounded-[2px] bg-[#171717] border-[#292929] text-[#FF7900] focus:ring-0"
                   />
                   <div>
-                    <span className="text-[15px] font-semibold text-white block">Real-Time Discrepancy Alerts</span>
-                    <span className="text-[14px] text-[#B0B0B0]">Instantly alert finance controllers when any transaction unbalance &gt; $0.00 is detected</span>
+                    <span className="text-[15px] font-semibold text-white block">Schema Breaking Change Alerts</span>
+                    <span className="text-[14px] text-[#B0B0B0]">Instantly alert API engineers when an upstream REST change drops a typed field</span>
                   </div>
                 </label>
 
@@ -212,8 +212,8 @@ export default function SettingsView() {
                     className="w-4 h-4 mt-1 rounded-[2px] bg-[#171717] border-[#292929] text-[#FF7900] focus:ring-0"
                   />
                   <div>
-                    <span className="text-[15px] font-semibold text-white block">Daily Reconciliation Summary</span>
-                    <span className="text-[14px] text-[#B0B0B0]">Receive daily midnight settlement status digest via corporate email</span>
+                    <span className="text-[15px] font-semibold text-white block">Daily Gateway Performance Digest</span>
+                    <span className="text-[14px] text-[#B0B0B0]">Receive daily midnight P99 latency and cache hit-ratio digest via corporate email</span>
                   </div>
                 </label>
               </div>
@@ -224,8 +224,8 @@ export default function SettingsView() {
           {activeTab === 'apiforge' || activeTab === 'apikeys' && (
             <div className="space-y-6 max-w-2xl">
               <div>
-                <h3 className="text-xl font-bold text-white">API Keys &amp; Ingestion Webhooks</h3>
-                <p className="text-[14px] text-[#B0B0B0] mt-0.5">Credentials to push transactions from payment processors</p>
+                <h3 className="text-xl font-bold text-white">API Keys &amp; Gateway Tokens</h3>
+                <p className="text-[14px] text-[#B0B0B0] mt-0.5">Bearer credentials to invoke synthesized GraphQL subgraphs</p>
               </div>
 
               <div className="bg-[#101010] p-4 border border-[#292929] rounded-[3px] space-y-2">
@@ -234,12 +234,12 @@ export default function SettingsView() {
                   <input
                     type="text"
                     readOnly
-                    value="ledger_live_sec_948f20b48a10924ec9b02"
+                    value="kw_live_sec_948f20b48a10924ec9b02"
                     className="w-full bg-[#171717] border border-[#292929] rounded-[2px] px-3.5 py-2 font-mono text-[14px] text-[#FF7900]"
                   />
                   <button
                     onClick={() => {
-                      navigator.clipboard.writeText('ledger_live_sec_948f20b48a10924ec9b02');
+                      navigator.clipboard.writeText('kw_live_sec_948f20b48a10924ec9b02');
                       showToast('API key copied to clipboard.', 'success');
                     }}
                     className="px-4 py-2 bg-[#202020] hover:bg-[#292929] border border-[#292929] text-[13px] font-medium text-white rounded-[2px] transition-colors"

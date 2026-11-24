@@ -3,10 +3,10 @@ import {
   Menu,
   Search,
   Bell,
-  CheckCircle2,
   ChevronRight,
   Shield,
-  Layers
+  Layers,
+  Zap
 } from 'lucide-react';
 
 export default function AppHeader({
@@ -19,9 +19,7 @@ export default function AppHeader({
       case 'platform':
         return 'Platform & Engine Primitives';
       case 'dashboard':
-        return 'Executive Financial Dashboard';
-      case 'transactions':
-        return 'General Ledger & Settlements';
+        return 'Engine Performance & Telemetry';
       case 'workbench':
         return 'Developer Workbench & PRD Studio';
       case 'architecture':
@@ -33,7 +31,7 @@ export default function AppHeader({
       case 'security':
         return 'Enterprise Security & Compliance';
       case 'settings':
-        return 'Organization & Security Settings';
+        return 'Organization & API Settings';
       default:
         return 'Kiwi Engine Console';
     }
@@ -65,7 +63,7 @@ export default function AppHeader({
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#858585]" />
           <input
             type="text"
-            placeholder="Search transactions, accounts (⌘K)..."
+            placeholder="Search schemas, types (⌘K)..."
             className="w-full pl-9 pr-3 py-1.5 rounded-[2px] bg-[#171717] border border-[#292929] text-xs text-white placeholder-[#858585] focus:outline-none focus:border-[#FF7900]"
           />
         </div>
@@ -73,13 +71,13 @@ export default function AppHeader({
         {/* Environment Badge */}
         <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[#171717] border border-[#292929] text-xs font-mono">
           <span className="w-2 h-2 rounded-[1px] bg-[#22C55E]" />
-          <span className="text-[#B0B0B0]">Live Core</span>
+          <span className="text-[#B0B0B0]">Live Core :8080</span>
         </div>
 
-        {/* Audit Status */}
+        {/* SIMD Status */}
         <div className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[#202020] border border-[#292929] text-xs font-mono text-[#FF9F43]">
-          <Shield className="w-3.5 h-3.5 text-[#FF7900]" />
-          <span>Double-Entry Balanced</span>
+          <Zap className="w-3.5 h-3.5 text-[#FF7900]" />
+          <span>SIMD Accelerated</span>
         </div>
 
         {/* Notifications */}

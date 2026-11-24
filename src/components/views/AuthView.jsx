@@ -33,21 +33,21 @@ export default function AuthView({ onNavigate }) {
       return;
     }
     if (!agreeTerms) {
-      showToast('Please accept the Ledger terms of service.', 'warning');
+      showToast('Please accept the API terms of service.', 'warning');
       return;
     }
     storageService.setActiveRole(selectedRole);
     showToast(`Account created for ${fullName}. You are now signed in.`, 'success');
-    if (onNavigate) onNavigate('dashboard');
+    if (onNavigate) onNavigate('workbench');
   };
 
   const handleDemoFill = (role) => {
     if (role === 'admin') {
-      setEmail('finance.director@ledger.corp');
-      setPassword('DoubleEntrySecure2026!');
-      showToast('Demo Director credentials filled.', 'info');
+      setEmail('lead.architect@kiwihq.internal');
+      setPassword('ZeroCopySIMD2026!');
+      showToast('Demo Lead Architect credentials filled.', 'info');
     } else {
-      setEmail('developer@ledger.corp');
+      setEmail('developer@kiwihq.internal');
       setPassword('ApiForgeZeroTrust42!');
       showToast('Demo Developer credentials filled.', 'info');
     }
@@ -83,7 +83,7 @@ export default function AuthView({ onNavigate }) {
           </div>
           <p className="text-[#B0B0B0] text-[15px] font-sans">
             {authMode === 'login' 
-              ? 'Sign in to access your compiler workbench and ledger' 
+              ? 'Sign in to access your compiler workbench and subgraphs' 
               : 'Create an enterprise developer account'}
           </p>
         </div>
@@ -182,7 +182,7 @@ export default function AuthView({ onNavigate }) {
               type="submit"
               className="w-full py-3.5 bg-[#FF7900] hover:bg-[#E66B00] text-black font-semibold text-[16px] rounded-[3px] transition-colors flex items-center justify-center gap-2 mt-2"
             >
-              <span>Sign In to Ledger</span>
+              <span>Sign In to Kiwi Engine</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -197,7 +197,7 @@ export default function AuthView({ onNavigate }) {
                   onClick={() => handleDemoFill('admin')}
                   className="py-2.5 px-3 bg-[#101010] hover:bg-[#202020] border border-[#292929] rounded-[3px] text-[13px] font-medium text-[#B0B0B0] hover:text-white transition-colors text-center"
                 >
-                  Finance Director
+                  Lead Architect
                 </button>
                 <button
                   type="button"
@@ -251,10 +251,10 @@ export default function AuthView({ onNavigate }) {
                 onChange={(e) => setSelectedRole(e.target.value)}
                 className="w-full bg-[#101010] border border-[#292929] rounded-[3px] px-4 py-3 text-[16px] text-white focus:border-[#FF7900] outline-none transition-colors"
               >
-                <option value="Financial Controller">Financial Controller</option>
-                <option value="Ledger Auditor">Ledger Auditor</option>
-                <option value="Frontend Developer">Frontend Developer</option>
+                <option value="Platform Architect">Platform Architect</option>
                 <option value="API Team Member">API Team Member</option>
+                <option value="Frontend Developer">Frontend Developer</option>
+                <option value="Security Engineer">Security Engineer</option>
               </select>
             </div>
 
@@ -291,7 +291,7 @@ export default function AuthView({ onNavigate }) {
                   className="w-4 h-4 mt-1 rounded-[2px] bg-[#101010] border-[#292929] text-[#FF7900] focus:ring-0"
                 />
                 <span className="text-[14px] text-[#B0B0B0] leading-snug">
-                  I agree to the Enterprise Master Services Agreement and Ledger Governance Policy.
+                  I agree to the Enterprise Master Services Agreement and API Terms of Service.
                 </span>
               </label>
             </div>
@@ -300,7 +300,7 @@ export default function AuthView({ onNavigate }) {
               type="submit"
               className="w-full py-3.5 bg-[#FF7900] hover:bg-[#E66B00] text-black font-semibold text-[16px] rounded-[3px] transition-colors flex items-center justify-center gap-2 mt-4"
             >
-              <span>Create Ledger Account</span>
+              <span>Create Developer Account</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>

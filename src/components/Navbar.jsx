@@ -71,7 +71,7 @@ export default function Navbar({ currentView, onNavigate }) {
               </span>
             </div>
             <span className="text-[11px] text-[#858585] font-mono hidden md:inline">
-              Real-Time GraphQL Compiler &amp; Payment Ledger
+              Real-Time GraphQL Compiler &amp; Federation Gateway
             </span>
           </div>
         </div>
@@ -119,8 +119,8 @@ export default function Navbar({ currentView, onNavigate }) {
                 {[
                   'Frontend Developer',
                   'API Team Member',
-                  'Financial Controller',
-                  'Ledger Auditor'
+                  'Platform Architect',
+                  'Security Engineer'
                 ].map((role) => (
                   <button
                     key={role}

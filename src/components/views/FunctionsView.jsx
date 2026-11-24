@@ -126,7 +126,7 @@ export default function FunctionsView() {
           GATEWAY DIRECTIVES &amp; SDKS
         </span>
         <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-1">
-          Declarative Gateway Directives &amp; Ledger Rules
+          Declarative Gateway Directives &amp; Compiler Rules
         </h1>
         <p className="text-[15px] text-[#B0B0B0] mt-1">
           Attach enterprise-grade caching, authentication, and rate limiting directly into your GraphQL SDL definitions.

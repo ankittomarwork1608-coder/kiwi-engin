@@ -21,7 +21,7 @@ export default function HeroSection({ onNavigate }) {
         {/* Rectangular Box Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#171717] border border-[#292929] text-[13px] font-mono text-[#B0B0B0] mb-6">
           <span className="w-2 h-2 rounded-[1px] bg-[#FF7900]" />
-          <span>Kiwi Engine v2.4 // Zero-Copy Compiler &amp; Payment Ledger</span>
+          <span>Kiwi Engine v2.4 // Zero-Copy SIMD REST-to-GraphQL Compiler</span>
         </div>
 
         {/* Hero Title */}
@@ -31,7 +31,7 @@ export default function HeroSection({ onNavigate }) {
 
         {/* Description */}
         <p className="text-lg sm:text-xl text-[#B0B0B0] max-w-3xl mx-auto leading-relaxed mb-10 font-normal">
-          The high-performance edge compiler engineered for hyper-scale fintech and SaaS architectures. Ingest untyped JSON endpoints, automatically eliminate N+1 cascades, and synthesize Apollo Federation schemas with zero runtime overhead.
+          The high-performance edge compiler engineered for hyper-scale API architectures. Ingest untyped JSON endpoints, automatically eliminate N+1 cascades, and synthesize Apollo Federation schemas with zero runtime overhead.
         </p>
 
         {/* CTA Button Group (Rectangular Box Shapes) */}
@@ -48,8 +48,8 @@ export default function HeroSection({ onNavigate }) {
             onClick={() => onNavigate('dashboard')}
             className="px-7 py-3.5 rounded-[2px] font-medium text-[16px] bg-[#171717] text-white border border-[#292929] hover:bg-[#202020] transition-colors flex items-center gap-2"
           >
-            <ShieldCheck className="w-4 h-4 text-[#FF7900]" />
-            <span>Open Ledger Dashboard</span>
+            <Cpu className="w-4 h-4 text-[#FF7900]" />
+            <span>Engine Telemetry</span>
           </button>
 
           {/* Copyable CLI Command */}

@@ -7,7 +7,6 @@ import {
   BookOpen,
   ShieldCheck,
   BarChart3,
-  ReceiptText,
   Settings,
   ChevronLeft,
   ChevronRight,
@@ -31,8 +30,7 @@ export default function Sidebar({
     { id: 'functions', label: 'Functions & SDKs', icon: FileCode },
     { id: 'docs', label: 'Technical Docs', icon: BookOpen },
     { id: 'security', label: 'Security & Policies', icon: ShieldCheck, badge: 'SOC2' },
-    { id: 'dashboard', label: 'Financial Dashboard', icon: BarChart3, badge: 'LIVE' },
-    { id: 'transactions', label: 'General Ledger', icon: ReceiptText, badge: '124k' },
+    { id: 'dashboard', label: 'Performance Dashboard', icon: BarChart3, badge: 'LIVE' },
     { id: 'settings', label: 'Settings', icon: Settings },
   ];
 
@@ -160,7 +158,7 @@ export default function Sidebar({
           })}
         </div>
 
-        {/* User Profile & Organization Footer */}
+        {/* User Profile Footer */}
         <div className="border-t border-[#292929] p-3 bg-[#0d0d0d]">
           {!isCollapsed ? (
             <div className="flex items-center justify-between gap-2 p-2 rounded-[2px] bg-[#171717] border border-[#292929]">
