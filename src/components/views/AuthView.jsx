@@ -17,6 +17,7 @@ import {
   ChevronDown,
 } from 'lucide-react';
 import CoolKiwiAnimation from '../CoolKiwiAnimation';
+import LiquidMotionBackdrop from '../LiquidMotionBackdrop';
 import { useToast } from '../../context/ToastContext';
 import storageService from '../../services/storageService';
 
@@ -109,26 +110,27 @@ export default function AuthView() {
   };
 
   return (
-    <div className="py-12 px-4 sm:px-6 lg:px-8 max-w-xl mx-auto">
+    <LiquidMotionBackdrop>
       {/* Top Cool Kiwi Animation Mascot */}
       <div className="flex flex-col items-center mb-6">
         <CoolKiwiAnimation 
           isPasswordFocused={isPasswordFocused} 
           mode={authMode} 
         />
-        <h1 className="text-2xl font-extrabold text-white mt-3 tracking-tight">
+        <h1 className="text-3xl font-black mt-3 tracking-tight liquid-gradient-text text-center font-sans">
           Kiwi Engine Access Portal
         </h1>
-        <p className="text-xs text-zinc-400 mt-1 text-center max-w-sm">
+        <p className="text-xs text-zinc-400 mt-1.5 text-center max-w-sm font-mono">
           High-performance REST-to-GraphQL developer workspace.
         </p>
       </div>
 
-      {/* Main Card with 2 Options: Login vs Create Account */}
-      <div className="rounded-2xl border border-[#1f2433] bg-[#0c0e16] shadow-2xl overflow-hidden">
-        
-        {/* Two Options Switcher Tabs */}
-        <div className="grid grid-cols-2 p-1.5 bg-[#090b11] border-b border-[#1b202e] gap-1.5 font-mono text-xs">
+      {/* Main Card with Liquid Flowing Border & 2 Options */}
+      <div className="p-[1.5px] rounded-2xl liquid-gradient-border shadow-[0_0_30px_rgba(163,230,53,0.12)]">
+        <div className="rounded-2xl border border-[#1f2433] bg-[#0c0e16]/95 backdrop-blur-xl overflow-hidden">
+          
+          {/* Two Options Switcher Tabs */}
+          <div className="grid grid-cols-2 p-1.5 bg-[#090b11] border-b border-[#1b202e] gap-1.5 font-mono text-xs">
           <button
             type="button"
             onClick={() => setAuthMode('login')}
@@ -365,10 +367,11 @@ export default function AuthView() {
             </button>
           </form>
         )}
+        </div>
       </div>
 
       {/* Zero-Trust Verification Studio Expandable Drawer */}
-      <div className="mt-6 p-4 rounded-xl border border-[#1f2433] bg-[#0c0e16]">
+      <div className="mt-6 p-4 rounded-xl border border-[#1f2433] bg-[#0c0e16]/80 backdrop-blur-md">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
             <Shield className="w-4 h-4 text-kiwi" />
@@ -379,6 +382,6 @@ export default function AuthView() {
           </span>
         </div>
       </div>
-    </div>
+    </LiquidMotionBackdrop>
   );
 }
