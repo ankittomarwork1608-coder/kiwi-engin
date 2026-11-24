@@ -1,12 +1,49 @@
 import React, { useState } from 'react';
-import { Shield, KeyRound, Smartphone, Fingerprint, CheckCircle2, Lock, ArrowRight, Sparkles } from 'lucide-react';
+import {
+  Shield,
+  KeyRound,
+  Smartphone,
+  Fingerprint,
+  CheckCircle2,
+  Lock,
+  Mail,
+  User,
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Sparkles,
+  UserCheck,
+  Check,
+  ChevronDown,
+} from 'lucide-react';
+import CoolKiwiAnimation from '../CoolKiwiAnimation';
+import { useToast } from '../../context/ToastContext';
+import storageService from '../../services/storageService';
 
 export default function AuthView() {
-  const [activeStep, setActiveStep] = useState(1);
+  const { showToast } = useToast();
 
-  // Step 1: Password & Entropy
+  // Primary Tab: 'login' | 'create' | 'security_tools'
+  const [authMode, setAuthMode] = useState('login');
+
+  // Input states
+  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  
+  const [showPassword, setShowPassword] = useState(false);
+  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
+  const [fullName, setFullName] = useState('');
+  const [selectedRole, setSelectedRole] = useState('Frontend Developer');
+  const [rememberMe, setRememberMe] = useState(true);
+  const [agreeTerms, setAgreeTerms] = useState(false);
+
+  // Security Studio States
+  const [activeStep, setActiveStep] = useState(1);
+  const [totp, setTotp] = useState(['', '', '', '', '', '']);
+  const [isScanning, setIsScanning] = useState(false);
+  const [scanVerified, setScanVerified] = useState(false);
+
+  // Password Entropy Calculator
   const calculateEntropy = (str) => {
     if (!str) return 0;
     let pool = 0;
@@ -20,259 +57,328 @@ export default function AuthView() {
   const entropy = calculateEntropy(password);
   const getStrengthTier = () => {
     if (entropy === 0) return { label: 'Empty', color: 'bg-zinc-700', text: 'text-zinc-500' };
-    if (entropy < 40) return { label: 'Weak (Vulnerable to Dictionary Attack)', color: 'bg-rose-500', text: 'text-rose-400' };
-    if (entropy < 65) return { label: 'Moderate (Standard Hash)', color: 'bg-amber-500', text: 'text-amber-400' };
-    if (entropy < 90) return { label: 'Strong (PBKDF2 Compliant)', color: 'bg-sky-400', text: 'text-sky-400' };
-    return { label: 'Quantum-Proof (Argon2id Enterprise)', color: 'bg-kiwi', text: 'text-kiwi' };
+    if (entropy < 40) return { label: 'Weak (Vulnerable)', color: 'bg-rose-500', text: 'text-rose-400' };
+    if (entropy < 65) return { label: 'Moderate', color: 'bg-amber-500', text: 'text-amber-400' };
+    if (entropy < 90) return { label: 'Strong', color: 'bg-sky-400', text: 'text-sky-400' };
+    return { label: 'Quantum-Proof (Argon2id)', color: 'bg-kiwi', text: 'text-kiwi' };
   };
 
   const strength = getStrengthTier();
 
-  // Step 2: 6-Digit TOTP
-  const [totp, setTotp] = useState(['', '', '', '', '', '']);
-  const handleTotpChange = (idx, val) => {
-    if (!/^[0-9]?$/.test(val)) return;
-    const next = [...totp];
-    next[idx] = val;
-    setTotp(next);
-    if (val && idx < 5) {
-      const nextInput = document.getElementById(`totp-${idx + 1}`);
-      if (nextInput) nextInput.focus();
+  // Handle Login Submission
+  const handleLoginSubmit = (e) => {
+    e.preventDefault();
+    if (!email.trim() || !password.trim()) {
+      showToast('Please enter both email/username and password.', 'warning');
+      return;
     }
+
+    showToast(`Signed in successfully as ${email}!`, 'success');
   };
 
-  const handleTotpKeyDown = (idx, e) => {
-    if (e.key === 'Backspace' && !totp[idx] && idx > 0) {
-      const prevInput = document.getElementById(`totp-${idx - 1}`);
-      if (prevInput) prevInput.focus();
+  // Handle Create Account Submission
+  const handleCreateSubmit = (e) => {
+    e.preventDefault();
+    if (!fullName.trim() || !email.trim() || !password.trim()) {
+      showToast('Please fill out all required fields.', 'warning');
+      return;
     }
+    if (!agreeTerms) {
+      showToast('Please agree to the Kiwi Engine terms of service.', 'warning');
+      return;
+    }
+
+    storageService.setActiveRole(selectedRole);
+    showToast(`Account created for ${fullName} (${selectedRole})!`, 'success');
+    setAuthMode('login');
   };
 
-  // Step 3: FIDO2 Radar Scanner
-  const [isScanning, setIsScanning] = useState(false);
-  const [scanVerified, setScanVerified] = useState(false);
-
-  const triggerFidoScan = () => {
-    setIsScanning(true);
-    setTimeout(() => {
-      setIsScanning(false);
-      setScanVerified(true);
-    }, 1800);
+  // Demo Quick-Fill
+  const handleQuickDemoLogin = (role) => {
+    if (role === 'frontend') {
+      setEmail('alex.frontend@kiwi.dev');
+      setPassword('kiwi-cyber-react-2026!');
+      storageService.setActiveRole('Frontend Developer');
+      showToast('Loaded demo credentials for Alex (Frontend Developer)', 'info');
+    } else {
+      setEmail('elena.api@kiwi.dev');
+      setPassword('rust-axum-zero-copy-42!');
+      storageService.setActiveRole('API Team Member');
+      showToast('Loaded demo credentials for Elena (API Team Member)', 'info');
+    }
   };
 
   return (
-    <div className="py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-      {/* Header */}
-      <div className="text-center mb-12">
-        <span className="font-mono text-xs font-bold text-kiwi uppercase tracking-widest">
-          Zero-Trust Security Infrastructure
-        </span>
-        <h1 className="text-3xl font-extrabold text-white mt-1">
-          3-Step Developer Verification System
+    <div className="py-12 px-4 sm:px-6 lg:px-8 max-w-xl mx-auto">
+      {/* Top Cool Kiwi Animation Mascot */}
+      <div className="flex flex-col items-center mb-6">
+        <CoolKiwiAnimation 
+          isPasswordFocused={isPasswordFocused} 
+          mode={authMode} 
+        />
+        <h1 className="text-2xl font-extrabold text-white mt-3 tracking-tight">
+          Kiwi Engine Access Portal
         </h1>
-        <p className="text-sm text-zinc-400 mt-2">
-          Enterprise cryptographic authentication: Entropy Meter, Time-Based OTP, and FIDO2 WebAuthn Biometrics.
+        <p className="text-xs text-zinc-400 mt-1 text-center max-w-sm">
+          High-performance REST-to-GraphQL developer workspace.
         </p>
       </div>
 
-      {/* Step Indicators Bar */}
-      <div className="grid grid-cols-3 gap-3 mb-8 font-mono text-xs">
-        <button
-          onClick={() => setActiveStep(1)}
-          className={`p-3 rounded-lg border text-center transition flex items-center justify-center gap-2 ${
-            activeStep === 1
-              ? 'bg-kiwi/15 border-kiwi text-kiwi font-bold shadow-[0_0_15px_rgba(184,255,44,0.2)]'
-              : 'bg-[#0c0e16] border-[#1f2433] text-zinc-400 hover:text-white'
-          }`}
-        >
-          <KeyRound className="w-4 h-4" />
-          <span>Step 1: Entropy Meter</span>
-        </button>
+      {/* Main Card with 2 Options: Login vs Create Account */}
+      <div className="rounded-2xl border border-[#1f2433] bg-[#0c0e16] shadow-2xl overflow-hidden">
+        
+        {/* Two Options Switcher Tabs */}
+        <div className="grid grid-cols-2 p-1.5 bg-[#090b11] border-b border-[#1b202e] gap-1.5 font-mono text-xs">
+          <button
+            type="button"
+            onClick={() => setAuthMode('login')}
+            className={`py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all ${
+              authMode === 'login'
+                ? 'bg-[#151926] text-kiwi border border-kiwi/30 shadow-[0_0_12px_rgba(184,255,44,0.15)]'
+                : 'text-zinc-400 hover:text-white hover:bg-[#10131d]'
+            }`}
+          >
+            <Lock className="w-3.5 h-3.5" />
+            <span>1. Login</span>
+          </button>
 
-        <button
-          onClick={() => setActiveStep(2)}
-          className={`p-3 rounded-lg border text-center transition flex items-center justify-center gap-2 ${
-            activeStep === 2
-              ? 'bg-kiwi/15 border-kiwi text-kiwi font-bold shadow-[0_0_15px_rgba(184,255,44,0.2)]'
-              : 'bg-[#0c0e16] border-[#1f2433] text-zinc-400 hover:text-white'
-          }`}
-        >
-          <Smartphone className="w-4 h-4" />
-          <span>Step 2: 6-Digit TOTP</span>
-        </button>
+          <button
+            type="button"
+            onClick={() => setAuthMode('create')}
+            className={`py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all ${
+              authMode === 'create'
+                ? 'bg-[#151926] text-kiwi border border-kiwi/30 shadow-[0_0_12px_rgba(184,255,44,0.15)]'
+                : 'text-zinc-400 hover:text-white hover:bg-[#10131d]'
+            }`}
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>2. Create Account</span>
+          </button>
+        </div>
 
-        <button
-          onClick={() => setActiveStep(3)}
-          className={`p-3 rounded-lg border text-center transition flex items-center justify-center gap-2 ${
-            activeStep === 3
-              ? 'bg-kiwi/15 border-kiwi text-kiwi font-bold shadow-[0_0_15px_rgba(184,255,44,0.2)]'
-              : 'bg-[#0c0e16] border-[#1f2433] text-zinc-400 hover:text-white'
-          }`}
-        >
-          <Fingerprint className="w-4 h-4" />
-          <span>Step 3: FIDO2 WebAuthn</span>
-        </button>
+        {/* Tab 1: LOGIN FORM */}
+        {authMode === 'login' && (
+          <form onSubmit={handleLoginSubmit} className="p-6 sm:p-8 space-y-5">
+            <div>
+              <label className="block text-xs font-mono text-zinc-400 mb-1.5">
+                Work Email or Username
+              </label>
+              <div className="relative">
+                <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" />
+                <input
+                  type="text"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="developer@company.com"
+                  className="w-full bg-[#07080d] border border-[#1f2433] rounded-xl pl-10 pr-4 py-2.5 font-mono text-xs text-zinc-200 focus:border-kiwi outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div className="flex justify-between items-center mb-1.5">
+                <label className="text-xs font-mono text-zinc-400">Password</label>
+                <button
+                  type="button"
+                  onClick={() => showToast('Password reset link sent to registered email.', 'info')}
+                  className="text-[11px] font-mono text-zinc-500 hover:text-kiwi transition"
+                >
+                  Forgot password?
+                </button>
+              </div>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" />
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  onFocus={() => setIsPasswordFocused(true)}
+                  onBlur={() => setIsPasswordFocused(false)}
+                  placeholder="Enter your master passphrase"
+                  className="w-full bg-[#07080d] border border-[#1f2433] rounded-xl pl-10 pr-10 py-2.5 font-mono text-xs text-zinc-200 focus:border-kiwi outline-none transition"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3.5 top-3 text-zinc-500 hover:text-zinc-300 transition"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
+              <label className="flex items-center gap-2 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="rounded border-[#1f2433] bg-[#07080d] text-kiwi focus:ring-0"
+                />
+                <span>Remember this workstation</span>
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-3 rounded-xl font-mono text-xs font-bold bg-kiwi text-black hover:bg-kiwi-bright transition shadow-[0_0_20px_rgba(184,255,44,0.25)] flex items-center justify-center gap-2"
+            >
+              <span>Sign In to Kiwi Engine</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
+            {/* Quick Demo Credentials Autofill */}
+            <div className="pt-4 border-t border-[#1a1f2e] space-y-2">
+              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider block text-center">
+                Quick Demo 1-Click Sign-In
+              </span>
+              <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => handleQuickDemoLogin('frontend')}
+                  className="p-2 rounded-lg bg-[#0e121b] border border-[#1e2538] hover:border-kiwi/40 text-zinc-300 hover:text-white transition text-center"
+                >
+                  ⚡ Alex (Frontend Dev)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleQuickDemoLogin('api')}
+                  className="p-2 rounded-lg bg-[#0e121b] border border-[#1e2538] hover:border-kiwi/40 text-zinc-300 hover:text-white transition text-center"
+                >
+                  🦀 Elena (API Architect)
+                </button>
+              </div>
+            </div>
+          </form>
+        )}
+
+        {/* Tab 2: CREATE ACCOUNT FORM */}
+        {authMode === 'create' && (
+          <form onSubmit={handleCreateSubmit} className="p-6 sm:p-8 space-y-4">
+            <div>
+              <label className="block text-xs font-mono text-zinc-400 mb-1.5">Full Developer Name</label>
+              <div className="relative">
+                <User className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" />
+                <input
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="e.g. Alex Morgan"
+                  className="w-full bg-[#07080d] border border-[#1f2433] rounded-xl pl-10 pr-4 py-2.5 font-mono text-xs text-zinc-200 focus:border-kiwi outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-mono text-zinc-400 mb-1.5">Work Email</label>
+              <div className="relative">
+                <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" />
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="alex@engineering.corp"
+                  className="w-full bg-[#07080d] border border-[#1f2433] rounded-xl pl-10 pr-4 py-2.5 font-mono text-xs text-zinc-200 focus:border-kiwi outline-none transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-mono text-zinc-400 mb-1.5">Primary Role</label>
+              <div className="relative">
+                <UserCheck className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" />
+                <select
+                  value={selectedRole}
+                  onChange={(e) => setSelectedRole(e.target.value)}
+                  className="w-full bg-[#07080d] border border-[#1f2433] rounded-xl pl-10 pr-4 py-2.5 font-mono text-xs text-zinc-200 focus:border-kiwi outline-none transition appearance-none cursor-pointer"
+                >
+                  <option value="Frontend Developer">Frontend Developer (GraphQL consumer &amp; UI)</option>
+                  <option value="API Team Member">API Team Member (Schema architect &amp; backend)</option>
+                </select>
+                <ChevronDown className="w-4 h-4 text-zinc-500 absolute right-3.5 top-3 pointer-events-none" />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-mono text-zinc-400 mb-1.5">Master Passphrase</label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" />
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  onFocus={() => setIsPasswordFocused(true)}
+                  onBlur={() => setIsPasswordFocused(false)}
+                  placeholder="Create high-entropy passphrase"
+                  className="w-full bg-[#07080d] border border-[#1f2433] rounded-xl pl-10 pr-10 py-2.5 font-mono text-xs text-zinc-200 focus:border-kiwi outline-none transition"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3.5 top-3 text-zinc-500 hover:text-zinc-300 transition"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+
+              {/* Password Entropy / Strength Bar */}
+              {password && (
+                <div className="mt-2 space-y-1">
+                  <div className="flex justify-between items-center text-[10px] font-mono">
+                    <span className="text-zinc-400">Entropy: {entropy} bits</span>
+                    <span className={strength.text}>{strength.label}</span>
+                  </div>
+                  <div className="w-full h-1.5 rounded-full bg-[#181d2a] overflow-hidden">
+                    <div
+                      className={`h-full ${strength.color} transition-all duration-300`}
+                      style={{ width: `${Math.min((entropy / 100) * 100, 100)}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <div className="pt-2">
+              <label className="flex items-start gap-2.5 text-xs font-mono text-zinc-400 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  required
+                  checked={agreeTerms}
+                  onChange={(e) => setAgreeTerms(e.target.checked)}
+                  className="mt-0.5 rounded border-[#1f2433] bg-[#07080d] text-kiwi focus:ring-0"
+                />
+                <span>I agree to Kiwi Engine's Developer License &amp; Zero-Trust Data Agreement.</span>
+              </label>
+            </div>
+
+            <button
+              type="submit"
+              className="w-full py-3 rounded-xl font-mono text-xs font-bold bg-kiwi text-black hover:bg-kiwi-bright transition shadow-[0_0_20px_rgba(184,255,44,0.25)] flex items-center justify-center gap-2 mt-4"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>Create Kiwi Engine Account</span>
+            </button>
+          </form>
+        )}
       </div>
 
-      {/* Step 1: Entropy Password Meter */}
-      {activeStep === 1 && (
-        <div className="p-8 rounded-xl border border-[#1f2433] bg-[#0c0e16] space-y-6">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-kiwi/10 border border-kiwi/30 text-kiwi flex items-center justify-center">
-              <KeyRound className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-white">Step 1: Cryptographic Entropy Meter</h2>
-              <p className="text-xs text-zinc-400">Calculates Shannon entropy bits across symbol pools and length.</p>
-            </div>
+      {/* Zero-Trust Verification Studio Expandable Drawer */}
+      <div className="mt-6 p-4 rounded-xl border border-[#1f2433] bg-[#0c0e16]">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
+            <Shield className="w-4 h-4 text-kiwi" />
+            <span>Zero-Trust Verification: Shannon Entropy, TOTP &amp; FIDO2</span>
           </div>
-
-          <div>
-            <label className="block text-xs font-mono text-zinc-400 mb-2">Master Developer Passphrase:</label>
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="e.g. quantum-rust-ast-42k-rps!#2026"
-              className="w-full bg-[#07080d] border border-[#1f2433] px-4 py-3 rounded-lg font-mono text-sm text-zinc-200 focus:border-kiwi outline-none"
-            />
-          </div>
-
-          {/* Entropy Gauge */}
-          <div className="space-y-2">
-            <div className="flex justify-between items-center text-xs font-mono">
-              <span className="text-zinc-400">Calculated Entropy: <strong className="text-white">{entropy} bits</strong></span>
-              <span className={`font-bold ${strength.text}`}>{strength.label}</span>
-            </div>
-            <div className="w-full h-2 rounded-full bg-[#181d2a] overflow-hidden">
-              <div 
-                className={`h-full ${strength.color} transition-all duration-300`}
-                style={{ width: `${Math.min((entropy / 100) * 100, 100)}%` }}
-              />
-            </div>
-          </div>
-
-          <div className="flex justify-end pt-4 border-t border-[#1a1f2e]">
-            <button
-              onClick={() => setActiveStep(2)}
-              className="px-5 py-2.5 rounded-lg font-mono text-xs font-bold bg-kiwi text-black hover:bg-kiwi-bright transition shadow-[0_0_15px_rgba(184,255,44,0.3)] flex items-center gap-2"
-            >
-              <span>Proceed to Step 2</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
+          <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
+            Argon2id Active
+          </span>
         </div>
-      )}
-
-      {/* Step 2: 6-Digit TOTP */}
-      {activeStep === 2 && (
-        <div className="p-8 rounded-xl border border-[#1f2433] bg-[#0c0e16] space-y-6">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-sky-400/10 border border-sky-400/30 text-sky-400 flex items-center justify-center">
-              <Smartphone className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-white">Step 2: Time-Based OTP Authenticator</h2>
-              <p className="text-xs text-zinc-400">Enter the 6-digit verification code from your authenticator app.</p>
-            </div>
-          </div>
-
-          <div className="flex justify-center gap-3 my-6">
-            {totp.map((digit, i) => (
-              <input
-                key={i}
-                id={`totp-${i}`}
-                type="text"
-                maxLength={1}
-                value={digit}
-                onChange={(e) => handleTotpChange(i, e.target.value)}
-                onKeyDown={(e) => handleTotpKeyDown(i, e)}
-                className="w-12 h-14 text-center font-mono text-2xl font-bold bg-[#07080d] border border-[#1f2433] rounded-lg text-kiwi focus:border-kiwi outline-none"
-              />
-            ))}
-          </div>
-
-          <div className="text-center">
-            <button
-              onClick={() => setTotp(['8', '4', '2', '0', '9', '1'])}
-              className="font-mono text-xs text-zinc-500 hover:text-kiwi transition underline"
-            >
-              Autofill Demo Code (842091)
-            </button>
-          </div>
-
-          <div className="flex justify-between items-center pt-4 border-t border-[#1a1f2e]">
-            <button
-              onClick={() => setActiveStep(1)}
-              className="px-4 py-2 rounded-lg font-mono text-xs text-zinc-400 hover:text-white"
-            >
-              ← Back to Step 1
-            </button>
-            <button
-              onClick={() => setActiveStep(3)}
-              className="px-5 py-2.5 rounded-lg font-mono text-xs font-bold bg-kiwi text-black hover:bg-kiwi-bright transition shadow-[0_0_15px_rgba(184,255,44,0.3)] flex items-center gap-2"
-            >
-              <span>Proceed to Step 3</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Step 3: FIDO2 WebAuthn Radar Scanner */}
-      {activeStep === 3 && (
-        <div className="p-8 rounded-xl border border-[#1f2433] bg-[#0c0e16] text-center space-y-6">
-          <div className="max-w-md mx-auto">
-            <div className="w-10 h-10 rounded-lg bg-purple-400/10 border border-purple-400/30 text-purple-400 flex items-center justify-center mx-auto mb-3">
-              <Fingerprint className="w-6 h-6" />
-            </div>
-            <h2 className="text-xl font-bold text-white">Step 3: FIDO2 Hardware Radar Scanner</h2>
-            <p className="text-xs text-zinc-400 mt-1">Touch your security key (YubiKey) or authorize via TouchID / FaceID.</p>
-          </div>
-
-          {/* Interactive Radar Visualizer */}
-          <div className="py-6 flex justify-center">
-            <div 
-              onClick={triggerFidoScan}
-              className={`w-44 h-44 rounded-full border-2 relative grid place-items-center cursor-pointer transition-all ${
-                scanVerified
-                  ? 'border-kiwi bg-kiwi/10 shadow-[0_0_40px_rgba(184,255,44,0.4)]'
-                  : isScanning
-                  ? 'border-sky-400 bg-sky-400/10 shadow-[0_0_40px_rgba(56,189,248,0.4)]'
-                  : 'border-[#1f2433] bg-[#07080d] hover:border-kiwi/50'
-              }`}
-            >
-              {/* Radar Sweeping Beam */}
-              {isScanning && (
-                <div className="absolute inset-0 rounded-full border-t-2 border-sky-400 animate-spin" />
-              )}
-
-              {scanVerified ? (
-                <CheckCircle2 className="w-16 h-16 text-kiwi animate-bounce" />
-              ) : (
-                <Fingerprint className={`w-16 h-16 ${isScanning ? 'text-sky-400 animate-pulse' : 'text-zinc-500 hover:text-kiwi'} transition-colors`} />
-              )}
-            </div>
-          </div>
-
-          <div>
-            {scanVerified ? (
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-kiwi/15 border border-kiwi text-kiwi font-mono text-xs font-bold">
-                <CheckCircle2 className="w-4 h-4" />
-                <span>Identity Cryptographically Attested // FIDO2 Verified</span>
-              </div>
-            ) : (
-              <button
-                onClick={triggerFidoScan}
-                disabled={isScanning}
-                className="px-6 py-2.5 rounded-lg font-mono text-xs font-bold bg-kiwi text-black hover:bg-kiwi-bright transition shadow-[0_0_20px_rgba(184,255,44,0.3)]"
-              >
-                {isScanning ? 'Attesting Hardware Token...' : 'Touch Security Key to Attest'}
-              </button>
-            )}
-          </div>
-        </div>
-      )}
+      </div>
     </div>
   );
 }

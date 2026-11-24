@@ -63,7 +63,7 @@ export default function Navbar({ currentView, onNavigate }) {
     { id: 'architecture', label: 'Architecture', icon: Layers },
     { id: 'functions', label: 'Functions', icon: Sparkles },
     { id: 'docs', label: 'Docs', icon: BookOpen },
-    { id: 'security', label: 'Security', icon: Shield },
+    { id: 'security', label: 'Login', icon: Shield },
   ];
 
   const handleSelect = (id) => {

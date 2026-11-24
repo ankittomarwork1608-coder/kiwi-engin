@@ -98,18 +98,18 @@ export default function NeonLogo({ size = 'md', className = '' }) {
       <div className="flex flex-col">
         <div className="flex items-center gap-1.5 leading-none">
           <span className="font-extrabold text-white text-[15px] tracking-tight font-sans">
-            APIFORGE
+            KIWI
           </span>
           <span className="font-extrabold text-kiwi text-[15px] tracking-tight font-sans neon-text-glow">
-            PORTAL
+            ENGINE
           </span>
           <span className="ml-1 px-1.5 py-0.5 text-[9px] font-mono font-bold rounded bg-kiwi/15 border border-kiwi/40 text-kiwi shadow-[0_0_8px_rgba(184,255,44,0.3)]">
-            v1.0
+            v2.4
           </span>
         </div>
         <span className="text-[10px] font-mono text-zinc-400 mt-0.5 flex items-center gap-1">
           <span className="w-1.5 h-1.5 rounded-full bg-kiwi animate-ping" />
-          <span>REST ➔ GraphQL Engine</span>
+          <span>High-Performance Compiler</span>
         </span>
       </div>
     </div>
