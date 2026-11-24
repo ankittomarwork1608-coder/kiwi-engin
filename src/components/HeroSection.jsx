@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import QuantumHub from './QuantumHub';
+import KiwiAnimation from './KiwiAnimation';
 import { ArrowRight, Copy, Check, Terminal, ShieldCheck, Cpu } from 'lucide-react';
 
 export default function HeroSection({ onNavigate }) {
@@ -91,8 +91,8 @@ export default function HeroSection({ onNavigate }) {
         </div>
       </div>
 
-      {/* Centerpiece Visualizer */}
-      <QuantumHub />
+      {/* Centerpiece Animation */}
+      <KiwiAnimation />
     </section>
   );
 }
