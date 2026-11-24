@@ -211,7 +211,7 @@ export default function QuantumHub() {
             </span>
             <span className="text-[#FF9F43] font-semibold">{current.ingestTime} HTTP/2</span>
           </div>
-          <div className="p-4 flex-1 overflow-x-auto font-mono text-xs leading-relaxed text-[#B0B0B0] bg-[#080808]">
+          <div className="p-4 flex-1 overflow-x-auto max-h-[240px] lg:max-h-none font-mono text-xs leading-relaxed text-[#B0B0B0] bg-[#080808]">
             <pre className="m-0 text-[#B0B0B0]">{current.json}</pre>
           </div>
         </div>
@@ -255,7 +255,7 @@ export default function QuantumHub() {
             </span>
             <span className="text-[#FF7900] font-semibold">Zero-Overhead AST</span>
           </div>
-          <div className="p-4 flex-1 overflow-x-auto font-mono text-xs leading-relaxed text-[#FF9F43] bg-[#080808]">
+          <div className="p-4 flex-1 overflow-x-auto max-h-[240px] lg:max-h-none font-mono text-xs leading-relaxed text-[#FF9F43] bg-[#080808]">
             <pre className="m-0 text-[#FF9F43]">{current.sdl}</pre>
           </div>
         </div>

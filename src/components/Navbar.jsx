@@ -50,12 +50,13 @@ export default function Navbar({ currentView, onNavigate }) {
 
   return (
     <header className="sticky top-0 z-50 bg-[#080808] border-b border-[#292929] select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      {/* Primary Brand & Top Actions Row */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
         
         {/* Brand: Kiwi Engine */}
         <div
           onClick={() => handleSelect('platform')}
-          className="flex items-center gap-3 cursor-pointer"
+          className="flex items-center gap-3 cursor-pointer shrink-0"
         >
           <div className="w-9 h-9 bg-[#FF7900] rounded-[2px] flex items-center justify-center font-bold text-black text-base shadow-sm font-mono shrink-0">
             KE
@@ -75,8 +76,8 @@ export default function Navbar({ currentView, onNavigate }) {
           </div>
         </div>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden xl:flex items-center gap-1 bg-[#101010] p-1.5 border border-[#292929] rounded-[3px]">
+        {/* Large Desktop Navigation Links */}
+        <nav className="hidden 2xl:flex items-center gap-1 bg-[#101010] p-1.5 border border-[#292929] rounded-[3px]">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = currentView === item.id;
@@ -98,7 +99,7 @@ export default function Navbar({ currentView, onNavigate }) {
         </nav>
 
         {/* Right Action Section */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           {/* Role Dropdown */}
           <div className="relative hidden sm:block">
             <button
@@ -146,19 +147,44 @@ export default function Navbar({ currentView, onNavigate }) {
             Sign In
           </button>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden p-2 text-[#858585] hover:text-white border border-[#292929] rounded-[2px] bg-[#171717]"
+            className="2xl:hidden p-2 text-[#858585] hover:text-white border border-[#292929] rounded-[2px] bg-[#171717]"
+            title="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
+      {/* Sub-Bar for ALL Screens under 2xl: Always Visible, Scrollable Navigation Strip */}
+      <div className="2xl:hidden bg-[#101010] border-t border-[#292929] px-4 py-2 overflow-x-auto scrollbar-none">
+        <div className="flex items-center gap-1.5 min-w-max">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = currentView === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => handleSelect(item.id)}
+                className={`px-3 py-1.5 text-xs font-semibold font-mono rounded-[2px] transition-colors flex items-center gap-1.5 shrink-0 ${
+                  active
+                    ? 'bg-[#FF7900] text-black font-bold shadow-sm'
+                    : 'text-[#B0B0B0] bg-[#171717] hover:text-white hover:bg-[#202020] border border-[#292929]'
+                }`}
+              >
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-black' : 'text-[#858585]'}`} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden bg-[#101010] border-b border-[#292929] px-4 py-4 space-y-2">
+        <div className="2xl:hidden bg-[#101010] border-t border-[#292929] px-4 py-4 space-y-2">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = currentView === item.id;

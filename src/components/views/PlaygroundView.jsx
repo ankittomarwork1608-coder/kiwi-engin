@@ -598,21 +598,21 @@ export default function PlaygroundView() {
             </span>
             <button
               onClick={checkRustStatus}
-              title="Click to re-ping Rust Core backend"
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border transition ${
+              title="Click to re-ping backend server on port 8080"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[2px] text-[11px] font-mono border transition-colors ${
                 rustServerOnline
-                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                  : 'bg-amber-500/10 border-amber-500/30 text-amber-400 hover:bg-amber-500/20'
+                  ? 'bg-[#22C55E]/10 border-[#22C55E]/30 text-[#22C55E]'
+                  : 'bg-[#F59E0B]/10 border-[#F59E0B]/30 text-[#F59E0B] hover:bg-[#F59E0B]/20'
               }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${rustServerOnline ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
-              {rustServerOnline ? 'Rust Core Engine: Connected (:8080)' : 'Rust Engine: Emulation Mode (Run `cargo run`)'}
+              <span className={`w-1.5 h-1.5 rounded-[1px] ${rustServerOnline ? 'bg-[#22C55E]' : 'bg-[#F59E0B]'}`} />
+              {rustServerOnline ? 'Core Backend: Connected (:8080)' : 'Core Backend: Offline (Emulation Mode)'}
             </button>
           </div>
-          <h1 className="text-3xl font-extrabold text-white mt-1">
+          <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-1">
             Interactive REST ➔ GraphQL AST Compiler
           </h1>
-          <p className="text-sm text-zinc-400 mt-1">
+          <p className="text-[15px] text-[#B0B0B0] mt-1">
             Paste any untyped JSON payload or choose an enterprise API preset to synthesize production schemas in sub-milliseconds.
           </p>
         </div>
@@ -620,13 +620,13 @@ export default function PlaygroundView() {
         {/* Category & Preset Selector */}
         <div className="flex flex-col items-end gap-2.5">
           {/* Category Tabs */}
-          <div className="flex items-center gap-1 bg-[#090a0f] p-1 rounded-lg border border-[#1f2433]">
+          <div className="flex items-center gap-1 bg-[#101010] p-1 rounded-[3px] border border-[#292929]">
             <button
               onClick={() => setActiveCategory('ai')}
-              className={`px-2.5 py-1 rounded text-xs font-mono font-medium transition flex items-center gap-1 ${
+              className={`px-3 py-1 rounded-[2px] text-xs font-mono font-medium transition-colors flex items-center gap-1 ${
                 activeCategory === 'ai'
-                  ? 'bg-kiwi text-black font-semibold shadow-[0_0_12px_rgba(184,255,44,0.3)]'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-[#FF7900] text-black font-bold'
+                  : 'text-[#B0B0B0] hover:text-white'
               }`}
             >
               <span>🤖</span>
@@ -634,10 +634,10 @@ export default function PlaygroundView() {
             </button>
             <button
               onClick={() => setActiveCategory('payments')}
-              className={`px-2.5 py-1 rounded text-xs font-mono font-medium transition ${
+              className={`px-3 py-1 rounded-[2px] text-xs font-mono font-medium transition-colors ${
                 activeCategory === 'payments'
-                  ? 'bg-kiwi text-black font-semibold shadow-[0_0_12px_rgba(184,255,44,0.3)]'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-[#FF7900] text-black font-bold'
+                  : 'text-[#B0B0B0] hover:text-white'
               }`}
             >
               <span>💳</span>

@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "bun test",
+    "backend": "bun run backend/server.js",
     "backend:dev": "cd backend && cargo run",
     "backend:build": "cd backend && cargo build --release"
   },
