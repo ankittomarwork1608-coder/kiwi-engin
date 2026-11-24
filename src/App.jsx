@@ -2,9 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import PlatformView from './components/views/PlatformView';
-import SchemaForgeView from './components/views/SchemaForgeView';
-import QueryPlaygroundView from './components/views/QueryPlaygroundView';
-import EndpointVaultView from './components/views/EndpointVaultView';
+import WorkbenchView from './components/views/WorkbenchView';
 import ArchitectureView from './components/views/ArchitectureView';
 import FunctionsView from './components/views/FunctionsView';
 import DocsView from './components/views/DocsView';
@@ -12,8 +10,9 @@ import AuthView from './components/views/AuthView';
 import { ToastProvider } from './context/ToastContext';
 
 export default function App() {
-  const [currentView, setCurrentView] = useState('forge');
+  const [currentView, setCurrentView] = useState('platform');
   const [activePlaygroundEndpoint, setActivePlaygroundEndpoint] = useState(null);
+  const [workbenchSubTab, setWorkbenchSubTab] = useState('forge');
   const canvasRef = useRef(null);
   const spotlightRef = useRef(null);
 
@@ -95,18 +94,25 @@ export default function App() {
   }, []);
 
   const handleNavigate = (view) => {
-    setCurrentView(view);
+    if (view === 'forge') {
+      setCurrentView('workbench');
+      setWorkbenchSubTab('forge');
+    } else if (view === 'playground') {
+      setCurrentView('workbench');
+      setWorkbenchSubTab('playground');
+    } else if (view === 'vault') {
+      setCurrentView('workbench');
+      setWorkbenchSubTab('vault');
+    } else {
+      setCurrentView(view);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenPlayground = (endpoint) => {
     setActivePlaygroundEndpoint(endpoint || null);
-    setCurrentView('playground');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleOpenForge = () => {
-    setCurrentView('forge');
+    setCurrentView('workbench');
+    setWorkbenchSubTab('playground');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -128,29 +134,17 @@ export default function App() {
           <Navbar currentView={currentView} onNavigate={handleNavigate} />
           
           <main className="flex-1">
-            {currentView === 'forge' && (
-              <SchemaForgeView 
-                onOpenPlayground={handleOpenPlayground} 
-                onOpenVault={() => handleNavigate('vault')} 
-              />
-            )}
-            {currentView === 'playground' && (
-              <QueryPlaygroundView 
-                initialEndpoint={activePlaygroundEndpoint} 
-                onOpenForge={handleOpenForge} 
-              />
-            )}
-            {currentView === 'vault' && (
-              <EndpointVaultView 
-                onOpenPlayground={handleOpenPlayground} 
-                onOpenForge={handleOpenForge} 
-              />
-            )}
             {currentView === 'platform' && <PlatformView onNavigate={handleNavigate} />}
+            {currentView === 'workbench' && (
+              <WorkbenchView 
+                initialSubTab={workbenchSubTab} 
+                initialEndpoint={activePlaygroundEndpoint} 
+              />
+            )}
             {currentView === 'architecture' && <ArchitectureView />}
             {currentView === 'functions' && <FunctionsView />}
             {currentView === 'docs' && <DocsView onNavigate={handleNavigate} />}
-            {currentView === 'auth' && <AuthView />}
+            {(currentView === 'security' || currentView === 'auth') && <AuthView />}
           </main>
 
           <Footer onNavigate={handleNavigate} />

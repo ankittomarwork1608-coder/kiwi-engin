@@ -21,11 +21,11 @@ export default function Footer({ onNavigate }) {
         {/* Quick Nav Links */}
         <div className="flex flex-wrap items-center gap-4 text-zinc-400">
           <button onClick={() => onNavigate('platform')} className="hover:text-kiwi transition">Platform</button>
-          <button onClick={() => onNavigate('playground')} className="hover:text-kiwi transition">Workbench</button>
+          <button onClick={() => onNavigate('workbench')} className="hover:text-kiwi transition">Workbench</button>
           <button onClick={() => onNavigate('architecture')} className="hover:text-kiwi transition">Architecture</button>
-          <button onClick={() => onNavigate('functions')} className="hover:text-kiwi transition">Directives</button>
+          <button onClick={() => onNavigate('functions')} className="hover:text-kiwi transition">Functions</button>
           <button onClick={() => onNavigate('docs')} className="hover:text-kiwi transition">Docs</button>
-          <button onClick={() => onNavigate('auth')} className="hover:text-kiwi transition">Security</button>
+          <button onClick={() => onNavigate('security')} className="hover:text-kiwi transition">Security</button>
         </div>
 
         {/* Live Status Indicator */}

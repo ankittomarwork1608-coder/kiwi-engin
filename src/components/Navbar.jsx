@@ -59,12 +59,11 @@ export default function Navbar({ currentView, onNavigate }) {
 
   const navItems = [
     { id: 'platform', label: 'Platform', icon: Cpu },
-    { id: 'forge', label: 'Schema Forge', icon: Sparkles },
-    { id: 'playground', label: 'Query Playground', icon: Play },
-    { id: 'vault', label: 'Endpoint Vault', icon: Database },
+    { id: 'workbench', label: 'Workbench', icon: Terminal },
     { id: 'architecture', label: 'Architecture', icon: Layers },
-    { id: 'auth', label: 'Security & Auth', icon: Shield },
+    { id: 'functions', label: 'Functions', icon: Sparkles },
     { id: 'docs', label: 'Docs', icon: BookOpen },
+    { id: 'security', label: 'Security', icon: Shield },
   ];
 
   const handleSelect = (id) => {
@@ -179,12 +178,12 @@ export default function Navbar({ currentView, onNavigate }) {
             <span>Reset</span>
           </button>
 
-          {/* Launch Studio Button */}
+          {/* Launch Workbench Button */}
           <button
-            onClick={() => handleSelect('forge')}
+            onClick={() => handleSelect('workbench')}
             className="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-kiwi text-black hover:bg-kiwi-bright transition shadow-[0_0_15px_rgba(184,255,44,0.25)] flex items-center gap-1.5"
           >
-            <span>Schema Forge</span>
+            <span>Workbench</span>
             <span className="text-black font-mono">→</span>
           </button>
 

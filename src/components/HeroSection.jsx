@@ -68,7 +68,7 @@ export default function HeroSection({ onNavigate }) {
         {/* CTA Button Group */}
         <div className="flex flex-wrap items-center justify-center gap-3.5">
           <button
-            onClick={() => onNavigate('playground')}
+            onClick={() => onNavigate('workbench')}
             className="px-6 py-3 rounded-lg font-semibold text-sm bg-kiwi text-black hover:bg-kiwi-bright transition-all shadow-[0_0_30px_rgba(184,255,44,0.35)] hover:scale-105 flex items-center gap-2"
           >
             <span>Launch Interactive Workbench</span>
