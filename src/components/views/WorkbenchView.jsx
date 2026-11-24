@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Sparkles, Play, Database, Cpu } from 'lucide-react';
+import { Sparkles, Play, Database, Cpu, Zap } from 'lucide-react';
 import SchemaForgeView from './SchemaForgeView';
 import QueryPlaygroundView from './QueryPlaygroundView';
 import EndpointVaultView from './EndpointVaultView';
 import PlaygroundView from './PlaygroundView';
+import FunctionsView from './FunctionsView';
 
 export default function WorkbenchView({ initialSubTab = 'forge', initialEndpoint = null }) {
   const [activeTab, setActiveTab] = useState(initialSubTab);
@@ -33,6 +34,7 @@ export default function WorkbenchView({ initialSubTab = 'forge', initialEndpoint
 
   const tabs = [
     { id: 'forge', label: 'Schema Forge', icon: Sparkles, desc: 'REST ➔ GraphQL SDL' },
+    { id: 'custom', label: 'Custom REST Function', icon: Zap, desc: 'Interactive Function Studio' },
     { id: 'playground', label: 'Query Playground', icon: Play, desc: 'Mock Query Proxy & AST' },
     { id: 'vault', label: 'Endpoint Vault', icon: Database, desc: 'Schema Repository & Sync' },
     { id: 'rust', label: 'Rust Engine (SIMD)', icon: Cpu, desc: 'Zero-Copy Compiler' },
@@ -85,6 +87,7 @@ export default function WorkbenchView({ initialSubTab = 'forge', initialEndpoint
             onOpenVault={handleOpenVault}
           />
         )}
+        {activeTab === 'custom' && <FunctionsView />}
         {activeTab === 'playground' && (
           <QueryPlaygroundView
             initialEndpointData={playgroundEndpoint}
