@@ -1,19 +1,19 @@
 import React from 'react';
 import {
-  LayoutDashboard,
-  ReceiptText,
-  Code2,
+  Layers,
+  Terminal,
   Cpu,
-  FileText,
+  FileCode,
   BookOpen,
+  ShieldCheck,
+  BarChart3,
+  ReceiptText,
   Settings,
   ChevronLeft,
   ChevronRight,
   Globe,
   LogOut,
-  Plus,
-  ShieldCheck,
-  Building2
+  Plus
 } from 'lucide-react';
 
 export default function Sidebar({
@@ -25,12 +25,14 @@ export default function Sidebar({
   onCloseMobile
 }) {
   const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, badge: 'LIVE' },
-    { id: 'transactions', label: 'Ledger & Transactions', icon: ReceiptText, badge: '124k' },
-    { id: 'workbench', label: 'Workbench (PRD)', icon: Code2, badge: 'Studio' },
-    { id: 'architecture', label: 'Pipeline Architecture', icon: Cpu },
-    { id: 'functions', label: 'Functions & Rules', icon: FileText },
-    { id: 'docs', label: 'Documentation', icon: BookOpen },
+    { id: 'platform', label: 'Platform & Engine', icon: Layers },
+    { id: 'workbench', label: 'Developer Workbench', icon: Terminal, badge: 'PRD' },
+    { id: 'architecture', label: 'Compiler Architecture', icon: Cpu },
+    { id: 'functions', label: 'Functions & SDKs', icon: FileCode },
+    { id: 'docs', label: 'Technical Docs', icon: BookOpen },
+    { id: 'security', label: 'Security & Policies', icon: ShieldCheck, badge: 'SOC2' },
+    { id: 'dashboard', label: 'Financial Dashboard', icon: BarChart3, badge: 'LIVE' },
+    { id: 'transactions', label: 'General Ledger', icon: ReceiptText, badge: '124k' },
     { id: 'settings', label: 'Settings', icon: Settings },
   ];
 
@@ -55,25 +57,25 @@ export default function Sidebar({
         {/* Header / Brand */}
         <div className="h-20 border-b border-[#292929] px-4 flex items-center justify-between">
           <div
-            onClick={() => onNavigate('landing')}
+            onClick={() => onNavigate('platform')}
             className="flex items-center gap-3 cursor-pointer group"
           >
             {/* Rectangular Box Logo */}
-            <div className="w-10 h-10 rounded-[2px] bg-[#FF7900] text-black font-extrabold flex items-center justify-center font-mono text-lg shadow-[0_0_15px_rgba(255,121,0,0.25)] shrink-0">
-              KL
+            <div className="w-10 h-10 rounded-[2px] bg-[#FF7900] text-black font-extrabold flex items-center justify-center font-mono text-lg shadow-sm shrink-0">
+              KE
             </div>
             {!isCollapsed && (
               <div className="overflow-hidden">
                 <div className="flex items-center gap-2">
                   <span className="font-bold text-white text-base tracking-tight font-sans">
-                    KIWI LEDGER
+                    KIWI ENGINE
                   </span>
                   <span className="px-1.5 py-0.5 rounded-[2px] bg-[#202020] border border-[#292929] text-[10px] font-mono text-[#FF9F43] uppercase tracking-wider font-semibold">
-                    FINTECH
+                    v2.4
                   </span>
                 </div>
                 <div className="text-xs text-[#858585] font-mono truncate">
-                  Enterprise Ledger v2.4
+                  Zero-Copy AST Compiler
                 </div>
               </div>
             )}
@@ -97,19 +99,19 @@ export default function Sidebar({
         {!isCollapsed && (
           <div className="p-4 border-b border-[#292929]">
             <button
-              onClick={() => onNavigate('transactions')}
+              onClick={() => onNavigate('workbench')}
               className="w-full py-2.5 px-3 rounded-[2px] bg-[#FF7900] hover:bg-[#E66B00] text-black font-semibold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
-              <span>Record Journal Entry</span>
+              <span>Forge New Endpoint</span>
             </button>
           </div>
         )}
 
         {/* Navigation List */}
-        <div className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
+        <div className="flex-1 overflow-y-auto py-3 px-3 space-y-1">
           <div className="px-3 pb-2 text-[11px] font-mono uppercase tracking-wider text-[#858585]">
-            {!isCollapsed ? 'Platform Navigation' : '•'}
+            {!isCollapsed ? 'Platform Capabilities' : '•'}
           </div>
 
           {navItems.map((item) => {
@@ -124,7 +126,7 @@ export default function Sidebar({
                   if (onCloseMobile) onCloseMobile();
                 }}
                 title={item.label}
-                className={`w-full flex items-center gap-3.5 px-3 py-3 rounded-[2px] text-left transition-colors relative ${
+                className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded-[2px] text-left transition-colors relative ${
                   isActive
                     ? 'bg-[#171717] text-white border-l-4 border-[#FF7900] font-semibold'
                     : 'text-[#B0B0B0] hover:bg-[#171717]/60 hover:text-white font-medium'
@@ -156,26 +158,6 @@ export default function Sidebar({
               </button>
             );
           })}
-
-          {/* Section Divider */}
-          <div className="pt-4 pb-2 px-3 text-[11px] font-mono uppercase tracking-wider text-[#858585]">
-            {!isCollapsed ? 'Public & External' : '•'}
-          </div>
-
-          <button
-            onClick={() => {
-              onNavigate('landing');
-              if (onCloseMobile) onCloseMobile();
-            }}
-            className="w-full flex items-center gap-3.5 px-3 py-2.5 rounded-[2px] text-left text-[#B0B0B0] hover:bg-[#171717]/60 hover:text-white transition-colors"
-          >
-            <Globe className="w-5 h-5 text-[#858585] shrink-0" />
-            {!isCollapsed && (
-              <span className="text-[15px] font-medium font-sans">
-                Public Website
-              </span>
-            )}
-          </button>
         </div>
 
         {/* User Profile & Organization Footer */}
@@ -184,7 +166,7 @@ export default function Sidebar({
             <div className="flex items-center justify-between gap-2 p-2 rounded-[2px] bg-[#171717] border border-[#292929]">
               <div className="flex items-center gap-3 overflow-hidden">
                 <div className="w-9 h-9 rounded-[2px] bg-[#202020] border border-[#FF7900]/40 text-[#FF9F43] font-mono font-bold text-xs flex items-center justify-center shrink-0">
-                  AV
+                  KE
                 </div>
                 <div className="overflow-hidden">
                   <div className="text-sm font-semibold text-white truncate flex items-center gap-1.5">
@@ -192,7 +174,7 @@ export default function Sidebar({
                     <span className="w-1.5 h-1.5 rounded-[1px] bg-[#22C55E]" />
                   </div>
                   <div className="text-xs text-[#858585] truncate font-mono">
-                    Lead Ledger Architect
+                    Lead Engine Architect
                   </div>
                 </div>
               </div>

@@ -58,10 +58,10 @@ export default function AuthView({ onNavigate }) {
       {/* Return to Public Site */}
       <div className="absolute top-6 left-6 z-20">
         <button
-          onClick={() => onNavigate && onNavigate('landing')}
+          onClick={() => onNavigate && onNavigate('platform')}
           className="text-xs font-mono text-[#858585] hover:text-[#FF7900] transition-colors flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[#101010] border border-[#292929]"
         >
-          ← Back to Public Website
+          ← Back to Kiwi Engine
         </button>
       </div>
 
@@ -74,17 +74,17 @@ export default function AuthView({ onNavigate }) {
         {/* Brand Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 mb-3">
-            <div className="w-8 h-8 bg-[#FF7900] rounded-[2px] flex items-center justify-center font-bold text-black text-base">
-              L
+            <div className="w-8 h-8 bg-[#FF7900] rounded-[2px] flex items-center justify-center font-bold text-black text-base font-mono">
+              KE
             </div>
             <span className="text-2xl font-bold tracking-tight text-white font-sans">
-              PAYMENT<span className="text-[#FF7900]">LEDGER</span>
+              KIWI <span className="text-[#FF7900]">ENGINE</span>
             </span>
           </div>
           <p className="text-[#B0B0B0] text-[15px] font-sans">
             {authMode === 'login' 
-              ? 'Sign in to access your ledger and transactions' 
-              : 'Create an enterprise ledger account'}
+              ? 'Sign in to access your compiler workbench and ledger' 
+              : 'Create an enterprise developer account'}
           </p>
         </div>
 

@@ -16,6 +16,8 @@ export default function AppHeader({
 }) {
   const getBreadcrumbTitle = () => {
     switch (currentView) {
+      case 'platform':
+        return 'Platform & Engine Primitives';
       case 'dashboard':
         return 'Executive Financial Dashboard';
       case 'transactions':
@@ -23,15 +25,17 @@ export default function AppHeader({
       case 'workbench':
         return 'Developer Workbench & PRD Studio';
       case 'architecture':
-        return 'Pipeline & Distributed Architecture';
+        return 'Compiler Pipeline Architecture';
       case 'functions':
-        return 'Ledger Rules & Smart Functions';
+        return 'Directives, SDKs & Smart Rules';
       case 'docs':
         return 'Developer & API Documentation';
+      case 'security':
+        return 'Enterprise Security & Compliance';
       case 'settings':
         return 'Organization & Security Settings';
       default:
-        return 'Enterprise Ledger Console';
+        return 'Kiwi Engine Console';
     }
   };
 
@@ -48,7 +52,7 @@ export default function AppHeader({
 
         {/* Breadcrumb Navigation */}
         <div className="flex items-center gap-2 text-sm font-mono">
-          <span className="text-[#858585] hidden sm:inline">Kiwi Ledger</span>
+          <span className="text-[#858585] hidden sm:inline">Kiwi Engine</span>
           <ChevronRight className="w-3.5 h-3.5 text-[#858585] hidden sm:inline" />
           <span className="text-white font-semibold">{getBreadcrumbTitle()}</span>
         </div>
