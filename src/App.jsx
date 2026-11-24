@@ -76,7 +76,7 @@ export default function App() {
 
             {/* Main Application Area */}
             <div
-              className={`flex-1 flex flex-col min-h-screen transition-all duration-200 ${
+              className={`flex-1 min-w-0 flex flex-col min-h-screen transition-all duration-200 overflow-x-hidden ${
                 isSidebarCollapsed ? 'lg:pl-20' : 'lg:pl-72'
               }`}
             >
@@ -88,7 +88,7 @@ export default function App() {
               />
 
               {/* View Content */}
-              <main className="flex-1 bg-[#080808]">
+              <main className="flex-1 min-w-0 bg-[#080808]">
                 {currentView === 'workbench' && (
                   <WorkbenchView
                     initialSubTab={workbenchSubTab}

@@ -621,9 +621,9 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
       </div>
 
       {/* Main 2-Column IDE Workspace */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 min-w-0">
         {/* Left Pane: REST Ingestion Editor */}
-        <div className="rounded-xl border border-[#1f2433] bg-[#0c0e16] overflow-hidden flex flex-col shadow-2xl">
+        <div className="min-w-0 rounded-[4px] border border-[#292929] bg-[#171717] overflow-hidden flex flex-col shadow-2xl">
           {/* Endpoint Bar */}
           <div className="p-3 bg-[#111420] border-b border-[#1f2433] flex flex-wrap items-center gap-2">
             <select
@@ -787,7 +787,7 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
         </div>
 
         {/* Right Pane: Compiled Output Preview */}
-        <div className="rounded-xl border border-[#1f2433] bg-[#0c0e16] overflow-hidden flex flex-col shadow-2xl">
+        <div className="min-w-0 rounded-[4px] border border-[#292929] bg-[#171717] overflow-hidden flex flex-col shadow-2xl">
           {/* Top Tabs & Actions */}
           <div className="p-3 bg-[#111420] border-b border-[#1f2433] flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1 bg-[#090a0f] p-1 rounded-lg border border-[#1f2433]">
@@ -847,9 +847,9 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
           </div>
 
           {/* Compiled Output View */}
-          <div className="p-4 flex-1 bg-[#07080e] overflow-auto">
+          <div className="p-4 flex-1 bg-[#080808] overflow-auto max-h-[540px] min-w-0">
             {synthesisResult ? (
-              <pre className="font-mono text-xs leading-relaxed text-emerald-300/90 m-0">
+              <pre className="font-mono text-xs leading-relaxed text-[#FF9F43] m-0 whitespace-pre-wrap break-words">
                 {outputTab === 'sdl' ? synthesisResult.sdl : synthesisResult.typescript}
               </pre>
             ) : (

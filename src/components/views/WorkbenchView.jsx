@@ -43,7 +43,7 @@ export default function WorkbenchView({ initialSubTab = 'forge', initialEndpoint
   return (
     <div className="min-h-screen">
       {/* Workbench Sub-Navigation Bar */}
-      <div className="sticky top-16 z-40 bg-[#101010]/95 backdrop-blur-md border-b border-[#292929] px-4 sm:px-6 lg:px-8 py-3">
+      <div className="bg-[#101010] border-b border-[#292929] px-4 sm:px-6 lg:px-8 py-3">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-[1px] bg-[#FF7900]" />
@@ -56,7 +56,7 @@ export default function WorkbenchView({ initialSubTab = 'forge', initialEndpoint
           </div>
 
           {/* Sub-tabs pills */}
-          <div className="flex items-center gap-1.5 p-1 rounded-[2px] bg-[#080808] border border-[#292929]">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-[2px] bg-[#080808] border border-[#292929]">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
