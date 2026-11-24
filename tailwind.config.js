@@ -7,55 +7,49 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Premium Black & Orange Palette
+        main: '#080808',
+        secondary: '#101010',
+        card: '#171717',
+        elevated: '#202020',
+        'border-ui': '#292929',
+        orange: {
+          DEFAULT: '#FF7900',
+          hover: '#E66B00',
+          secondary: '#FF9F43',
+          dim: 'rgba(255, 121, 0, 0.12)',
+          border: 'rgba(255, 121, 0, 0.3)',
+        },
         kiwi: {
-          DEFAULT: '#B8FF2C',
-          bright: '#CDFF6A',
-          dim: 'rgba(184, 255, 44, 0.12)',
-          border: 'rgba(184, 255, 44, 0.28)',
-          glow: 'rgba(184, 255, 44, 0.4)',
+          DEFAULT: '#FF7900',
+          bright: '#FF9F43',
+          hover: '#E66B00',
+          dim: 'rgba(255, 121, 0, 0.12)',
+          border: '#292929',
+          glow: 'rgba(255, 121, 0, 0.25)',
         },
         obsidian: {
-          DEFAULT: '#090A0F',
-          darker: '#06070a',
-          surface: '#0E1017',
-          hover: '#151824',
-          border: '#1f2433',
+          DEFAULT: '#080808',
+          darker: '#050505',
+          surface: '#171717',
+          hover: '#202020',
+          border: '#292929',
+        },
+        text: {
+          primary: '#FFFFFF',
+          secondary: '#B0B0B0',
+          muted: '#858585',
+        },
+        status: {
+          success: '#22C55E',
+          error: '#EF4444',
+          warning: '#F59E0B',
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Inter', 'Manrope', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
-      animation: {
-        'beacon': 'beacon 1.6s ease-in-out infinite alternate',
-        'spin-slow': 'spin 12s linear infinite',
-        'spin-reverse': 'spin-reverse 7s linear infinite',
-        'float': 'float 6s ease-in-out infinite alternate',
-        'glow-pulse': 'glow 2s ease-in-out infinite alternate',
-        'radar-sweep': 'radar 3s linear infinite',
-      },
-      keyframes: {
-        beacon: {
-          '0%': { transform: 'scale(0.85)', opacity: '0.6' },
-          '100%': { transform: 'scale(1.25)', opacity: '1' },
-        },
-        'spin-reverse': {
-          'to': { transform: 'rotate(-360deg)' },
-        },
-        float: {
-          '0%': { transform: 'translateY(0px) rotate(0deg)' },
-          '50%': { transform: 'translateY(-12px) rotate(1.5deg)' },
-          '100%': { transform: 'translateY(8px) rotate(-1.5deg)' },
-        },
-        glow: {
-          '0%': { transform: 'scale(0.9)', opacity: '0.5' },
-          '100%': { transform: 'scale(1.3)', opacity: '0.9' },
-        },
-        radar: {
-          'from': { transform: 'rotate(0deg)' },
-          'to': { transform: 'rotate(360deg)' },
-        }
-      }
     },
   },
   plugins: [],

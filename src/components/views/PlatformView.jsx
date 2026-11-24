@@ -73,7 +73,7 @@ export default function PlatformView({ onNavigate }) {
           </div>
 
           <div className="p-6 rounded-xl bg-[#0d1018] border border-[#1f2433] hover:border-kiwi/40 transition group">
-            <div className="w-10 h-10 rounded-lg bg-purple-400/10 border border-purple-400/30 text-purple-400 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+            <div className="w-10 h-10 rounded-[2px] bg-[#FF9F43]/10 border border-[#FF9F43]/30 text-[#FF9F43] flex items-center justify-center mb-4 transition">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <h3 className="text-lg font-bold text-white mb-2">Federation 2.0 Subgraph Ready</h3>

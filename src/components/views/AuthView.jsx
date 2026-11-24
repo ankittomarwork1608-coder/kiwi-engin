@@ -1,387 +1,307 @@
 import React, { useState } from 'react';
-import {
-  Shield,
-  KeyRound,
-  Smartphone,
-  Fingerprint,
-  CheckCircle2,
-  Lock,
-  Mail,
-  User,
-  ArrowRight,
-  Eye,
-  EyeOff,
-  Sparkles,
-  UserCheck,
-  Check,
-  ChevronDown,
-} from 'lucide-react';
-import CoolKiwiAnimation from '../CoolKiwiAnimation';
-import LiquidMotionBackdrop from '../LiquidMotionBackdrop';
+import { Lock, Mail, User, Eye, EyeOff, ArrowRight, ShieldCheck, Check } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import storageService from '../../services/storageService';
 
-export default function AuthView() {
+export default function AuthView({ onNavigate }) {
   const { showToast } = useToast();
+  const [authMode, setAuthMode] = useState('login'); // 'login' | 'create'
 
-  // Primary Tab: 'login' | 'create' | 'security_tools'
-  const [authMode, setAuthMode] = useState('login');
-
-  // Input states
+  // Form states
   const [email, setEmail] = useState('');
-  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
   const [fullName, setFullName] = useState('');
-  const [selectedRole, setSelectedRole] = useState('Frontend Developer');
   const [rememberMe, setRememberMe] = useState(true);
   const [agreeTerms, setAgreeTerms] = useState(false);
+  const [selectedRole, setSelectedRole] = useState('Frontend Developer');
 
-  // Security Studio States
-  const [activeStep, setActiveStep] = useState(1);
-  const [totp, setTotp] = useState(['', '', '', '', '', '']);
-  const [isScanning, setIsScanning] = useState(false);
-  const [scanVerified, setScanVerified] = useState(false);
-
-  // Password Entropy Calculator
-  const calculateEntropy = (str) => {
-    if (!str) return 0;
-    let pool = 0;
-    if (/[a-z]/.test(str)) pool += 26;
-    if (/[A-Z]/.test(str)) pool += 26;
-    if (/[0-9]/.test(str)) pool += 10;
-    if (/[^a-zA-Z0-9]/.test(str)) pool += 32;
-    return Math.round(str.length * Math.log2(pool || 1));
-  };
-
-  const entropy = calculateEntropy(password);
-  const getStrengthTier = () => {
-    if (entropy === 0) return { label: 'Empty', color: 'bg-zinc-700', text: 'text-zinc-500' };
-    if (entropy < 40) return { label: 'Weak (Vulnerable)', color: 'bg-rose-500', text: 'text-rose-400' };
-    if (entropy < 65) return { label: 'Moderate', color: 'bg-amber-500', text: 'text-amber-400' };
-    if (entropy < 90) return { label: 'Strong', color: 'bg-sky-400', text: 'text-sky-400' };
-    return { label: 'Quantum-Proof (Argon2id)', color: 'bg-kiwi', text: 'text-kiwi' };
-  };
-
-  const strength = getStrengthTier();
-
-  // Handle Login Submission
-  const handleLoginSubmit = (e) => {
+  const handleLogin = (e) => {
     e.preventDefault();
     if (!email.trim() || !password.trim()) {
-      showToast('Please enter both email/username and password.', 'warning');
+      showToast('Please enter both email and password.', 'warning');
       return;
     }
-
-    showToast(`Signed in successfully as ${email}!`, 'success');
+    showToast(`Welcome back! Logged in as ${email}`, 'success');
+    if (onNavigate) onNavigate('dashboard');
   };
 
-  // Handle Create Account Submission
-  const handleCreateSubmit = (e) => {
+  const handleCreateAccount = (e) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !password.trim()) {
       showToast('Please fill out all required fields.', 'warning');
       return;
     }
     if (!agreeTerms) {
-      showToast('Please agree to the Kiwi Engine terms of service.', 'warning');
+      showToast('Please accept the Ledger terms of service.', 'warning');
       return;
     }
-
     storageService.setActiveRole(selectedRole);
-    showToast(`Account created for ${fullName} (${selectedRole})!`, 'success');
-    setAuthMode('login');
+    showToast(`Account created for ${fullName}. You are now signed in.`, 'success');
+    if (onNavigate) onNavigate('dashboard');
   };
 
-  // Demo Quick-Fill
-  const handleQuickDemoLogin = (role) => {
-    if (role === 'frontend') {
-      setEmail('alex.frontend@kiwi.dev');
-      setPassword('kiwi-cyber-react-2026!');
-      storageService.setActiveRole('Frontend Developer');
-      showToast('Loaded demo credentials for Alex (Frontend Developer)', 'info');
+  const handleDemoFill = (role) => {
+    if (role === 'admin') {
+      setEmail('finance.director@ledger.corp');
+      setPassword('DoubleEntrySecure2026!');
+      showToast('Demo Director credentials filled.', 'info');
     } else {
-      setEmail('elena.api@kiwi.dev');
-      setPassword('rust-axum-zero-copy-42!');
-      storageService.setActiveRole('API Team Member');
-      showToast('Loaded demo credentials for Elena (API Team Member)', 'info');
+      setEmail('developer@ledger.corp');
+      setPassword('ApiForgeZeroTrust42!');
+      showToast('Demo Developer credentials filled.', 'info');
     }
   };
 
   return (
-    <LiquidMotionBackdrop>
-      {/* Top Cool Kiwi Animation Mascot */}
-      <div className="flex flex-col items-center mb-6">
-        <CoolKiwiAnimation 
-          isPasswordFocused={isPasswordFocused} 
-          mode={authMode} 
-        />
-        <h1 className="text-3xl font-black mt-3 tracking-tight liquid-gradient-text text-center font-sans">
-          Kiwi Engine Access Portal
-        </h1>
-        <p className="text-xs text-zinc-400 mt-1.5 text-center max-w-sm font-mono">
-          High-performance REST-to-GraphQL developer workspace.
-        </p>
-      </div>
+    <div className="min-h-[calc(100vh-140px)] flex items-center justify-center bg-[#080808] px-4 py-12 relative">
+      {/* Subtle Static Orange Ambient Glow */}
+      <div className="absolute w-[500px] h-[500px] bg-[#FF7900]/5 rounded-full blur-[140px] pointer-events-none" />
 
-      {/* Main Card with Liquid Flowing Border & 2 Options */}
-      <div className="p-[1.5px] rounded-2xl liquid-gradient-border shadow-[0_0_30px_rgba(163,230,53,0.12)]">
-        <div className="rounded-2xl border border-[#1f2433] bg-[#0c0e16]/95 backdrop-blur-xl overflow-hidden">
-          
-          {/* Two Options Switcher Tabs */}
-          <div className="grid grid-cols-2 p-1.5 bg-[#090b11] border-b border-[#1b202e] gap-1.5 font-mono text-xs">
+      {/* Centered Login Card */}
+      <div className="w-full max-w-[460px] bg-[#171717] border border-[#292929] rounded-[4px] p-8 sm:p-10 relative z-10 shadow-2xl">
+        
+        {/* Brand Header */}
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center gap-2 mb-3">
+            <div className="w-8 h-8 bg-[#FF7900] rounded-[2px] flex items-center justify-center font-bold text-black text-base">
+              L
+            </div>
+            <span className="text-2xl font-bold tracking-tight text-white font-sans">
+              PAYMENT<span className="text-[#FF7900]">LEDGER</span>
+            </span>
+          </div>
+          <p className="text-[#B0B0B0] text-[15px] font-sans">
+            {authMode === 'login' 
+              ? 'Sign in to access your ledger and transactions' 
+              : 'Create an enterprise ledger account'}
+          </p>
+        </div>
+
+        {/* Tab Switcher: Login vs Create Account */}
+        <div className="grid grid-cols-2 bg-[#101010] p-1 border border-[#292929] rounded-[3px] mb-7">
           <button
             type="button"
             onClick={() => setAuthMode('login')}
-            className={`py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all ${
+            className={`py-2 text-[15px] font-semibold rounded-[2px] transition-colors ${
               authMode === 'login'
-                ? 'bg-[#151926] text-kiwi border border-kiwi/30 shadow-[0_0_12px_rgba(184,255,44,0.15)]'
-                : 'text-zinc-400 hover:text-white hover:bg-[#10131d]'
+                ? 'bg-[#FF7900] text-black shadow-sm'
+                : 'text-[#B0B0B0] hover:text-white'
             }`}
           >
-            <Lock className="w-3.5 h-3.5" />
-            <span>1. Login</span>
+            Sign In
           </button>
-
           <button
             type="button"
             onClick={() => setAuthMode('create')}
-            className={`py-2.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all ${
+            className={`py-2 text-[15px] font-semibold rounded-[2px] transition-colors ${
               authMode === 'create'
-                ? 'bg-[#151926] text-kiwi border border-kiwi/30 shadow-[0_0_12px_rgba(184,255,44,0.15)]'
-                : 'text-zinc-400 hover:text-white hover:bg-[#10131d]'
+                ? 'bg-[#FF7900] text-black shadow-sm'
+                : 'text-[#B0B0B0] hover:text-white'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>2. Create Account</span>
+            Create Account
           </button>
         </div>
 
-        {/* Tab 1: LOGIN FORM */}
+        {/* Option 1: LOGIN FORM */}
         {authMode === 'login' && (
-          <form onSubmit={handleLoginSubmit} className="p-6 sm:p-8 space-y-5">
+          <form onSubmit={handleLogin} className="space-y-5">
             <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1.5">
-                Work Email or Username
+              <label className="block text-[15px] font-medium text-[#FFFFFF] mb-2">
+                Email Address
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" />
-                <input
-                  type="text"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="developer@company.com"
-                  className="w-full bg-[#07080d] border border-[#1f2433] rounded-xl pl-10 pr-4 py-2.5 font-mono text-xs text-zinc-200 focus:border-kiwi outline-none transition"
-                />
-              </div>
-            </div>
-
-            <div>
-              <div className="flex justify-between items-center mb-1.5">
-                <label className="text-xs font-mono text-zinc-400">Password</label>
-                <button
-                  type="button"
-                  onClick={() => showToast('Password reset link sent to registered email.', 'info')}
-                  className="text-[11px] font-mono text-zinc-500 hover:text-kiwi transition"
-                >
-                  Forgot password?
-                </button>
-              </div>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  onFocus={() => setIsPasswordFocused(true)}
-                  onBlur={() => setIsPasswordFocused(false)}
-                  placeholder="Enter your master passphrase"
-                  className="w-full bg-[#07080d] border border-[#1f2433] rounded-xl pl-10 pr-10 py-2.5 font-mono text-xs text-zinc-200 focus:border-kiwi outline-none transition"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-3 text-zinc-500 hover:text-zinc-300 transition"
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between text-xs font-mono text-zinc-400">
-              <label className="flex items-center gap-2 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded border-[#1f2433] bg-[#07080d] text-kiwi focus:ring-0"
-                />
-                <span>Remember this workstation</span>
-              </label>
-            </div>
-
-            <button
-              type="submit"
-              className="w-full py-3 rounded-xl font-mono text-xs font-bold bg-kiwi text-black hover:bg-kiwi-bright transition shadow-[0_0_20px_rgba(184,255,44,0.25)] flex items-center justify-center gap-2"
-            >
-              <span>Sign In to Kiwi Engine</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            {/* Quick Demo Credentials Autofill */}
-            <div className="pt-4 border-t border-[#1a1f2e] space-y-2">
-              <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider block text-center">
-                Quick Demo 1-Click Sign-In
-              </span>
-              <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
-                <button
-                  type="button"
-                  onClick={() => handleQuickDemoLogin('frontend')}
-                  className="p-2 rounded-lg bg-[#0e121b] border border-[#1e2538] hover:border-kiwi/40 text-zinc-300 hover:text-white transition text-center"
-                >
-                  ⚡ Alex (Frontend Dev)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleQuickDemoLogin('api')}
-                  className="p-2 rounded-lg bg-[#0e121b] border border-[#1e2538] hover:border-kiwi/40 text-zinc-300 hover:text-white transition text-center"
-                >
-                  🦀 Elena (API Architect)
-                </button>
-              </div>
-            </div>
-          </form>
-        )}
-
-        {/* Tab 2: CREATE ACCOUNT FORM */}
-        {authMode === 'create' && (
-          <form onSubmit={handleCreateSubmit} className="p-6 sm:p-8 space-y-4">
-            <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1.5">Full Developer Name</label>
-              <div className="relative">
-                <User className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" />
-                <input
-                  type="text"
-                  required
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  placeholder="e.g. Alex Morgan"
-                  className="w-full bg-[#07080d] border border-[#1f2433] rounded-xl pl-10 pr-4 py-2.5 font-mono text-xs text-zinc-200 focus:border-kiwi outline-none transition"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1.5">Work Email</label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="alex@engineering.corp"
-                  className="w-full bg-[#07080d] border border-[#1f2433] rounded-xl pl-10 pr-4 py-2.5 font-mono text-xs text-zinc-200 focus:border-kiwi outline-none transition"
+                  placeholder="name@company.com"
+                  className="w-full bg-[#101010] border border-[#292929] rounded-[3px] px-4 py-3 text-[16px] text-white placeholder-[#858585] focus:border-[#FF7900] outline-none transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1.5">Primary Role</label>
-              <div className="relative">
-                <UserCheck className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" />
-                <select
-                  value={selectedRole}
-                  onChange={(e) => setSelectedRole(e.target.value)}
-                  className="w-full bg-[#07080d] border border-[#1f2433] rounded-xl pl-10 pr-4 py-2.5 font-mono text-xs text-zinc-200 focus:border-kiwi outline-none transition appearance-none cursor-pointer"
+              <div className="flex justify-between items-center mb-2">
+                <label className="text-[15px] font-medium text-[#FFFFFF]">
+                  Password
+                </label>
+                <button
+                  type="button"
+                  onClick={() => showToast('Password reset instructions sent.', 'info')}
+                  className="text-[13px] text-[#B0B0B0] hover:text-[#FF7900] transition-colors"
                 >
-                  <option value="Frontend Developer">Frontend Developer (GraphQL consumer &amp; UI)</option>
-                  <option value="API Team Member">API Team Member (Schema architect &amp; backend)</option>
-                </select>
-                <ChevronDown className="w-4 h-4 text-zinc-500 absolute right-3.5 top-3 pointer-events-none" />
+                  Forgot password?
+                </button>
               </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-mono text-zinc-400 mb-1.5">Master Passphrase</label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-zinc-500 absolute left-3.5 top-3" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  onFocus={() => setIsPasswordFocused(true)}
-                  onBlur={() => setIsPasswordFocused(false)}
-                  placeholder="Create high-entropy passphrase"
-                  className="w-full bg-[#07080d] border border-[#1f2433] rounded-xl pl-10 pr-10 py-2.5 font-mono text-xs text-zinc-200 focus:border-kiwi outline-none transition"
+                  placeholder="Enter your password"
+                  className="w-full bg-[#101010] border border-[#292929] rounded-[3px] px-4 py-3 text-[16px] text-white placeholder-[#858585] focus:border-[#FF7900] outline-none transition-colors pr-11"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-3 text-zinc-500 hover:text-zinc-300 transition"
+                  className="absolute right-3.5 top-3.5 text-[#858585] hover:text-white transition-colors"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
+            </div>
 
-              {/* Password Entropy / Strength Bar */}
-              {password && (
-                <div className="mt-2 space-y-1">
-                  <div className="flex justify-between items-center text-[10px] font-mono">
-                    <span className="text-zinc-400">Entropy: {entropy} bits</span>
-                    <span className={strength.text}>{strength.label}</span>
-                  </div>
-                  <div className="w-full h-1.5 rounded-full bg-[#181d2a] overflow-hidden">
-                    <div
-                      className={`h-full ${strength.color} transition-all duration-300`}
-                      style={{ width: `${Math.min((entropy / 100) * 100, 100)}%` }}
-                    />
-                  </div>
-                </div>
-              )}
+            <div className="flex items-center">
+              <label className="flex items-center gap-2 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="w-4 h-4 rounded-[2px] bg-[#101010] border-[#292929] text-[#FF7900] focus:ring-0"
+                />
+                <span className="text-[14px] text-[#B0B0B0]">Keep me signed in on this device</span>
+              </label>
+            </div>
+
+            {/* Box Rectangular Orange Login Button */}
+            <button
+              type="submit"
+              className="w-full py-3.5 bg-[#FF7900] hover:bg-[#E66B00] text-black font-semibold text-[16px] rounded-[3px] transition-colors flex items-center justify-center gap-2 mt-2"
+            >
+              <span>Sign In to Ledger</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
+            {/* Demo Quick-Fill Shortcuts */}
+            <div className="pt-6 border-t border-[#292929]">
+              <span className="text-[13px] text-[#858585] uppercase tracking-wider block text-center mb-3">
+                Quick Demo Credentials
+              </span>
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => handleDemoFill('admin')}
+                  className="py-2.5 px-3 bg-[#101010] hover:bg-[#202020] border border-[#292929] rounded-[3px] text-[13px] font-medium text-[#B0B0B0] hover:text-white transition-colors text-center"
+                >
+                  Finance Director
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDemoFill('dev')}
+                  className="py-2.5 px-3 bg-[#101010] hover:bg-[#202020] border border-[#292929] rounded-[3px] text-[13px] font-medium text-[#B0B0B0] hover:text-white transition-colors text-center"
+                >
+                  API Engineer
+                </button>
+              </div>
+            </div>
+          </form>
+        )}
+
+        {/* Option 2: CREATE ACCOUNT FORM */}
+        {authMode === 'create' && (
+          <form onSubmit={handleCreateAccount} className="space-y-4">
+            <div>
+              <label className="block text-[15px] font-medium text-[#FFFFFF] mb-1.5">
+                Full Name
+              </label>
+              <input
+                type="text"
+                required
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Marcus Vance"
+                className="w-full bg-[#101010] border border-[#292929] rounded-[3px] px-4 py-3 text-[16px] text-white placeholder-[#858585] focus:border-[#FF7900] outline-none transition-colors"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[15px] font-medium text-[#FFFFFF] mb-1.5">
+                Corporate Email
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="marcus@enterprise.com"
+                className="w-full bg-[#101010] border border-[#292929] rounded-[3px] px-4 py-3 text-[16px] text-white placeholder-[#858585] focus:border-[#FF7900] outline-none transition-colors"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[15px] font-medium text-[#FFFFFF] mb-1.5">
+                Organization Role
+              </label>
+              <select
+                value={selectedRole}
+                onChange={(e) => setSelectedRole(e.target.value)}
+                className="w-full bg-[#101010] border border-[#292929] rounded-[3px] px-4 py-3 text-[16px] text-white focus:border-[#FF7900] outline-none transition-colors"
+              >
+                <option value="Financial Controller">Financial Controller</option>
+                <option value="Ledger Auditor">Ledger Auditor</option>
+                <option value="Frontend Developer">Frontend Developer</option>
+                <option value="API Team Member">API Team Member</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[15px] font-medium text-[#FFFFFF] mb-1.5">
+                Create Password
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Minimum 8 characters"
+                  className="w-full bg-[#101010] border border-[#292929] rounded-[3px] px-4 py-3 text-[16px] text-white placeholder-[#858585] focus:border-[#FF7900] outline-none transition-colors pr-11"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3.5 top-3.5 text-[#858585] hover:text-white transition-colors"
+                >
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
             </div>
 
             <div className="pt-2">
-              <label className="flex items-start gap-2.5 text-xs font-mono text-zinc-400 cursor-pointer select-none">
+              <label className="flex items-start gap-2.5 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   required
                   checked={agreeTerms}
                   onChange={(e) => setAgreeTerms(e.target.checked)}
-                  className="mt-0.5 rounded border-[#1f2433] bg-[#07080d] text-kiwi focus:ring-0"
+                  className="w-4 h-4 mt-1 rounded-[2px] bg-[#101010] border-[#292929] text-[#FF7900] focus:ring-0"
                 />
-                <span>I agree to Kiwi Engine's Developer License &amp; Zero-Trust Data Agreement.</span>
+                <span className="text-[14px] text-[#B0B0B0] leading-snug">
+                  I agree to the Enterprise Master Services Agreement and Ledger Governance Policy.
+                </span>
               </label>
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 rounded-xl font-mono text-xs font-bold bg-kiwi text-black hover:bg-kiwi-bright transition shadow-[0_0_20px_rgba(184,255,44,0.25)] flex items-center justify-center gap-2 mt-4"
+              className="w-full py-3.5 bg-[#FF7900] hover:bg-[#E66B00] text-black font-semibold text-[16px] rounded-[3px] transition-colors flex items-center justify-center gap-2 mt-4"
             >
-              <Sparkles className="w-4 h-4" />
-              <span>Create Kiwi Engine Account</span>
+              <span>Create Ledger Account</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
           </form>
         )}
-        </div>
-      </div>
 
-      {/* Zero-Trust Verification Studio Expandable Drawer */}
-      <div className="mt-6 p-4 rounded-xl border border-[#1f2433] bg-[#0c0e16]/80 backdrop-blur-md">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 font-mono text-xs text-zinc-400">
-            <Shield className="w-4 h-4 text-kiwi" />
-            <span>Zero-Trust Verification: Shannon Entropy, TOTP &amp; FIDO2</span>
-          </div>
-          <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
-            Argon2id Active
-          </span>
+        {/* Security Assurance Badge */}
+        <div className="mt-8 pt-4 border-t border-[#292929] flex items-center justify-center gap-2 text-[#858585] text-[13px]">
+          <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
+          <span>SOC2 Type II &amp; ISO 27001 Cryptographically Enforced</span>
         </div>
       </div>
-    </LiquidMotionBackdrop>
+    </div>
   );
 }

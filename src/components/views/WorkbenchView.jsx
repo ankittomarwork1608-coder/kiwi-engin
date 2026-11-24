@@ -41,20 +41,20 @@ export default function WorkbenchView({ initialSubTab = 'forge', initialEndpoint
   return (
     <div className="min-h-screen">
       {/* Workbench Sub-Navigation Bar */}
-      <div className="sticky top-16 z-40 bg-[#090a0f]/95 backdrop-blur-md border-b border-[#1b202e] px-4 sm:px-6 lg:px-8 py-3">
+      <div className="sticky top-16 z-40 bg-[#101010]/95 backdrop-blur-md border-b border-[#292929] px-4 sm:px-6 lg:px-8 py-3">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-kiwi animate-ping" />
+            <span className="w-2 h-2 rounded-[1px] bg-[#FF7900]" />
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-white">
               Developer Workbench //
             </span>
-            <span className="text-xs font-mono text-zinc-400 hidden md:inline">
+            <span className="text-xs font-mono text-[#858585] hidden md:inline">
               REST-to-GraphQL Studio &amp; Proxy Testing
             </span>
           </div>
 
           {/* Sub-tabs pills */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-[#0c0e16] border border-[#1f2433]">
+          <div className="flex items-center gap-1.5 p-1 rounded-[2px] bg-[#080808] border border-[#292929]">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -62,13 +62,13 @@ export default function WorkbenchView({ initialSubTab = 'forge', initialEndpoint
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-[2px] text-xs font-mono font-medium transition-colors flex items-center gap-1.5 ${
                     isActive
-                      ? 'bg-kiwi text-black font-bold shadow-[0_0_15px_rgba(184,255,44,0.35)]'
-                      : 'text-zinc-400 hover:text-white hover:bg-[#141824]'
+                      ? 'bg-[#FF7900] text-black font-bold'
+                      : 'text-[#B0B0B0] hover:text-white hover:bg-[#171717]'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-black' : 'text-zinc-400'}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-black' : 'text-[#B0B0B0]'}`} />
                   <span>{tab.label}</span>
                 </button>
               );

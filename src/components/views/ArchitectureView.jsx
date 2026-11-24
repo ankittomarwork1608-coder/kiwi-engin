@@ -27,9 +27,9 @@ const PHASES = [
     name: 'Vectorized DataLoader Batching',
     subtitle: 'N+1 Cascading Request Killer',
     latency: '0.18ms',
-    color: 'text-purple-400',
-    borderColor: 'border-purple-400/40',
-    bgColor: 'bg-purple-400/10',
+    color: 'text-[#FF9F43]',
+    borderColor: 'border-[#FF9F43]/40',
+    bgColor: 'bg-[#FF9F43]/10',
     description: 'Identifies nested parent-child foreign keys. Automatically vectors discrete downstream requests into a single batch request (e.g. converting 100 GET /users/:id calls into 1 single GET /users?ids=...).'
   },
   {

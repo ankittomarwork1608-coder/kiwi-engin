@@ -37,7 +37,7 @@ export default function HeroSection({ onNavigate }) {
       <div className="hidden lg:block absolute top-28 right-8 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-[#0e111a]/80 backdrop-blur-md border border-sky-400/30 text-sky-400 shadow-xl animate-float pointer-events-none [animation-delay:-2s]">
         ⚡ P99: 0.82ms (Vectorized)
       </div>
-      <div className="hidden lg:block absolute bottom-36 left-8 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-[#0e111a]/80 backdrop-blur-md border border-purple-400/30 text-purple-400 shadow-xl animate-float pointer-events-none [animation-delay:-4s]">
+      <div className="hidden lg:block absolute bottom-36 left-8 px-3 py-1.5 rounded-[2px] text-xs font-mono font-semibold bg-[#171717] border border-[#FF9F43]/30 text-[#FF9F43] shadow-xl pointer-events-none">
         🛡️ DataLoader Auto-Batched
       </div>
       <div className="hidden lg:block absolute bottom-44 right-10 px-3 py-1.5 rounded-full text-xs font-mono font-semibold bg-[#0e111a]/80 backdrop-blur-md border border-kiwi/30 text-kiwi shadow-xl animate-float pointer-events-none [animation-delay:-1.5s]">
