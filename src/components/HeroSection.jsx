@@ -78,6 +78,7 @@ export default function HeroSection({ onNavigate }) {
             { id: 'functions', label: 'Functions' },
             { id: 'docs', label: 'Docs' },
             { id: 'security', label: 'Security' },
+            { id: 'verify', label: 'Email Verify' },
             { id: 'dashboard', label: 'Dashboard' }
           ].map((feat) => (
             <button

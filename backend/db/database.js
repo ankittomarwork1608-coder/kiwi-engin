@@ -124,6 +124,30 @@ export function createKiwiDatabase(dbPath = DEFAULT_DB_PATH) {
     VALUES ($route, $method, $statusCode, $latencyMicros, $simdAccelerated, $createdAt)
   `);
 
+  const insertVerificationStmt = db.prepare(`
+    INSERT INTO verification_codes (email, code, verified, provider, expires_at, created_at)
+    VALUES ($email, $code, 0, $provider, $expiresAt, $createdAt)
+  `);
+
+  const findLatestVerificationStmt = db.prepare(`
+    SELECT id, email, code, verified, provider, expires_at AS expiresAt, created_at AS createdAt
+    FROM verification_codes
+    WHERE lower(email) = lower(?)
+    ORDER BY id DESC
+    LIMIT 1
+  `);
+
+  const markVerifiedStmt = db.prepare(`
+    UPDATE verification_codes SET verified = 1 WHERE id = ?
+  `);
+
+  const getVerificationLogsStmt = db.prepare(`
+    SELECT id, email, verified, provider, expires_at AS expiresAt, created_at AS createdAt
+    FROM verification_codes
+    ORDER BY id DESC
+    LIMIT ?
+  `);
+
   return {
     db,
     dbPath,
@@ -223,6 +247,38 @@ export function createKiwiDatabase(dbPath = DEFAULT_DB_PATH) {
         $createdAt: new Date().toISOString(),
       });
     },
+
+    // Plunk Email Verification
+    saveVerificationCode({ email, code, provider = 'plunk', ttlMinutes = 15 }) {
+      const now = new Date();
+      const expiresAt = new Date(now.getTime() + ttlMinutes * 60 * 1000).toISOString();
+      insertVerificationStmt.run({
+        $email: email,
+        $code: code,
+        $provider: provider,
+        $expiresAt: expiresAt,
+        $createdAt: now.toISOString(),
+      });
+      return { email, expiresAt };
+    },
+    verifyEmailCode(email, code) {
+      const record = findLatestVerificationStmt.get(email || '');
+      if (!record) {
+        return { verified: false, error: 'No verification code found for this email.' };
+      }
+      if (new Date(record.expiresAt).getTime() < Date.now()) {
+        return { verified: false, error: 'Verification code has expired. Please request a new one.' };
+      }
+      if (String(record.code).trim() !== String(code).trim()) {
+        return { verified: false, error: 'Invalid verification code.' };
+      }
+      markVerifiedStmt.run(record.id);
+      return { verified: true, email: record.email, verifiedAt: new Date().toISOString() };
+    },
+    getVerificationLogs(limit = 20) {
+      return getVerificationLogsStmt.all(limit);
+    },
+
     getDatabaseStats() {
       const counts = {
         users: db.query('SELECT COUNT(*) AS count FROM users').get().count,
@@ -230,6 +286,7 @@ export function createKiwiDatabase(dbPath = DEFAULT_DB_PATH) {
         custom_functions: db.query('SELECT COUNT(*) AS count FROM custom_functions').get().count,
         query_history: db.query('SELECT COUNT(*) AS count FROM query_history').get().count,
         telemetry_logs: db.query('SELECT COUNT(*) AS count FROM telemetry_logs').get().count,
+        verification_codes: db.query('SELECT COUNT(*) AS count FROM verification_codes').get().count,
       };
       const avgLatency = db.query('SELECT COALESCE(AVG(latency_micros), 0) AS avg FROM telemetry_logs').get().avg;
       const dbSizeBytes = dbPath !== ':memory:' && fs.existsSync(dbPath) ? fs.statSync(dbPath).size : 0;

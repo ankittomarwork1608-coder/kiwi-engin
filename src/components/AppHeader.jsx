@@ -12,7 +12,8 @@ import {
   BookOpen,
   ShieldCheck,
   BarChart3,
-  Zap
+  Zap,
+  MailCheck
 } from 'lucide-react';
 
 export default function AppHeader({
@@ -27,6 +28,7 @@ export default function AppHeader({
     { id: 'functions', label: 'Functions', icon: FileCode },
     { id: 'docs', label: 'Docs', icon: BookOpen },
     { id: 'security', label: 'Security', icon: ShieldCheck },
+    { id: 'verify', label: 'Email Verify', icon: MailCheck },
     { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
   ];
 
@@ -46,6 +48,8 @@ export default function AppHeader({
         return 'Developer & API Documentation';
       case 'security':
         return 'Enterprise Security & Compliance';
+      case 'verify':
+        return 'Plunk Email Verification Studio';
       case 'settings':
         return 'Organization & API Settings';
       default:

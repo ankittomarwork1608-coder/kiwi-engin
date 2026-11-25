@@ -73,3 +73,16 @@ CREATE TABLE IF NOT EXISTS telemetry_logs (
 );
 
 CREATE INDEX IF NOT EXISTS idx_telemetry_created ON telemetry_logs(created_at DESC);
+
+-- 6. Plunk Email Verification Codes & Audit Log
+CREATE TABLE IF NOT EXISTS verification_codes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL,
+  code TEXT NOT NULL,
+  verified INTEGER NOT NULL DEFAULT 0,
+  provider TEXT NOT NULL DEFAULT 'plunk',
+  expires_at TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_verification_email ON verification_codes(email, created_at DESC);

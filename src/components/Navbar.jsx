@@ -10,7 +10,8 @@ import {
   ChevronDown,
   Menu,
   X,
-  UserCheck
+  UserCheck,
+  MailCheck
 } from 'lucide-react';
 import storageService from '../services/storageService';
 import { useToast } from '../context/ToastContext';
@@ -40,6 +41,7 @@ export default function Navbar({ currentView, onNavigate }) {
     { id: 'functions', label: 'Functions', icon: FileCode },
     { id: 'docs', label: 'Docs', icon: BookOpen },
     { id: 'security', label: 'Security', icon: ShieldCheck },
+    { id: 'verify', label: 'Email Verify', icon: MailCheck },
     { id: 'dashboard', label: 'Dashboard', icon: BarChart3 },
   ];
 

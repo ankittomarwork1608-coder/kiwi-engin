@@ -12,7 +12,8 @@ import {
   ChevronRight,
   Globe,
   LogOut,
-  Plus
+  Plus,
+  MailCheck
 } from 'lucide-react';
 
 export default function Sidebar({
@@ -30,6 +31,7 @@ export default function Sidebar({
     { id: 'functions', label: 'Functions & SDKs', icon: FileCode },
     { id: 'docs', label: 'Technical Docs', icon: BookOpen },
     { id: 'security', label: 'Security & Policies', icon: ShieldCheck, badge: 'SOC2' },
+    { id: 'verify', label: 'Email Verification', icon: MailCheck, badge: 'PLUNK' },
     { id: 'dashboard', label: 'Performance Dashboard', icon: BarChart3, badge: 'LIVE' },
     { id: 'settings', label: 'Settings', icon: Settings },
   ];

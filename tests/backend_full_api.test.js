@@ -127,5 +127,14 @@ describe('Kiwi Engine Full Backend API Gateway Suite', () => {
     expect(stats.tables.users).toBeGreaterThanOrEqual(3);
     expect(stats.tables.custom_functions).toBe(1);
     expect(stats.tables.query_history).toBe(1);
+
+    // Plunk Email Verification SQLite flow
+    testDb.saveVerificationCode({ email: 'verify@kiwi.dev', code: '654321', provider: 'plunk' });
+    const badCheck = testDb.verifyEmailCode('verify@kiwi.dev', '000000');
+    expect(badCheck.verified).toBe(false);
+
+    const goodCheck = testDb.verifyEmailCode('verify@kiwi.dev', '654321');
+    expect(goodCheck.verified).toBe(true);
+    expect(testDb.getVerificationLogs(5).length).toBe(1);
   });
 });

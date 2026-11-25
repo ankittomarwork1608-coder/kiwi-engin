@@ -26,6 +26,7 @@ export default function Footer({ onNavigate }) {
           <button onClick={() => onNavigate('functions')} className="hover:text-[#FF7900] transition-colors">Functions</button>
           <button onClick={() => onNavigate('docs')} className="hover:text-[#FF7900] transition-colors">Docs</button>
           <button onClick={() => onNavigate('security')} className="hover:text-[#FF7900] transition-colors">Security</button>
+          <button onClick={() => onNavigate('verify')} className="hover:text-[#FF7900] transition-colors">Email Verify</button>
           <button onClick={() => onNavigate('dashboard')} className="hover:text-[#FF7900] transition-colors">Dashboard</button>
           <button onClick={() => onNavigate('login')} className="hover:text-[#FF7900] transition-colors">Sign In</button>
         </div>

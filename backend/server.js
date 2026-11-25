@@ -69,6 +69,9 @@ const server = Bun.serve({
           { method: 'POST', path: '/api/proxy', desc: 'CORS bypass proxy for external REST API endpoints' },
           { method: 'POST', path: '/api/auth/login', desc: 'Authenticate developer against SQLite users table' },
           { method: 'POST', path: '/api/auth/register', desc: 'Register new developer account in SQLite users table' },
+          { method: 'POST', path: '/api/email/send-verification', desc: 'Send 6-digit verification code via Plunk API' },
+          { method: 'POST', path: '/api/email/verify-code', desc: 'Verify 6-digit email OTP against SQLite' },
+          { method: 'GET', path: '/api/email/logs', desc: 'Retrieve Plunk email verification audit logs' },
           { method: 'GET', path: '/api/telemetry', desc: 'Real-time telemetry, memory & SQLite stats' },
         ],
       });
@@ -427,7 +430,90 @@ const server = Bun.serve({
     }
 
     // ─────────────────────────────────────────────────────────────
-    // 10. GET /api/telemetry — Performance Dashboard Telemetry
+    // 10. PLUNK EMAIL VERIFICATION: Send & Verify OTP
+    // ─────────────────────────────────────────────────────────────
+    if (url.pathname === '/api/email/send-verification' && req.method === 'POST') {
+      try {
+        const { email, name = 'Developer', plunkApiKey = '' } = await req.json();
+
+        if (!email || !email.includes('@')) {
+          return respond({ status: 'error', error: 'Valid email address is required' }, 400);
+        }
+
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        const { expiresAt } = kiwiDb.saveVerificationCode({ email, code, provider: 'plunk' });
+
+        const apiKey = (plunkApiKey || process.env.PLUNK_API_KEY || '').trim();
+        let liveDispatched = false;
+        let plunkResponse = null;
+
+        if (apiKey) {
+          const res = await fetch('https://api.useplunk.com/v1/send', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              to: email,
+              subject: 'Kiwi Engine — Your Email Verification Code',
+              body: `
+                <div style="background:#080808;color:#FFFFFF;padding:32px;font-family:Inter,sans-serif;border:1px solid #292929;">
+                  <h2 style="color:#FF7900;margin:0 0 12px 0;">KIWI ENGINE // VERIFICATION</h2>
+                  <p style="color:#B0B0B0;font-size:15px;">Hello ${name}, use the 6-digit verification code below to verify your email address:</p>
+                  <div style="background:#171717;border:1px solid #FF7900;padding:16px 24px;display:inline-block;font-family:monospace;font-size:28px;font-weight:bold;letter-spacing:6px;color:#FF7900;margin:16px 0;">
+                    ${code}
+                  </div>
+                  <p style="color:#858585;font-size:13px;">This code expires in 15 minutes.</p>
+                </div>
+              `,
+            }),
+          });
+
+          plunkResponse = await res.json().catch(() => null);
+          if (!res.ok) {
+            return respond({
+              status: 'error',
+              error: plunkResponse?.message || `Plunk API returned HTTP ${res.status}`,
+            }, res.status);
+          }
+          liveDispatched = true;
+        }
+
+        return respond({
+          status: 'sent',
+          provider: 'plunk',
+          email,
+          expiresAt,
+          liveDispatched,
+          previewCode: liveDispatched ? undefined : code,
+          plunkResponse,
+        });
+      } catch (err) {
+        return respond({ status: 'error', error: err.message || 'Failed to send verification email' }, 500);
+      }
+    }
+
+    if (url.pathname === '/api/email/verify-code' && req.method === 'POST') {
+      try {
+        const { email, code } = await req.json();
+        if (!email || !code) {
+          return respond({ verified: false, error: 'Email and 6-digit code are required' }, 400);
+        }
+        const result = kiwiDb.verifyEmailCode(email, code);
+        return respond(result, result.verified ? 200 : 400);
+      } catch (err) {
+        return respond({ verified: false, error: err.message }, 400);
+      }
+    }
+
+    if (url.pathname === '/api/email/logs' && req.method === 'GET') {
+      const logs = kiwiDb.getVerificationLogs(20);
+      return respond({ status: 'success', count: logs.length, data: logs });
+    }
+
+    // ─────────────────────────────────────────────────────────────
+    // 11. GET /api/telemetry — Performance Dashboard Telemetry
     // ─────────────────────────────────────────────────────────────
     if (url.pathname === '/api/telemetry' && req.method === 'GET') {
       const memoryUsage = process.memoryUsage();
