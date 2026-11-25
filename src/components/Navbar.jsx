@@ -137,24 +137,26 @@ export default function Navbar({ currentView, onNavigate }) {
         </div>
       </div>
 
-      {/* Features Toggle Button — always visible below navbar */}
-      <div className="border-t border-white/5">
-        <button
-          onClick={() => setFeaturesOpen(!featuresOpen)}
-          className="w-full px-6 sm:px-10 lg:px-16 py-2.5 flex items-center justify-center gap-2 text-[12px] font-mono text-white/40 hover:text-white/60 uppercase tracking-[0.15em] transition-colors bg-[#080808] hover:bg-[#0a0a0a]"
-        >
+      {/* Features bar — slides up on hover */}
+      <div
+        className="border-t border-white/5"
+        onMouseEnter={() => setFeaturesOpen(true)}
+        onMouseLeave={() => setFeaturesOpen(false)}
+      >
+        {/* Trigger strip */}
+        <div className="w-full px-6 sm:px-10 lg:px-16 py-2 flex items-center justify-center gap-2 text-[12px] font-mono text-white/35 uppercase tracking-[0.15em] cursor-default bg-[#080808]">
           <span>Features</span>
           <ChevronUp
             className={`w-3.5 h-3.5 transition-transform duration-300 ${
               featuresOpen ? 'rotate-180' : ''
             }`}
           />
-        </button>
+        </div>
 
-        {/* Slide-up Feature Panel with wrap */}
+        {/* Slide-up Feature Panel with wrap — all features visible */}
         <div
           ref={featurePanelRef}
-          className="overflow-hidden transition-all duration-400 ease-in-out"
+          className="overflow-hidden transition-all duration-300 ease-in-out"
           style={{
             maxHeight: featuresOpen ? (featurePanelRef.current?.scrollHeight || 300) + 'px' : '0px',
             opacity: featuresOpen ? 1 : 0,
