@@ -141,8 +141,8 @@ export default function AuthView({ onNavigate }) {
         alt="Kiwi Engine Full Screen Poster Background"
         className="fixed inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-0"
       />
-      {/* Balanced Obsidian Atmospheric Overlay for Readability */}
-      <div className="fixed inset-0 bg-gradient-to-b from-[#080808]/60 via-[#080808]/40 to-[#080808]/80 pointer-events-none z-0" />
+      {/* Light Atmospheric Vignette so the Full Poster Shines Clearly */}
+      <div className="fixed inset-0 bg-gradient-to-b from-[#080808]/20 via-transparent to-[#080808]/45 pointer-events-none z-0" />
 
       {/* Top Bar Header (Editorial Corners) */}
       <header className="w-full max-w-[1400px] mx-auto flex items-center justify-between relative z-20 pb-4">
@@ -163,7 +163,7 @@ export default function AuthView({ onNavigate }) {
         <button
           type="button"
           onClick={() => onNavigate && onNavigate('platform')}
-          className="px-4 py-2 rounded-[2px] bg-[#101010]/85 backdrop-blur-sm hover:bg-[#202020] border border-[#292929] text-white font-mono text-xs tracking-wider uppercase flex items-center gap-2.5 transition-colors"
+          className="px-4 py-2 rounded-[2px] bg-[#080808]/40 backdrop-blur-md hover:bg-[#080808]/70 border border-white/15 text-white font-mono text-xs tracking-wider uppercase flex items-center gap-2.5 transition-colors"
         >
           <span>HOME</span>
           <LayoutGrid className="w-3.5 h-3.5 text-[#FF7900]" />
@@ -184,17 +184,17 @@ export default function AuthView({ onNavigate }) {
             </span>
           </div>
           <p
-            className="text-xl sm:text-2xl text-[#FFFFFF]/90 tracking-wide drop-shadow"
+            className="text-xl sm:text-2xl text-[#FFFFFF]/95 tracking-wide drop-shadow"
             style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
           >
             Developer <em className="italic text-[#FF7900]">Access</em> Portal
           </p>
         </div>
 
-        {/* Rectangular Black & Orange Auth Card */}
-        <div className="w-full bg-[#101010]/90 backdrop-blur-md border border-[#292929] rounded-[3px] p-6 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
+        {/* Translucent Rectangular Auth Card Showing Poster Through */}
+        <div className="w-full bg-[#080808]/35 backdrop-blur-md border border-white/15 rounded-[3px] p-6 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
               {/* Tab Switcher: Sign In vs Create Account */}
-              <div className="grid grid-cols-2 bg-[#080808] p-1 border border-[#292929] rounded-[2px] mb-5">
+              <div className="grid grid-cols-2 bg-[#080808]/45 p-1 border border-white/15 rounded-[2px] mb-5">
                 <button
                   type="button"
                   onClick={() => {
@@ -204,7 +204,7 @@ export default function AuthView({ onNavigate }) {
                   className={`py-2 text-[14px] font-semibold rounded-[2px] transition-colors ${
                     authMode === 'login'
                       ? 'bg-[#FF7900] text-black'
-                      : 'text-[#B0B0B0] hover:text-white'
+                      : 'text-[#FFFFFF]/80 hover:text-white'
                   }`}
                 >
                   Sign In
@@ -215,7 +215,7 @@ export default function AuthView({ onNavigate }) {
                   className={`py-2 text-[14px] font-semibold rounded-[2px] transition-colors ${
                     authMode === 'create'
                       ? 'bg-[#FF7900] text-black'
-                      : 'text-[#B0B0B0] hover:text-white'
+                      : 'text-[#FFFFFF]/80 hover:text-white'
                   }`}
                 >
                   Create Account
@@ -226,7 +226,7 @@ export default function AuthView({ onNavigate }) {
               {authMode === 'login' && (
                 <form onSubmit={handleLogin} className="space-y-4">
                   <div>
-                    <label className="block text-[14px] font-medium text-white mb-1.5">
+                    <label className="block text-[14px] font-medium text-white mb-1.5 drop-shadow-sm">
                       Email Address
                     </label>
                     <input
@@ -235,17 +235,17 @@ export default function AuthView({ onNavigate }) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@company.com"
-                      className="w-full bg-[#171717] border border-[#292929] rounded-[2px] px-3.5 py-2.5 text-[15px] text-white placeholder-[#858585] focus:border-[#FF7900] outline-none transition-colors"
+                      className="w-full bg-[#080808]/45 border border-white/15 rounded-[2px] px-3.5 py-2.5 text-[15px] text-white placeholder-white/45 focus:border-[#FF7900] focus:bg-[#080808]/65 outline-none transition-colors"
                     />
                   </div>
 
                   <div>
                     <div className="flex justify-between items-center mb-1.5">
-                      <label className="text-[14px] font-medium text-white">Password</label>
+                      <label className="text-[14px] font-medium text-white drop-shadow-sm">Password</label>
                       <button
                         type="button"
                         onClick={() => showToast('Password reset instructions sent.', 'info')}
-                        className="text-[12px] text-[#B0B0B0] hover:text-[#FF7900] transition-colors"
+                        className="text-[12px] text-white/75 hover:text-[#FF7900] transition-colors"
                       >
                         Forgot password?
                       </button>
@@ -257,12 +257,12 @@ export default function AuthView({ onNavigate }) {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Enter your password"
-                        className="w-full bg-[#171717] border border-[#292929] rounded-[2px] px-3.5 py-2.5 text-[15px] text-white placeholder-[#858585] focus:border-[#FF7900] outline-none transition-colors pr-10"
+                        className="w-full bg-[#080808]/45 border border-white/15 rounded-[2px] px-3.5 py-2.5 text-[15px] text-white placeholder-white/45 focus:border-[#FF7900] focus:bg-[#080808]/65 outline-none transition-colors pr-10"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-2.5 text-[#858585] hover:text-white transition-colors"
+                        className="absolute right-3 top-2.5 text-white/60 hover:text-white transition-colors"
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -275,9 +275,9 @@ export default function AuthView({ onNavigate }) {
                         type="checkbox"
                         checked={rememberMe}
                         onChange={(e) => setRememberMe(e.target.checked)}
-                        className="w-4 h-4 rounded-[2px] bg-[#171717] border-[#292929] accent-[#FF7900]"
+                        className="w-4 h-4 rounded-[2px] bg-[#080808]/45 border-white/20 accent-[#FF7900]"
                       />
-                      <span className="text-[13px] text-[#B0B0B0]">Keep me signed in</span>
+                      <span className="text-[13px] text-white/85">Keep me signed in</span>
                     </label>
                   </div>
 
@@ -290,22 +290,22 @@ export default function AuthView({ onNavigate }) {
                   </button>
 
                   {/* Demo Shortcuts */}
-                  <div className="pt-4 border-t border-[#292929]">
-                    <span className="text-[11px] font-mono text-[#858585] uppercase tracking-wider block text-center mb-2.5">
+                  <div className="pt-4 border-t border-white/15">
+                    <span className="text-[11px] font-mono text-white/70 uppercase tracking-wider block text-center mb-2.5">
                       Quick Demo Access
                     </span>
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         type="button"
                         onClick={() => handleDemoFill('admin')}
-                        className="py-2 px-3 bg-[#171717] hover:bg-[#202020] border border-[#292929] rounded-[2px] text-[12px] font-medium text-[#B0B0B0] hover:text-white transition-colors"
+                        className="py-2 px-3 bg-[#080808]/45 hover:bg-[#080808]/75 border border-white/15 rounded-[2px] text-[12px] font-medium text-white/85 hover:text-white transition-colors"
                       >
                         Lead Architect
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDemoFill('dev')}
-                        className="py-2 px-3 bg-[#171717] hover:bg-[#202020] border border-[#292929] rounded-[2px] text-[12px] font-medium text-[#B0B0B0] hover:text-white transition-colors"
+                        className="py-2 px-3 bg-[#080808]/45 hover:bg-[#080808]/75 border border-white/15 rounded-[2px] text-[12px] font-medium text-white/85 hover:text-white transition-colors"
                       >
                         API Engineer
                       </button>
@@ -318,7 +318,7 @@ export default function AuthView({ onNavigate }) {
               {authMode === 'create' && !verificationStep && (
                 <form onSubmit={handleCreateAccount} className="space-y-3.5">
                   <div>
-                    <label className="block text-[14px] font-medium text-white mb-1">
+                    <label className="block text-[14px] font-medium text-white mb-1 drop-shadow-sm">
                       Full Name
                     </label>
                     <input
@@ -327,12 +327,12 @@ export default function AuthView({ onNavigate }) {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Marcus Vance"
-                      className="w-full bg-[#171717] border border-[#292929] rounded-[2px] px-3.5 py-2.5 text-[15px] text-white placeholder-[#858585] focus:border-[#FF7900] outline-none transition-colors"
+                      className="w-full bg-[#080808]/45 border border-white/15 rounded-[2px] px-3.5 py-2.5 text-[15px] text-white placeholder-white/45 focus:border-[#FF7900] focus:bg-[#080808]/65 outline-none transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[14px] font-medium text-white mb-1">
+                    <label className="block text-[14px] font-medium text-white mb-1 drop-shadow-sm">
                       Corporate Email
                     </label>
                     <input
@@ -341,18 +341,18 @@ export default function AuthView({ onNavigate }) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="marcus@enterprise.com"
-                      className="w-full bg-[#171717] border border-[#292929] rounded-[2px] px-3.5 py-2.5 text-[15px] text-white placeholder-[#858585] focus:border-[#FF7900] outline-none transition-colors"
+                      className="w-full bg-[#080808]/45 border border-white/15 rounded-[2px] px-3.5 py-2.5 text-[15px] text-white placeholder-white/45 focus:border-[#FF7900] focus:bg-[#080808]/65 outline-none transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[14px] font-medium text-white mb-1">
+                    <label className="block text-[14px] font-medium text-white mb-1 drop-shadow-sm">
                       Organization Role
                     </label>
                     <select
                       value={selectedRole}
                       onChange={(e) => setSelectedRole(e.target.value)}
-                      className="w-full bg-[#171717] border border-[#292929] rounded-[2px] px-3.5 py-2.5 text-[15px] text-white focus:border-[#FF7900] outline-none transition-colors"
+                      className="w-full bg-[#080808]/65 border border-white/15 rounded-[2px] px-3.5 py-2.5 text-[15px] text-white focus:border-[#FF7900] outline-none transition-colors"
                     >
                       <option value="Platform Architect">Platform Architect</option>
                       <option value="API Team Member">API Team Member</option>
@@ -362,7 +362,7 @@ export default function AuthView({ onNavigate }) {
                   </div>
 
                   <div>
-                    <label className="block text-[14px] font-medium text-white mb-1">
+                    <label className="block text-[14px] font-medium text-white mb-1 drop-shadow-sm">
                       Create Password
                     </label>
                     <div className="relative">
@@ -372,12 +372,12 @@ export default function AuthView({ onNavigate }) {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Minimum 8 characters"
-                        className="w-full bg-[#171717] border border-[#292929] rounded-[2px] px-3.5 py-2.5 text-[15px] text-white placeholder-[#858585] focus:border-[#FF7900] outline-none transition-colors pr-10"
+                        className="w-full bg-[#080808]/45 border border-white/15 rounded-[2px] px-3.5 py-2.5 text-[15px] text-white placeholder-white/45 focus:border-[#FF7900] focus:bg-[#080808]/65 outline-none transition-colors pr-10"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-2.5 text-[#858585] hover:text-white transition-colors"
+                        className="absolute right-3 top-2.5 text-white/60 hover:text-white transition-colors"
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
@@ -390,9 +390,9 @@ export default function AuthView({ onNavigate }) {
                       required
                       checked={agreeTerms}
                       onChange={(e) => setAgreeTerms(e.target.checked)}
-                      className="w-4 h-4 mt-0.5 rounded-[2px] bg-[#171717] border-[#292929] accent-[#FF7900]"
+                      className="w-4 h-4 mt-0.5 rounded-[2px] bg-[#080808]/45 border-white/20 accent-[#FF7900]"
                     />
-                    <span className="text-[13px] text-[#B0B0B0] leading-snug">
+                    <span className="text-[13px] text-white/85 leading-snug">
                       I agree to the API Terms of Service &amp; Security Policy.
                     </span>
                   </label>
@@ -411,23 +411,23 @@ export default function AuthView({ onNavigate }) {
               {/* PLUNK EMAIL OTP VERIFICATION STEP */}
               {authMode === 'create' && verificationStep && (
                 <form onSubmit={handleVerifyAndRegister} className="space-y-4">
-                  <div className="p-3.5 rounded-[2px] bg-[#171717] border border-[#292929] text-center">
-                    <div className="w-9 h-9 rounded-[2px] bg-[#FF7900]/15 border border-[#FF7900]/40 text-[#FF7900] flex items-center justify-center mx-auto mb-2">
+                  <div className="p-3.5 rounded-[2px] bg-[#080808]/45 border border-white/15 text-center">
+                    <div className="w-9 h-9 rounded-[2px] bg-[#FF7900]/20 border border-[#FF7900]/45 text-[#FF7900] flex items-center justify-center mx-auto mb-2">
                       <MailCheck className="w-4 h-4" />
                     </div>
                     <h3 className="text-base font-bold text-white">Verify Your Email</h3>
-                    <p className="text-[13px] text-[#B0B0B0] mt-1">
+                    <p className="text-[13px] text-white/80 mt-1">
                       6-digit Plunk verification sent to <strong className="text-white">{email}</strong>
                     </p>
                     {previewOtp && (
-                      <div className="mt-2 px-3 py-1 rounded-[2px] bg-[#080808] border border-[#FF7900]/40 inline-block font-mono text-xs text-[#B0B0B0]">
+                      <div className="mt-2 px-3 py-1 rounded-[2px] bg-[#080808]/70 border border-[#FF7900]/40 inline-block font-mono text-xs text-white/85">
                         Sandbox Code: <strong className="text-[#FF7900] tracking-widest">{previewOtp}</strong>
                       </div>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-[14px] font-medium text-white mb-1.5">
+                    <label className="block text-[14px] font-medium text-white mb-1.5 drop-shadow-sm">
                       Enter 6-Digit Code
                     </label>
                     <input
@@ -437,7 +437,7 @@ export default function AuthView({ onNavigate }) {
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value)}
                       placeholder="123456"
-                      className="w-full bg-[#171717] border border-[#292929] rounded-[2px] px-4 py-2.5 text-xl font-mono font-bold tracking-[0.35em] text-center text-[#FF7900] placeholder-[#858585]/40 focus:border-[#FF7900] outline-none"
+                      className="w-full bg-[#080808]/50 border border-white/15 rounded-[2px] px-4 py-2.5 text-xl font-mono font-bold tracking-[0.35em] text-center text-[#FF7900] placeholder-white/30 focus:border-[#FF7900] outline-none"
                     />
                   </div>
 
@@ -454,7 +454,7 @@ export default function AuthView({ onNavigate }) {
                     <button
                       type="button"
                       onClick={() => setVerificationStep(false)}
-                      className="text-[#858585] hover:text-white transition-colors"
+                      className="text-white/75 hover:text-white transition-colors"
                     >
                       ← Edit Email
                     </button>
