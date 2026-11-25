@@ -42,7 +42,7 @@ export default function Navbar({ currentView, onNavigate }) {
   return (
     <header className="sticky top-0 z-50 bg-[#080808]/90 backdrop-blur-xl border-b border-white/8 select-none">
       {/* Primary Brand & Top Actions Row */}
-      <div className="w-full px-6 sm:px-10 lg:px-16 h-16 flex items-center justify-between gap-4">
+      <div className="w-full px-6 sm:px-10 lg:px-16 min-h-16 py-2.5 flex items-center justify-between gap-4">
 
         {/* Brand: Kiwi Engine — Vivid Motion style serif */}
         <div
@@ -58,8 +58,8 @@ export default function Navbar({ currentView, onNavigate }) {
           </span>
         </div>
 
-        {/* Large Desktop Navigation — Always Visible with Slide-Up Hover */}
-        <nav className="hidden xl:flex flex-wrap items-center justify-center gap-1">
+        {/* Large Desktop Navigation — Always Visible, Wrapped & Slide-Up Hover */}
+        <nav className="hidden xl:flex flex-wrap items-center justify-center gap-1.5 bg-[#101010]/90 p-1.5 border border-white/10 rounded-[3px]">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = currentView === item.id;
@@ -67,7 +67,7 @@ export default function Navbar({ currentView, onNavigate }) {
               <button
                 key={item.id}
                 onClick={() => handleSelect(item.id)}
-                className={`px-3.5 py-2 text-[13px] font-medium tracking-wide rounded-[2px] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-1.5 relative ${
+                className={`px-3.5 py-1.5 text-[13px] font-medium tracking-wide rounded-[2px] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-1.5 shrink-0 ${
                   active
                     ? 'bg-[#FF7900] text-black font-bold shadow-[0_0_12px_rgba(255,121,0,0.25)]'
                     : 'text-white/60 hover:text-white hover:bg-white/5'
