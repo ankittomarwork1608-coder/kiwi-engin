@@ -137,4 +137,21 @@ describe('Kiwi Engine Full Backend API Gateway Suite', () => {
     expect(goodCheck.verified).toBe(true);
     expect(testDb.getVerificationLogs(5).length).toBe(1);
   });
+
+  it('Email Verification Service should validate email format, block disposable domains, and verify OTP fallback', async () => {
+    const { validateEmailAddress, sendVerificationEmail, verifyEmailOtp } = await import(
+      '../src/services/emailVerificationService.js'
+    );
+
+    expect(validateEmailAddress('bad-email').valid).toBe(false);
+    expect(validateEmailAddress('spam@mailinator.com').valid).toBe(false);
+    expect(validateEmailAddress('dev@kiwihq.internal').valid).toBe(true);
+
+    const sent = await sendVerificationEmail({ email: 'dev@kiwihq.internal', name: 'Dev' });
+    expect(sent.status).toBe('sent');
+    expect(sent.previewCode).toHaveLength(6);
+
+    const verifiedRes = await verifyEmailOtp({ email: 'dev@kiwihq.internal', code: sent.previewCode });
+    expect(verifiedRes.verified).toBe(true);
+  });
 });

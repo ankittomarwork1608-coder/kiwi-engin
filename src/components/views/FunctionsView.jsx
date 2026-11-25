@@ -119,6 +119,33 @@ function transform(input, ctx) {
     routingTarget: "Apollo-Federation-Supergraph"
   };
 }`
+  },
+  {
+    id: 'email_verify',
+    name: 'verifyEmailWithPlunk',
+    method: 'POST',
+    endpoint: 'http://127.0.0.1:8080/api/email/send-verification',
+    payload: JSON.stringify({
+      email: "developer@kiwihq.internal",
+      name: "Ankit Tomar",
+      provider: "plunk",
+      ttlMinutes: 15
+    }, null, 2),
+    transformCode: `// Plunk Email Verification Edge Function
+function transform(input, ctx) {
+  const isValidFormat = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(input.email || "");
+  const otpCode = String(Math.floor(100000 + Math.random() * 900000));
+  return {
+    email: input.email,
+    recipientName: input.name,
+    validFormat: isValidFormat,
+    otpGenerated: isValidFormat ? otpCode : null,
+    provider: "plunk",
+    plunkEndpoint: "https://api.useplunk.com/v1/send",
+    status: isValidFormat ? "READY_TO_DISPATCH" : "INVALID_EMAIL",
+    expiresInSeconds: (input.ttlMinutes || 15) * 60
+  };
+}`
   }
 ];
 

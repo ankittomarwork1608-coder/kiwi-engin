@@ -11,13 +11,18 @@ import {
   Clock
 } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
-
-const API_BASE = 'http://127.0.0.1:8080';
+import {
+  getStoredPlunkKey,
+  savePlunkKey,
+  sendVerificationEmail,
+  verifyEmailOtp,
+  fetchVerificationLogs,
+} from '../../services/emailVerificationService';
 
 export default function EmailVerifyView() {
   const { showToast } = useToast();
 
-  const [plunkApiKey, setPlunkApiKey] = useState(() => localStorage.getItem('kiwi_plunk_api_key') || '');
+  const [plunkApiKey, setPlunkApiKey] = useState(() => getStoredPlunkKey());
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [otpCode, setOtpCode] = useState('');
@@ -28,54 +33,35 @@ export default function EmailVerifyView() {
   const [verifyStatus, setVerifyStatus] = useState(null);
   const [logs, setLogs] = useState([]);
 
-  const fetchLogs = async () => {
-    try {
-      const res = await fetch(`${API_BASE}/api/email/logs`);
-      if (res.ok) {
-        const json = await res.json();
-        setLogs(json.data || []);
-      }
-    } catch {}
+  const loadLogs = async () => {
+    const items = await fetchVerificationLogs();
+    setLogs(items);
   };
 
   useEffect(() => {
-    fetchLogs();
+    loadLogs();
   }, []);
 
   const handleSaveKey = (val) => {
     setPlunkApiKey(val);
-    localStorage.setItem('kiwi_plunk_api_key', val);
+    savePlunkKey(val);
   };
 
   const handleSendCode = async (e) => {
     e.preventDefault();
-    if (!email || !email.includes('@')) {
-      showToast('Please enter a valid email address.', 'error');
-      return;
-    }
-
     setIsSending(true);
     setVerifyStatus(null);
     try {
-      const res = await fetch(`${API_BASE}/api/email/send-verification`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email,
-          name: name || 'Developer',
-          plunkApiKey: plunkApiKey.trim(),
-        }),
+      const data = await sendVerificationEmail({
+        email,
+        name: name || 'Developer',
+        plunkApiKey: plunkApiKey.trim(),
       });
 
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Failed to send verification email');
-      }
-
       setSentInfo(data);
-      fetchLogs();
+      loadLogs();
       if (data.liveDispatched) {
-        showToast(`Verification email sent to ${email} via Plunk!`, 'success');
+        showToast(`Verification email sent to ${data.email} via Plunk!`, 'success');
       } else {
         showToast('Verification code generated in SQLite (Sandbox Mode).', 'info');
       }
@@ -88,28 +74,17 @@ export default function EmailVerifyView() {
 
   const handleVerifyCode = async (e) => {
     e.preventDefault();
-    if (!email || !otpCode) {
-      showToast('Enter both email and 6-digit verification code.', 'warning');
-      return;
-    }
-
     setIsVerifying(true);
     try {
-      const res = await fetch(`${API_BASE}/api/email/verify-code`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, code: otpCode }),
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data.verified) {
+      const data = await verifyEmailOtp({ email, code: otpCode });
+      if (!data.verified) {
         setVerifyStatus({ verified: false, error: data.error || 'Verification failed' });
         showToast(data.error || 'Invalid code', 'error');
         return;
       }
 
       setVerifyStatus({ verified: true, email: data.email, verifiedAt: data.verifiedAt });
-      fetchLogs();
+      loadLogs();
       showToast(`Email ${data.email} verified successfully!`, 'success');
     } catch (err) {
       showToast(err.message, 'error');
@@ -322,7 +297,7 @@ export default function EmailVerifyView() {
             <span>SQLite Verification Audit Log</span>
           </div>
           <button
-            onClick={fetchLogs}
+            onClick={loadLogs}
             className="px-2.5 py-1 rounded-[2px] bg-[#171717] border border-[#292929] text-[#B0B0B0] hover:text-white text-xs font-mono flex items-center gap-1.5"
           >
             <RefreshCw className="w-3 h-3" />

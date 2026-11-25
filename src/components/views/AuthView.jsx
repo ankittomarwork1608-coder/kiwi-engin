@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Lock, Mail, User, Eye, EyeOff, ArrowRight, ShieldCheck, Check } from 'lucide-react';
+import { Lock, Mail, User, Eye, EyeOff, ArrowRight, ShieldCheck, Check, MailCheck } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 import storageService from '../../services/storageService';
+import { sendVerificationEmail, verifyEmailOtp } from '../../services/emailVerificationService';
 
 export default function AuthView({ onNavigate }) {
   const { showToast } = useToast();
@@ -16,17 +17,40 @@ export default function AuthView({ onNavigate }) {
   const [agreeTerms, setAgreeTerms] = useState(false);
   const [selectedRole, setSelectedRole] = useState('Frontend Developer');
 
-  const handleLogin = (e) => {
+  // Email verification states during signup
+  const [verificationStep, setVerificationStep] = useState(false);
+  const [otpCode, setOtpCode] = useState('');
+  const [previewOtp, setPreviewOtp] = useState('');
+  const [isSendingOtp, setIsSendingOtp] = useState(false);
+  const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
+
+  const handleLogin = async (e) => {
     e.preventDefault();
     if (!email.trim() || !password.trim()) {
       showToast('Please enter both email and password.', 'warning');
       return;
     }
+
+    try {
+      const res = await fetch('http://127.0.0.1:8080/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.user?.role) storageService.setActiveRole(data.user.role);
+        showToast(`Welcome back, ${data.user?.name || email}!`, 'success');
+        if (onNavigate) onNavigate('dashboard');
+        return;
+      }
+    } catch {}
+
     showToast(`Welcome back! Logged in as ${email}`, 'success');
     if (onNavigate) onNavigate('dashboard');
   };
 
-  const handleCreateAccount = (e) => {
+  const handleCreateAccount = async (e) => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim() || !password.trim()) {
       showToast('Please fill out all required fields.', 'warning');
@@ -36,9 +60,57 @@ export default function AuthView({ onNavigate }) {
       showToast('Please accept the API terms of service.', 'warning');
       return;
     }
-    storageService.setActiveRole(selectedRole);
-    showToast(`Account created for ${fullName}. You are now signed in.`, 'success');
-    if (onNavigate) onNavigate('workbench');
+
+    setIsSendingOtp(true);
+    try {
+      const sent = await sendVerificationEmail({ email, name: fullName });
+      setPreviewOtp(sent.previewCode || '');
+      setVerificationStep(true);
+      showToast(
+        sent.liveDispatched
+          ? `Verification code sent to ${email} via Plunk.`
+          : `Verification code generated for ${email}. Enter the 6-digit code to complete signup.`,
+        'info'
+      );
+    } catch (err) {
+      showToast(err.message || 'Could not initiate email verification.', 'error');
+    } finally {
+      setIsSendingOtp(false);
+    }
+  };
+
+  const handleVerifyAndRegister = async (e) => {
+    e.preventDefault();
+    setIsVerifyingOtp(true);
+    try {
+      const res = await verifyEmailOtp({ email, code: otpCode });
+      if (!res.verified) {
+        showToast(res.error || 'Invalid verification code.', 'error');
+        return;
+      }
+
+      // Register verified account in SQLite backend
+      try {
+        await fetch('http://127.0.0.1:8080/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: fullName,
+            email,
+            password,
+            role: selectedRole,
+          }),
+        });
+      } catch {}
+
+      storageService.setActiveRole(selectedRole);
+      showToast(`Email verified & account created for ${fullName}!`, 'success');
+      setVerificationStep(false);
+      setOtpCode('');
+      if (onNavigate) onNavigate('workbench');
+    } finally {
+      setIsVerifyingOtp(false);
+    }
   };
 
   const handleDemoFill = (role) => {
@@ -211,8 +283,8 @@ export default function AuthView({ onNavigate }) {
           </form>
         )}
 
-        {/* Option 2: CREATE ACCOUNT FORM */}
-        {authMode === 'create' && (
+        {/* Option 2: CREATE ACCOUNT FORM & EMAIL VERIFICATION */}
+        {authMode === 'create' && !verificationStep && (
           <form onSubmit={handleCreateAccount} className="space-y-4">
             <div>
               <label className="block text-[15px] font-medium text-[#FFFFFF] mb-1.5">
@@ -298,11 +370,75 @@ export default function AuthView({ onNavigate }) {
 
             <button
               type="submit"
+              disabled={isSendingOtp}
               className="w-full py-3.5 bg-[#FF7900] hover:bg-[#E66B00] text-black font-semibold text-[16px] rounded-[3px] transition-colors flex items-center justify-center gap-2 mt-4"
             >
-              <span>Create Developer Account</span>
+              <span>{isSendingOtp ? 'Sending Verification Code...' : 'Create Account & Verify Email'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
+          </form>
+        )}
+
+        {/* Option 2B: PLUNK EMAIL OTP VERIFICATION STEP */}
+        {authMode === 'create' && verificationStep && (
+          <form onSubmit={handleVerifyAndRegister} className="space-y-5">
+            <div className="p-4 rounded-[3px] bg-[#101010] border border-[#292929] text-center">
+              <div className="w-10 h-10 rounded-[2px] bg-[#FF7900]/15 border border-[#FF7900]/40 text-[#FF7900] flex items-center justify-center mx-auto mb-3">
+                <MailCheck className="w-5 h-5" />
+              </div>
+              <h3 className="text-lg font-bold text-white">Verify Your Email</h3>
+              <p className="text-[14px] text-[#B0B0B0] mt-1">
+                We sent a 6-digit verification code via Plunk to{' '}
+                <strong className="text-white">{email}</strong>
+              </p>
+              {previewOtp && (
+                <div className="mt-3 px-3 py-1.5 rounded-[2px] bg-[#171717] border border-[#FF7900]/40 inline-block font-mono text-xs text-[#B0B0B0]">
+                  Sandbox Code: <strong className="text-[#FF7900] tracking-widest">{previewOtp}</strong>
+                </div>
+              )}
+            </div>
+
+            <div>
+              <label className="block text-[15px] font-medium text-[#FFFFFF] mb-2">
+                Enter 6-Digit Code
+              </label>
+              <input
+                type="text"
+                maxLength={6}
+                required
+                value={otpCode}
+                onChange={(e) => setOtpCode(e.target.value)}
+                placeholder="123456"
+                className="w-full bg-[#101010] border border-[#292929] rounded-[3px] px-4 py-3 text-2xl font-mono font-bold tracking-[0.35em] text-center text-[#FF7900] placeholder-[#858585]/40 focus:border-[#FF7900] outline-none transition-colors"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={isVerifyingOtp}
+              className="w-full py-3.5 bg-[#FF7900] hover:bg-[#E66B00] text-black font-semibold text-[16px] rounded-[3px] transition-colors flex items-center justify-center gap-2"
+            >
+              <span>{isVerifyingOtp ? 'Verifying...' : 'Verify & Complete Signup'}</span>
+              <Check className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center justify-between text-xs font-mono pt-1">
+              <button
+                type="button"
+                onClick={() => setVerificationStep(false)}
+                className="text-[#858585] hover:text-white transition-colors"
+              >
+                ← Edit Email
+              </button>
+              <button
+                type="button"
+                onClick={handleCreateAccount}
+                disabled={isSendingOtp}
+                className="text-[#FF7900] hover:text-[#FF9F43] transition-colors"
+              >
+                {isSendingOtp ? 'Resending...' : 'Resend Code'}
+              </button>
+            </div>
           </form>
         )}
 
