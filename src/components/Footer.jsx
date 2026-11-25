@@ -1,5 +1,6 @@
 import React from 'react';
 import { ShieldCheck } from 'lucide-react';
+import { KiwiMark } from './KiwiLogo';
 
 export default function Footer({ onNavigate }) {
   return (
@@ -8,8 +9,8 @@ export default function Footer({ onNavigate }) {
         
         {/* Brand */}
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-[#FF7900] rounded-[2px] flex items-center justify-center font-bold text-black text-sm font-mono shrink-0">
-            KE
+          <div className="w-8 h-8 bg-[#171717] border border-[#FF7900]/40 rounded-[2px] flex items-center justify-center shrink-0">
+            <KiwiMark className="w-4 h-4" color="#FF7900" />
           </div>
           <div className="text-[15px]">
             <span className="font-bold text-white tracking-tight">KIWI ENGINE</span>

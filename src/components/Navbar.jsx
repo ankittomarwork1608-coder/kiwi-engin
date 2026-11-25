@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import storageService from '../services/storageService';
 import { useToast } from '../context/ToastContext';
+import { KiwiMark } from './KiwiLogo';
 
 export default function Navbar({ currentView, onNavigate }) {
   const { showToast } = useToast();
@@ -60,8 +61,8 @@ export default function Navbar({ currentView, onNavigate }) {
           onClick={() => handleSelect('platform')}
           className="flex items-center gap-3 cursor-pointer shrink-0 min-w-[220px]"
         >
-          <div className="w-9 h-9 bg-[#FF7900] rounded-[2px] flex items-center justify-center font-bold text-black text-base shadow-sm font-mono shrink-0">
-            KE
+          <div className="w-9 h-9 bg-[#171717] border border-[#FF7900]/40 rounded-[2px] flex items-center justify-center shrink-0">
+            <KiwiMark className="w-5 h-5" color="#FF7900" />
           </div>
           <div className="flex flex-col">
             <div className="flex items-center gap-2">

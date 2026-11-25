@@ -15,6 +15,7 @@ import {
   Plus,
   MailCheck
 } from 'lucide-react';
+import { KiwiMark } from './KiwiLogo';
 
 export default function Sidebar({
   currentView,
@@ -61,8 +62,8 @@ export default function Sidebar({
             className="flex items-center gap-3 cursor-pointer group"
           >
             {/* Rectangular Box Logo */}
-            <div className="w-10 h-10 rounded-[2px] bg-[#FF7900] text-black font-extrabold flex items-center justify-center font-mono text-lg shadow-sm shrink-0">
-              KE
+            <div className="w-10 h-10 rounded-[2px] bg-[#171717] border border-[#FF7900]/40 flex items-center justify-center shrink-0">
+              <KiwiMark className="w-6 h-6" color="#FF7900" />
             </div>
             {!isCollapsed && (
               <div className="overflow-hidden">
