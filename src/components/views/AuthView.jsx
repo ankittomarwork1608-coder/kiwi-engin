@@ -3,7 +3,6 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
-  ShieldCheck,
   Check,
   MailCheck,
   LayoutGrid,
@@ -471,18 +470,6 @@ export default function AuthView({ onNavigate }) {
               )}
         </div>
       </main>
-
-      {/* Bottom Footer Assurance Strip */}
-      <footer className="w-full max-w-[1400px] mx-auto pt-4 flex flex-wrap items-center justify-between gap-4 text-[#B0B0B0] text-xs font-mono relative z-10 border-t border-white/10">
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
-          <span>SOC2 Type II &amp; ISO 27001 Cryptographically Enforced</span>
-        </div>
-        <div className="flex items-center gap-4">
-          <span className="hidden sm:inline text-[#858585]">REST ➔ GRAPHQL COMPILER</span>
-          <span className="text-[#FF9F43] font-semibold">KIWI ENGINE V2.4</span>
-        </div>
-      </footer>
     </div>
   );
 }
