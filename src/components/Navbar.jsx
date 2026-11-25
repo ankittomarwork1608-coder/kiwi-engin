@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Layers, Terminal, Cpu, FileCode, BookOpen, ShieldCheck,
-  BarChart3, ChevronDown, Menu, X, UserCheck, MailCheck, LayoutGrid
+  BarChart3, ChevronDown, ChevronUp, Menu, X, UserCheck, MailCheck, LayoutGrid
 } from 'lucide-react';
 import storageService from '../services/storageService';
 import { useToast } from '../context/ToastContext';
@@ -10,8 +10,10 @@ import { KiwiMark } from './KiwiLogo';
 export default function Navbar({ currentView, onNavigate }) {
   const { showToast } = useToast();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [featuresOpen, setFeaturesOpen] = useState(false);
   const [activeRole, setActiveRole] = useState('Frontend Developer');
   const [roleDropdownOpen, setRoleDropdownOpen] = useState(false);
+  const featurePanelRef = useRef(null);
 
   useEffect(() => {
     const role = storageService.getActiveRole();
@@ -132,63 +134,56 @@ export default function Navbar({ currentView, onNavigate }) {
             <span>HOME</span>
             <LayoutGrid className="w-3 h-3 text-[#FF7900]" />
           </button>
-
-          {/* Mobile Menu Toggle Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="xl:hidden p-2 text-white/40 hover:text-white border border-white/10 rounded-[2px]"
-            title="Toggle Menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
       </div>
 
-      {/* Sub-Bar for Screens under xl */}
-      <div className="xl:hidden bg-[#080808] border-t border-white/5 px-4 py-2.5 overflow-x-auto scrollbar-none w-full flex items-center justify-center">
-        <div className="flex items-center justify-center gap-1 min-w-max mx-auto">
-          {navItems.map((item) => {
-            const active = currentView === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => handleSelect(item.id)}
-                className={`px-3 py-1.5 text-[11px] font-medium rounded-[2px] transition-colors shrink-0 ${
-                  active
-                    ? 'bg-[#FF7900] text-black font-bold'
-                    : 'text-white/40 hover:text-white/70 hover:bg-white/5'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      {/* Features Toggle Button — always visible below navbar */}
+      <div className="border-t border-white/5">
+        <button
+          onClick={() => setFeaturesOpen(!featuresOpen)}
+          className="w-full px-6 sm:px-10 lg:px-16 py-2.5 flex items-center justify-center gap-2 text-[12px] font-mono text-white/40 hover:text-white/60 uppercase tracking-[0.15em] transition-colors bg-[#080808] hover:bg-[#0a0a0a]"
+        >
+          <span>Features</span>
+          <ChevronUp
+            className={`w-3.5 h-3.5 transition-transform duration-300 ${
+              featuresOpen ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="xl:hidden bg-[#080808] border-t border-white/5 px-4 py-4 space-y-2 flex flex-col items-center">
-          <div className="w-full max-w-sm space-y-1">
-            {navItems.map((item) => {
-              const active = currentView === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => handleSelect(item.id)}
-                  className={`w-full justify-center px-4 py-3 rounded-[2px] text-[14px] font-medium flex items-center gap-3 transition-colors ${
-                    active
-                      ? 'bg-[#FF7900] text-black font-bold'
-                      : 'text-white/50 hover:bg-white/5 hover:text-white/80'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                </button>
-              );
-            })}
+        {/* Slide-up Feature Panel with wrap */}
+        <div
+          ref={featurePanelRef}
+          className="overflow-hidden transition-all duration-400 ease-in-out"
+          style={{
+            maxHeight: featuresOpen ? (featurePanelRef.current?.scrollHeight || 300) + 'px' : '0px',
+            opacity: featuresOpen ? 1 : 0,
+          }}
+        >
+          <div className="px-6 sm:px-10 lg:px-16 py-4 bg-[#0a0a0a] border-t border-white/5">
+            <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const active = currentView === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => handleSelect(item.id)}
+                    className={`px-4 py-2 text-[12px] font-medium rounded-[2px] transition-all duration-200 flex items-center gap-2 ${
+                      active
+                        ? 'bg-[#FF7900] text-black font-bold shadow-[0_0_12px_rgba(255,121,0,0.3)]'
+                        : 'text-white/45 hover:text-white/80 hover:bg-white/5 border border-white/8'
+                    }`}
+                  >
+                    <Icon className={`w-3.5 h-3.5 ${active ? 'text-black' : 'text-white/30'}`} />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }
