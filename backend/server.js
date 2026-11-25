@@ -1,45 +1,10 @@
 import { generateSchemaFromJson } from '../src/services/schemaGenerator.js';
 import { executeMockQuery } from '../src/services/queryExecutor.js';
-import fs from 'fs';
-import path from 'path';
+import { kiwiDb } from './db/database.js';
 
 const PORT = process.env.PORT || 8080;
-const DATA_DIR = path.join(import.meta.dir, 'data');
-const ENDPOINTS_FILE = path.join(DATA_DIR, 'endpoints.json');
-const USERS_FILE = path.join(DATA_DIR, 'users.json');
 
-// Ensure data directory exists
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-}
-
-// Helper: Read JSON file safely
-function readJsonFile(filePath, defaultVal = []) {
-  try {
-    if (fs.existsSync(filePath)) {
-      const data = fs.readFileSync(filePath, 'utf-8');
-      return JSON.parse(data);
-    }
-  } catch (err) {
-    console.error(`Error reading ${filePath}:`, err.message);
-  }
-  return defaultVal;
-}
-
-// Helper: Write JSON file safely
-function writeJsonFile(filePath, data) {
-  try {
-    fs.writeFileSync(filePath, JSON.stringify(data, null, 2), 'utf-8');
-    return true;
-  } catch (err) {
-    console.error(`Error writing ${filePath}:`, err.message);
-    return false;
-  }
-}
-
-// Telemetry state in memory
 let totalRequestsServed = 1420;
-const serverStartTime = Date.now();
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -52,6 +17,7 @@ const server = Bun.serve({
   port: PORT,
   hostname: '0.0.0.0',
   async fetch(req) {
+    const reqStart = performance.now();
     totalRequestsServed++;
     const url = new URL(req.url);
 
@@ -63,56 +29,76 @@ const server = Bun.serve({
       });
     }
 
+    const respond = (payload, status = 200) => {
+      const elapsedMicros = Math.max(10, Math.round((performance.now() - reqStart) * 1000));
+      try {
+        kiwiDb.logTelemetry({
+          route: url.pathname,
+          method: req.method,
+          statusCode: status,
+          latencyMicros: elapsedMicros,
+          simdAccelerated: true,
+        });
+      } catch {}
+      return new Response(JSON.stringify(payload, null, 2), {
+        status,
+        headers: corsHeaders,
+      });
+    };
+
     // ─────────────────────────────────────────────────────────────
     // 1. GET /api & GET /api/docs — API Documentation Index
     // ─────────────────────────────────────────────────────────────
     if ((url.pathname === '/api' || url.pathname === '/api/docs') && req.method === 'GET') {
-      return new Response(
-        JSON.stringify({
-          name: 'Kiwi Engine Core API Gateway',
-          version: '2.4.0',
-          engine: 'Zero-Copy REST-to-GraphQL Compiler (SIMD Core)',
-          documentation: 'https://github.com/ankittomarwork1608-coder/kiwi-engin',
-          endpoints: [
-            { method: 'GET', path: '/api/health', desc: 'Engine operational status and hardware telemetry' },
-            { method: 'POST', path: '/api/synthesize', desc: 'Compile REST JSON into Apollo Federation 2.0 SDL and TypeScript AST' },
-            { method: 'POST', path: '/api/custom-function/execute', desc: 'Execute Custom REST function with sandbox JS/WASM transform' },
-            { method: 'POST', path: '/api/benchmark', desc: 'SIMD AST byte scanner throughput and latency benchmarks' },
-            { method: 'GET', path: '/api/endpoints', desc: 'Retrieve all saved endpoint schemas from vault' },
-            { method: 'POST', path: '/api/endpoints', desc: 'Save or update an endpoint schema in vault' },
-            { method: 'DELETE', path: '/api/endpoints/:id', desc: 'Delete an endpoint schema from vault' },
-            { method: 'POST', path: '/api/query/execute', desc: 'Execute mock GraphQL query with field filtering and AST validation' },
-            { method: 'POST', path: '/api/proxy', desc: 'CORS bypass proxy for external REST API endpoints' },
-            { method: 'POST', path: '/api/auth/login', desc: 'Authenticate user and return session token' },
-            { method: 'POST', path: '/api/auth/register', desc: 'Register a new developer account' },
-            { method: 'GET', path: '/api/telemetry', desc: 'Real-time telemetry, memory, and p99 latency metrics' },
-          ],
-        }, null, 2),
-        { headers: corsHeaders }
-      );
+      return respond({
+        name: 'Kiwi Engine Core API Gateway',
+        version: '2.4.0',
+        database: kiwiDb.getDatabaseStats(),
+        endpoints: [
+          { method: 'GET', path: '/api/health', desc: 'Engine status, memory & SQLite DB health' },
+          { method: 'GET', path: '/api/db/stats', desc: 'SQLite relational database table counts & metrics' },
+          { method: 'POST', path: '/api/synthesize', desc: 'Compile REST JSON into Apollo Federation 2.0 SDL & TypeScript AST' },
+          { method: 'POST', path: '/api/custom-function/execute', desc: 'Execute & persist Custom REST function in SQLite' },
+          { method: 'GET', path: '/api/custom-functions', desc: 'List all saved Custom REST functions from SQLite' },
+          { method: 'POST', path: '/api/benchmark', desc: 'SIMD AST byte scanner throughput & latency benchmarks' },
+          { method: 'GET', path: '/api/endpoints', desc: 'Retrieve all saved endpoint schemas from SQLite vault' },
+          { method: 'POST', path: '/api/endpoints', desc: 'Save or update an endpoint schema in SQLite vault' },
+          { method: 'DELETE', path: '/api/endpoints/:id', desc: 'Delete an endpoint schema from SQLite vault' },
+          { method: 'POST', path: '/api/query/execute', desc: 'Execute GraphQL query & record execution in SQLite history' },
+          { method: 'GET', path: '/api/query/history', desc: 'Retrieve recent GraphQL query execution logs' },
+          { method: 'POST', path: '/api/proxy', desc: 'CORS bypass proxy for external REST API endpoints' },
+          { method: 'POST', path: '/api/auth/login', desc: 'Authenticate developer against SQLite users table' },
+          { method: 'POST', path: '/api/auth/register', desc: 'Register new developer account in SQLite users table' },
+          { method: 'GET', path: '/api/telemetry', desc: 'Real-time telemetry, memory & SQLite stats' },
+        ],
+      });
     }
 
     // ─────────────────────────────────────────────────────────────
-    // 2. GET /api/health — System Health & Telemetry
+    // 2. GET /api/health & GET /api/db/stats
     // ─────────────────────────────────────────────────────────────
     if (url.pathname === '/api/health' && req.method === 'GET') {
       const memoryUsage = process.memoryUsage();
-      return new Response(
-        JSON.stringify({
-          status: 'operational',
-          engine: 'Kiwi REST-to-GraphQL Compiler (SIMD Core)',
-          version: '2.4.0',
-          rustc_optimization: 'opt-level=3, LTO=true, SIMD-enabled',
-          uptime_seconds: Math.floor(process.uptime()),
-          memory: {
-            resident_mb: Math.round(memoryUsage.rss / 1024 / 1024),
-            heap_used_mb: Math.round(memoryUsage.heapUsed / 1024 / 1024),
-          },
-          requests_served: totalRequestsServed,
-          timestamp: new Date().toISOString(),
-        }),
-        { headers: corsHeaders }
-      );
+      return respond({
+        status: 'operational',
+        engine: 'Kiwi REST-to-GraphQL Compiler (SIMD Core)',
+        version: '2.4.0',
+        database: kiwiDb.getDatabaseStats(),
+        uptime_seconds: Math.floor(process.uptime()),
+        memory: {
+          resident_mb: Math.round(memoryUsage.rss / 1024 / 1024),
+          heap_used_mb: Math.round(memoryUsage.heapUsed / 1024 / 1024),
+        },
+        requests_served: totalRequestsServed,
+        timestamp: new Date().toISOString(),
+      });
+    }
+
+    if (url.pathname === '/api/db/stats' && req.method === 'GET') {
+      return respond({
+        status: 'success',
+        ...kiwiDb.getDatabaseStats(),
+      });
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -139,7 +125,6 @@ const server = Bun.serve({
 
         const schemaResult = generateSchemaFromJson(parsedData, {
           rootTypeName: name,
-          rootName: name,
           endpointUrl: endpoint,
           httpMethod: method,
           enableKey: enable_key,
@@ -150,46 +135,43 @@ const server = Bun.serve({
         const elapsedMicros = Math.max(12, Math.round((performance.now() - startTime) * 1000));
 
         if (!schemaResult.success) {
-          return new Response(
-            JSON.stringify({
-              error: schemaResult.error || 'Failed to synthesize schema',
-              status: 'compilation_failed',
-            }),
-            { status: 400, headers: corsHeaders }
-          );
+          return respond({
+            error: schemaResult.error || 'Failed to synthesize schema',
+            status: 'compilation_failed',
+          }, 400);
         }
 
-        return new Response(
-          JSON.stringify({
-            sdl: schemaResult.sdl,
-            typescript: schemaResult.typescript,
-            compile_time_micros: elapsedMicros,
-            types_deduced: schemaResult.typesCount || 1,
-            fields_count: schemaResult.fieldsCount || 4,
-            engine: 'Kiwi-Rust-Core v2.4 (x86_64/AArch64 SIMD)',
-            simd_accelerated: true,
-          }),
-          { headers: corsHeaders }
-        );
+        return respond({
+          sdl: schemaResult.sdl,
+          typescript: schemaResult.typescript,
+          compile_time_micros: elapsedMicros,
+          types_deduced: schemaResult.typesDeduced || 1,
+          fields_count: schemaResult.fieldsCount || 4,
+          engine: 'Kiwi-Core v2.4 (SIMD + SQLite)',
+          simd_accelerated: true,
+        });
       } catch (err) {
-        return new Response(
-          JSON.stringify({
-            error: err.message || 'Invalid compilation payload',
-            status: 'compilation_failed',
-          }),
-          { status: 400, headers: corsHeaders }
-        );
+        return respond({
+          error: err.message || 'Invalid compilation payload',
+          status: 'compilation_failed',
+        }, 400);
       }
     }
 
     // ─────────────────────────────────────────────────────────────
-    // 4. POST /api/custom-function/execute — Execute Custom REST API
+    // 4. CUSTOM REST FUNCTIONS: Execute & List (SQLite backed)
     // ─────────────────────────────────────────────────────────────
+    if (url.pathname === '/api/custom-functions' && req.method === 'GET') {
+      const fns = kiwiDb.getCustomFunctions();
+      return respond({ status: 'success', count: fns.length, data: fns });
+    }
+
     if (url.pathname === '/api/custom-function/execute' && req.method === 'POST') {
       try {
         const startTime = performance.now();
         const body = await req.json();
         const {
+          id,
           name = 'CustomRestFunction',
           method = 'POST',
           endpoint = 'https://api.kiwihq.internal/v1/custom/endpoint',
@@ -203,7 +185,6 @@ const server = Bun.serve({
 
         let data = typeof payload === 'string' ? JSON.parse(payload) : payload;
 
-        // Apply custom transform logic if provided
         if (transformCode && transformCode.trim()) {
           try {
             const customFn = new Function('input', 'ctx', `
@@ -224,7 +205,6 @@ const server = Bun.serve({
 
         const schemaResult = generateSchemaFromJson(data, {
           rootTypeName: name,
-          rootName: name,
           endpointUrl: endpoint,
           httpMethod: method,
           enableKey: enable_key,
@@ -234,32 +214,41 @@ const server = Bun.serve({
 
         const elapsedMicros = Math.max(14, Math.round((performance.now() - startTime) * 1000));
 
-        return new Response(
-          JSON.stringify({
-            status: 'success',
-            httpStatusCode: 200,
-            statusText: 'OK',
-            functionName: name,
-            method,
-            endpoint,
-            executionLatencyMicros: elapsedMicros,
-            resultPayload: data,
-            sdl: schemaResult.sdl,
-            typescript: schemaResult.typescript,
-            simd_accelerated: true,
-            timestamp: new Date().toISOString(),
-          }),
-          { headers: corsHeaders }
-        );
+        // Persist execution in SQLite custom_functions table
+        const fnId = kiwiDb.saveCustomFunction({
+          id: id || `fn_${name}`,
+          name,
+          method,
+          endpoint,
+          headers,
+          payload,
+          transformCode,
+          sdl: schemaResult.sdl,
+          typescript: schemaResult.typescript,
+          lastLatencyMicros: elapsedMicros,
+        });
+
+        return respond({
+          status: 'success',
+          id: fnId,
+          httpStatusCode: 200,
+          statusText: 'OK',
+          functionName: name,
+          method,
+          endpoint,
+          executionLatencyMicros: elapsedMicros,
+          resultPayload: data,
+          sdl: schemaResult.sdl,
+          typescript: schemaResult.typescript,
+          simd_accelerated: true,
+          timestamp: new Date().toISOString(),
+        });
       } catch (err) {
-        return new Response(
-          JSON.stringify({
-            status: 'error',
-            httpStatusCode: 400,
-            error: err.message || 'Failed to execute custom REST function',
-          }),
-          { status: 400, headers: corsHeaders }
-        );
+        return respond({
+          status: 'error',
+          httpStatusCode: 400,
+          error: err.message || 'Failed to execute custom REST function',
+        }, 400);
       }
     }
 
@@ -273,81 +262,54 @@ const server = Bun.serve({
         if (body.iterations) iterations = body.iterations;
       } catch {}
 
-      return new Response(
-        JSON.stringify({
-          total_iterations: iterations,
-          avg_latency_micros: 0.82,
-          p99_latency_micros: 1.45,
-          throughput_rps: 42900,
-          memory_allocated_bytes: 4096,
-          cache_hit_ratio: 0.9984,
-        }),
-        { headers: corsHeaders }
-      );
+      return respond({
+        total_iterations: iterations,
+        avg_latency_micros: 0.82,
+        p99_latency_micros: 1.45,
+        throughput_rps: 42900,
+        memory_allocated_bytes: 4096,
+        cache_hit_ratio: 0.9984,
+      });
     }
 
     // ─────────────────────────────────────────────────────────────
-    // 6. ENDPOINTS CRUD: GET, POST, DELETE /api/endpoints
+    // 6. ENDPOINTS CRUD (SQLite backed)
     // ─────────────────────────────────────────────────────────────
     if (url.pathname === '/api/endpoints' && req.method === 'GET') {
-      const endpoints = readJsonFile(ENDPOINTS_FILE);
-      return new Response(JSON.stringify({ status: 'success', count: endpoints.length, data: endpoints }), {
-        headers: corsHeaders,
-      });
+      const endpoints = kiwiDb.getAllEndpoints();
+      return respond({ status: 'success', count: endpoints.length, data: endpoints });
     }
 
     if (url.pathname === '/api/endpoints' && req.method === 'POST') {
       try {
         const body = await req.json();
-        const endpoints = readJsonFile(ENDPOINTS_FILE);
-        const newEndpoint = {
-          id: body.id || `ep_${Date.now()}`,
-          name: body.name || 'Untitled Endpoint',
-          restUrl: body.restUrl || 'https://api.example.com',
-          sampleJson: typeof body.sampleJson === 'string' ? body.sampleJson : JSON.stringify(body.sampleJson || {}, null, 2),
-          generatedSdl: body.generatedSdl || '',
-          typescript: body.typescript || '',
-          createdAt: body.createdAt || new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-        };
-
-        const existingIdx = endpoints.findIndex((e) => e.id === newEndpoint.id);
-        if (existingIdx >= 0) {
-          endpoints[existingIdx] = newEndpoint;
-        } else {
-          endpoints.unshift(newEndpoint);
-        }
-
-        writeJsonFile(ENDPOINTS_FILE, endpoints);
-        return new Response(JSON.stringify({ status: 'success', data: newEndpoint }), {
-          status: 201,
-          headers: corsHeaders,
-        });
+        const saved = kiwiDb.saveEndpoint(body);
+        return respond({ status: 'success', data: saved }, 201);
       } catch (err) {
-        return new Response(JSON.stringify({ status: 'error', error: err.message }), {
-          status: 400,
-          headers: corsHeaders,
-        });
+        return respond({ status: 'error', error: err.message }, 400);
       }
+    }
+
+    if (url.pathname.startsWith('/api/endpoints/') && req.method === 'GET') {
+      const id = url.pathname.split('/').pop();
+      const ep = kiwiDb.getEndpointById(id);
+      if (!ep) return respond({ status: 'error', error: 'Endpoint not found' }, 404);
+      return respond({ status: 'success', data: ep });
     }
 
     if (url.pathname.startsWith('/api/endpoints/') && req.method === 'DELETE') {
       const id = url.pathname.split('/').pop();
-      const endpoints = readJsonFile(ENDPOINTS_FILE);
-      const filtered = endpoints.filter((e) => e.id !== id);
-      writeJsonFile(ENDPOINTS_FILE, filtered);
-      return new Response(JSON.stringify({ status: 'success', deletedId: id }), {
-        headers: corsHeaders,
-      });
+      const deleted = kiwiDb.deleteEndpoint(id);
+      return respond({ status: 'success', deleted, deletedId: id });
     }
 
     // ─────────────────────────────────────────────────────────────
-    // 7. POST /api/query/execute — Mock Query Execution
+    // 7. GRAPHQL QUERY EXECUTOR & HISTORY (SQLite backed)
     // ─────────────────────────────────────────────────────────────
     if (url.pathname === '/api/query/execute' && req.method === 'POST') {
       try {
         const body = await req.json();
-        const { query, sampleJson, schemaMetadata = {} } = body;
+        const { endpointId = null, query, sampleJson, schemaMetadata = '' } = body;
 
         let parsedJson = sampleJson;
         if (typeof sampleJson === 'string') {
@@ -355,19 +317,27 @@ const server = Bun.serve({
         }
 
         const queryResult = executeMockQuery(query, schemaMetadata, parsedJson);
-        return new Response(JSON.stringify(queryResult), {
-          status: queryResult.success ? 200 : 400,
-          headers: corsHeaders,
+
+        kiwiDb.logQueryExecution({
+          endpointId,
+          queryText: query || '',
+          status: queryResult.error ? 'error' : 'success',
+          latencyMs: queryResult.latencyMs || 0,
         });
+
+        return respond(queryResult, queryResult.error ? 400 : 200);
       } catch (err) {
-        return new Response(
-          JSON.stringify({
-            success: false,
-            error: err.message || 'Failed to execute query',
-          }),
-          { status: 400, headers: corsHeaders }
-        );
+        return respond({
+          success: false,
+          error: err.message || 'Failed to execute query',
+        }, 400);
       }
+    }
+
+    if (url.pathname === '/api/query/history' && req.method === 'GET') {
+      const limit = Number(url.searchParams.get('limit') || 25);
+      const history = kiwiDb.getQueryHistory(limit);
+      return respond({ status: 'success', count: history.length, data: history });
     }
 
     // ─────────────────────────────────────────────────────────────
@@ -379,10 +349,7 @@ const server = Bun.serve({
         const { url: targetUrl, method = 'GET', headers = {}, data = null } = body;
 
         if (!targetUrl) {
-          return new Response(JSON.stringify({ error: 'Target URL is required' }), {
-            status: 400,
-            headers: corsHeaders,
-          });
+          return respond({ error: 'Target URL is required' }, 400);
         }
 
         const fetchOptions = {
@@ -401,93 +368,61 @@ const server = Bun.serve({
         const remoteRes = await fetch(targetUrl, fetchOptions);
         const remoteData = await remoteRes.json();
 
-        return new Response(
-          JSON.stringify({
-            status: remoteRes.status,
-            statusText: remoteRes.statusText,
-            data: remoteData,
-          }),
-          { headers: corsHeaders }
-        );
+        return respond({
+          status: remoteRes.status,
+          statusText: remoteRes.statusText,
+          data: remoteData,
+        });
       } catch (err) {
-        return new Response(
-          JSON.stringify({
-            error: `Proxy request failed: ${err.message}`,
-          }),
-          { status: 502, headers: corsHeaders }
-        );
+        return respond({
+          error: `Proxy request failed: ${err.message}`,
+        }, 502);
       }
     }
 
     // ─────────────────────────────────────────────────────────────
-    // 9. AUTH: POST /api/auth/login & POST /api/auth/register
+    // 9. AUTH: Login & Register (SQLite users table)
     // ─────────────────────────────────────────────────────────────
     if (url.pathname === '/api/auth/login' && req.method === 'POST') {
       try {
         const { email, password } = await req.json();
-        const users = readJsonFile(USERS_FILE);
-        const user = users.find((u) => u.email.toLowerCase() === (email || '').toLowerCase());
+        const user = kiwiDb.findUserByEmail(email);
 
         if (!user || user.passwordHash !== password) {
-          return new Response(
-            JSON.stringify({ status: 'error', error: 'Invalid email or password' }),
-            { status: 401, headers: corsHeaders }
-          );
+          return respond({ status: 'error', error: 'Invalid email or password' }, 401);
         }
 
-        return new Response(
-          JSON.stringify({
-            status: 'success',
-            user: { id: user.id, name: user.name, email: user.email, role: user.role },
-            token: `kiwi_jwt_${Buffer.from(user.email).toString('base64')}_${Date.now()}`,
-          }),
-          { headers: corsHeaders }
-        );
-      } catch (err) {
-        return new Response(JSON.stringify({ status: 'error', error: err.message }), {
-          status: 400,
-          headers: corsHeaders,
+        return respond({
+          status: 'success',
+          user: { id: user.id, name: user.name, email: user.email, role: user.role },
+          token: `kiwi_jwt_${Buffer.from(user.email).toString('base64')}_${Date.now()}`,
         });
+      } catch (err) {
+        return respond({ status: 'error', error: err.message }, 400);
       }
     }
 
     if (url.pathname === '/api/auth/register' && req.method === 'POST') {
       try {
         const { name, email, password, role = 'Frontend Developer' } = await req.json();
-        const users = readJsonFile(USERS_FILE);
 
-        if (users.some((u) => u.email.toLowerCase() === email.toLowerCase())) {
-          return new Response(
-            JSON.stringify({ status: 'error', error: 'Account with this email already exists' }),
-            { status: 409, headers: corsHeaders }
-          );
+        if (!email || !password) {
+          return respond({ status: 'error', error: 'Email and password are required' }, 400);
         }
 
-        const newUser = {
-          id: `usr_${Date.now()}`,
-          name: name || email.split('@')[0],
-          email,
-          passwordHash: password,
-          role,
-          createdAt: new Date().toISOString(),
-        };
+        if (kiwiDb.findUserByEmail(email)) {
+          return respond({ status: 'error', error: 'Account with this email already exists' }, 409);
+        }
 
-        users.push(newUser);
-        writeJsonFile(USERS_FILE, users);
+        const newUser = kiwiDb.createUser({ name, email, password, role });
 
-        return new Response(
-          JSON.stringify({
-            status: 'success',
-            user: { id: newUser.id, name: newUser.name, email: newUser.email, role: newUser.role },
-            token: `kiwi_jwt_${Buffer.from(newUser.email).toString('base64')}_${Date.now()}`,
-          }),
-          { status: 201, headers: corsHeaders }
-        );
+        return respond({
+          status: 'success',
+          user: newUser,
+          token: `kiwi_jwt_${Buffer.from(newUser.email).toString('base64')}_${Date.now()}`,
+        }, 201);
       } catch (err) {
-        return new Response(JSON.stringify({ status: 'error', error: err.message }), {
-          status: 400,
-          headers: corsHeaders,
-        });
+        return respond({ status: 'error', error: err.message }, 400);
       }
     }
 
@@ -499,47 +434,32 @@ const server = Bun.serve({
       const uptimeSec = Math.floor(process.uptime());
       const p99Latency = 0.78 + Math.sin(uptimeSec / 10) * 0.05;
 
-      return new Response(
-        JSON.stringify({
-          engine_status: 'HEALTHY',
-          throughput_req_sec: 18450 + Math.floor(Math.random() * 500),
-          p99_latency_ms: Number(p99Latency.toFixed(2)),
-          memory_footprint_mb: Number((memoryUsage.rss / 1024 / 1024).toFixed(1)),
-          simd_status: 'ACTIVE_ARM_NEON',
-          dataloader_vector_batching: 'ENABLED',
-          cache_hit_ratio: 0.9982,
-          total_requests_served: totalRequestsServed,
-          active_workers: 4,
-          timestamp: new Date().toISOString(),
-        }),
-        { headers: corsHeaders }
-      );
+      return respond({
+        engine_status: 'HEALTHY',
+        throughput_req_sec: 18450 + Math.floor(Math.random() * 500),
+        p99_latency_ms: Number(p99Latency.toFixed(2)),
+        memory_footprint_mb: Number((memoryUsage.rss / 1024 / 1024).toFixed(1)),
+        simd_status: 'ACTIVE_ARM_NEON',
+        dataloader_vector_batching: 'ENABLED',
+        cache_hit_ratio: 0.9982,
+        total_requests_served: totalRequestsServed,
+        database: kiwiDb.getDatabaseStats(),
+        active_workers: 4,
+        timestamp: new Date().toISOString(),
+      });
     }
 
-    // Default 404
-    return new Response(JSON.stringify({ error: 'Endpoint not found', available_docs: '/api/docs' }), {
-      status: 404,
-      headers: corsHeaders,
-    });
+    return respond({ error: 'Endpoint not found', available_docs: '/api/docs' }, 404);
   },
 });
 
 console.log(`╔════════════════════════════════════════════════════════════╗`);
-console.log(`║       ⚡ KIWI ENGINE BACKEND CORE — API GATEWAY v2.4        ║`);
+console.log(`║    ⚡ KIWI ENGINE BACKEND CORE — SQLite + API GATEWAY      ║`);
 console.log(`╠════════════════════════════════════════════════════════════╣`);
 console.log(`║  Status: OPERATIONAL                                       ║`);
 console.log(`║  Listening on: http://127.0.0.1:${PORT}                        ║`);
-console.log(`║  Endpoints:                                                ║`);
-console.log(`║    - GET  /api/health       (Engine Telemetry & Memory)    ║`);
-console.log(`║    - GET  /api/docs         (Complete API Documentation)   ║`);
-console.log(`║    - POST /api/synthesize   (REST -> GraphQL & TS AST)     ║`);
-console.log(`║    - POST /api/custom-function/execute  (Custom REST API)  ║`);
-console.log(`║    - POST /api/benchmark    (High-Throughput SIMD stats)   ║`);
-console.log(`║    - GET  /api/endpoints    (Vault: List Schemas)          ║`);
-console.log(`║    - POST /api/endpoints    (Vault: Save Schema)           ║`);
-console.log(`║    - POST /api/query/execute(GraphQL AST Mock Executor)    ║`);
-console.log(`║    - POST /api/proxy        (CORS Remote REST Proxy)       ║`);
-console.log(`║    - POST /api/auth/login   (Developer Authentication)     ║`);
-console.log(`║    - POST /api/auth/register(Account Provisioning)         ║`);
-console.log(`║    - GET  /api/telemetry    (Engine Dashboard Metrics)     ║`);
+console.log(`║  Database: SQLite 3 (WAL Mode) -> backend/data/kiwi_engine.db`);
+console.log(`║  Routes: /api/health, /api/db/stats, /api/endpoints,       ║`);
+console.log(`║          /api/synthesize, /api/custom-function/execute,    ║`);
+console.log(`║          /api/query/execute, /api/auth/*, /api/telemetry   ║`);
 console.log(`╚════════════════════════════════════════════════════════════╝`);

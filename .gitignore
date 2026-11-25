@@ -31,6 +31,9 @@ bun.lockb
 .env.production.local
 GITHUB_TOKEN.txt
 *.token
+*.db
+*.db-wal
+*.db-shm
 
 # Editor & OS files
 .DS_Store

@@ -73,4 +73,59 @@ describe('Kiwi Engine Full Backend API Gateway Suite', () => {
     expect(res.data.email).toBeUndefined();
     expect(res.data.secretField).toBeUndefined();
   });
+
+  it('SQLite Database should initialize schema, seed data, and perform CRUD across all tables', async () => {
+    const { createKiwiDatabase } = await import('../backend/db/database.js');
+    const testDb = createKiwiDatabase(':memory:');
+
+    // Verify initial seed data
+    const initialEndpoints = testDb.getAllEndpoints();
+    expect(initialEndpoints.length).toBeGreaterThanOrEqual(4);
+
+    // Save & read endpoint
+    const saved = testDb.saveEndpoint({
+      id: 'ep_sql_test',
+      name: 'SQL Test Endpoint',
+      restUrl: 'https://api.test.local/v1/sql',
+      sampleJson: '{"ok": true}',
+      generatedSdl: 'type SqlTest { ok: Boolean! }',
+    });
+    expect(saved.id).toBe('ep_sql_test');
+    expect(testDb.getEndpointById('ep_sql_test').name).toBe('SQL Test Endpoint');
+
+    // Create & lookup user
+    const user = testDb.createUser({
+      name: 'SQL Engineer',
+      email: 'sql@kiwi.dev',
+      password: 'hashed_password_123',
+      role: 'Platform Architect',
+    });
+    expect(user.email).toBe('sql@kiwi.dev');
+    expect(testDb.findUserByEmail('sql@kiwi.dev').role).toBe('Platform Architect');
+
+    // Save custom function & log query execution
+    const fnId = testDb.saveCustomFunction({
+      name: 'TestSqlFn',
+      method: 'POST',
+      endpoint: 'https://api.kiwi.dev/fn',
+      payload: { x: 1 },
+      lastLatencyMicros: 42,
+    });
+    expect(fnId).toBe('fn_TestSqlFn');
+    expect(testDb.getCustomFunctions().length).toBe(1);
+
+    testDb.logQueryExecution({
+      endpointId: 'ep_sql_test',
+      queryText: '{ ok }',
+      status: 'success',
+      latencyMs: 0.4,
+    });
+    expect(testDb.getQueryHistory(10).length).toBe(1);
+
+    const stats = testDb.getDatabaseStats();
+    expect(stats.tables.endpoints).toBeGreaterThanOrEqual(5);
+    expect(stats.tables.users).toBeGreaterThanOrEqual(3);
+    expect(stats.tables.custom_functions).toBe(1);
+    expect(stats.tables.query_history).toBe(1);
+  });
 });
