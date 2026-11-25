@@ -414,16 +414,26 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
     setFetchNotice(null);
 
     try {
-      const res = await fetch(endpoint, {
-        method,
-        headers: { Accept: 'application/json' },
-      });
-
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status} ${res.statusText}`);
+      let data;
+      try {
+        const proxyRes = await fetch('http://127.0.0.1:8080/api/proxy', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: endpoint, method }),
+        });
+        if (!proxyRes.ok) throw new Error('Proxy failed');
+        const proxyJson = await proxyRes.json();
+        data = proxyJson.data;
+      } catch {
+        const res = await fetch(endpoint, {
+          method,
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} ${res.statusText}`);
+        }
+        data = await res.json();
       }
-
-      const data = await res.json();
       const formatted = JSON.stringify(data, null, 2);
       setJsonInput(formatted);
       setSelectedPreset('custom');
@@ -516,38 +526,38 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
   };
 
   return (
-    <div className="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-8">
         <div>
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs font-bold text-kiwi uppercase tracking-widest flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-mono text-xs font-bold text-[#FF7900] uppercase tracking-widest flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Schema Forge // Generator</span>
             </span>
-            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono border bg-emerald-500/10 border-emerald-500/30 text-emerald-400 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>AST Generator Active (FR-01 & FR-02)</span>
+            <span className="px-2.5 py-0.5 rounded-[2px] text-[11px] font-mono border bg-[#171717] border-[#292929] text-[#22C55E] flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-[1px] bg-[#22C55E]" />
+              <span>AST Generator Active</span>
             </span>
           </div>
-          <h1 className="text-3xl font-extrabold text-white mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-white mt-2">
             Automated REST ➔ GraphQL SDL Transformer
           </h1>
-          <p className="text-sm text-zinc-400 mt-1">
+          <p className="text-sm text-[#B0B0B0] mt-1">
             Parse raw REST JSON payloads, detect primitive and nested types, and generate Apollo Federation 2.0 schemas in &lt;100ms.
           </p>
         </div>
 
         {/* Category & Preset Selector */}
-        <div className="flex flex-col items-end gap-2.5">
+        <div className="flex flex-col items-start lg:items-end gap-2.5 min-w-0">
           {/* Category Tabs */}
-          <div className="flex items-center gap-1 bg-[#090a0f] p-1 rounded-lg border border-[#1f2433]">
+          <div className="flex flex-wrap items-center gap-1 bg-[#101010] p-1 rounded-[2px] border border-[#292929]">
             <button
               onClick={() => setActiveCategory('ai')}
-              className={`px-2.5 py-1 rounded text-xs font-mono font-medium transition flex items-center gap-1 ${
+              className={`px-2.5 py-1 rounded-[2px] text-xs font-mono font-medium transition-colors flex items-center gap-1 ${
                 activeCategory === 'ai'
-                  ? 'bg-kiwi text-black font-semibold shadow-[0_0_12px_rgba(184,255,44,0.3)]'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-[#FF7900] text-black font-semibold'
+                  : 'text-[#B0B0B0] hover:text-white'
               }`}
             >
               <span>🤖</span>
@@ -555,10 +565,10 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
             </button>
             <button
               onClick={() => setActiveCategory('payments')}
-              className={`px-2.5 py-1 rounded text-xs font-mono font-medium transition ${
+              className={`px-2.5 py-1 rounded-[2px] text-xs font-mono font-medium transition-colors ${
                 activeCategory === 'payments'
-                  ? 'bg-kiwi text-black font-semibold shadow-[0_0_12px_rgba(184,255,44,0.3)]'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-[#FF7900] text-black font-semibold'
+                  : 'text-[#B0B0B0] hover:text-white'
               }`}
             >
               <span>💳</span>
@@ -566,10 +576,10 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
             </button>
             <button
               onClick={() => setActiveCategory('developer')}
-              className={`px-2.5 py-1 rounded text-xs font-mono font-medium transition ${
+              className={`px-2.5 py-1 rounded-[2px] text-xs font-mono font-medium transition-colors ${
                 activeCategory === 'developer'
-                  ? 'bg-kiwi text-black font-semibold shadow-[0_0_12px_rgba(184,255,44,0.3)]'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-[#FF7900] text-black font-semibold'
+                  : 'text-[#B0B0B0] hover:text-white'
               }`}
             >
               <span>💻</span>
@@ -577,10 +587,10 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
             </button>
             <button
               onClick={() => setActiveCategory('media')}
-              className={`px-2.5 py-1 rounded text-xs font-mono font-medium transition ${
+              className={`px-2.5 py-1 rounded-[2px] text-xs font-mono font-medium transition-colors ${
                 activeCategory === 'media'
-                  ? 'bg-kiwi text-black font-semibold shadow-[0_0_12px_rgba(184,255,44,0.3)]'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-[#FF7900] text-black font-semibold'
+                  : 'text-[#B0B0B0] hover:text-white'
               }`}
             >
               <span>🎵</span>
@@ -588,10 +598,10 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
             </button>
             <button
               onClick={() => setActiveCategory('all')}
-              className={`px-2.5 py-1 rounded text-xs font-mono font-medium transition ${
+              className={`px-2.5 py-1 rounded-[2px] text-xs font-mono font-medium transition-colors ${
                 activeCategory === 'all'
-                  ? 'bg-kiwi text-black font-semibold shadow-[0_0_12px_rgba(184,255,44,0.3)]'
-                  : 'text-zinc-400 hover:text-white'
+                  ? 'bg-[#FF7900] text-black font-semibold'
+                  : 'text-[#B0B0B0] hover:text-white'
               }`}
             >
               <span>All Presets</span>
@@ -599,20 +609,22 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
           </div>
 
           {/* Filtered Preset Chips */}
-          <div className="flex flex-wrap items-center justify-end gap-1.5 max-w-xl">
+          <div className="flex flex-wrap items-center justify-start lg:justify-end gap-1.5 max-w-full lg:max-w-xl">
             {Object.keys(PRESETS)
               .filter((key) => activeCategory === 'all' || PRESETS[key].category === activeCategory)
               .map((key) => (
                 <button
                   key={key}
                   onClick={() => handlePresetSelect(key)}
-                  className={`px-2.5 py-1 rounded-md font-mono text-[11px] font-medium transition flex items-center gap-1.5 ${
+                  className={`px-2.5 py-1 rounded-[2px] font-mono text-[11px] font-medium transition-colors flex items-center gap-1.5 ${
                     selectedPreset === key
-                      ? 'bg-kiwi text-black font-bold shadow-[0_0_15px_rgba(184,255,44,0.35)] scale-105'
-                      : 'bg-[#121622] text-zinc-300 border border-[#22283a] hover:border-kiwi/50 hover:text-white'
+                      ? 'bg-[#FF7900] text-black font-bold'
+                      : 'bg-[#171717] text-[#B0B0B0] border border-[#292929] hover:border-[#FF7900]/50 hover:text-white'
                   }`}
                 >
-                  {PRESETS[key].category === 'ai' && <Sparkles className="w-2.5 h-2.5 text-kiwi" />}
+                  {PRESETS[key].category === 'ai' && (
+                    <Sparkles className={`w-2.5 h-2.5 ${selectedPreset === key ? 'text-black' : 'text-[#FF7900]'}`} />
+                  )}
                   <span>{PRESETS[key].label}</span>
                 </button>
               ))}
@@ -625,11 +637,11 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
         {/* Left Pane: REST Ingestion Editor */}
         <div className="min-w-0 rounded-[4px] border border-[#292929] bg-[#171717] overflow-hidden flex flex-col shadow-2xl">
           {/* Endpoint Bar */}
-          <div className="p-3 bg-[#111420] border-b border-[#1f2433] flex flex-wrap items-center gap-2">
+          <div className="p-3 bg-[#101010] border-b border-[#292929] flex flex-wrap items-center gap-2">
             <select
               value={method}
               onChange={(e) => setMethod(e.target.value)}
-              className="bg-[#181d2c] border border-[#262f44] text-sky-400 font-mono text-xs px-2.5 py-1.5 rounded font-bold outline-none"
+              className="bg-[#171717] border border-[#292929] text-[#FF7900] font-mono text-xs px-2.5 py-1.5 rounded-[2px] font-bold outline-none"
             >
               <option value="GET">GET</option>
               <option value="POST">POST</option>
@@ -641,14 +653,14 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
               type="text"
               value={endpoint}
               onChange={(e) => setEndpoint(e.target.value)}
-              className="flex-1 min-w-[200px] bg-[#090a0f] border border-[#1f2433] px-3 py-1.5 rounded text-xs font-mono text-zinc-300 focus:border-kiwi outline-none"
+              className="flex-1 min-w-[180px] bg-[#080808] border border-[#292929] px-3 py-1.5 rounded-[2px] text-xs font-mono text-white focus:border-[#FF7900] outline-none"
               placeholder="https://api.example.com/v1/resource"
             />
             <button
               onClick={handleFetchLive}
               disabled={isFetchingLive}
               title="Directly fetch this live REST URL and synthesize its schema"
-              className="px-3 py-1.5 rounded font-mono text-xs font-bold bg-[#181d2c] hover:bg-[#222a3d] text-kiwi border border-kiwi/30 hover:border-kiwi transition flex items-center gap-1.5 whitespace-nowrap shadow-[0_0_12px_rgba(184,255,44,0.15)]"
+              className="px-3 py-1.5 rounded-[2px] font-mono text-xs font-bold bg-[#171717] hover:bg-[#202020] text-[#FF7900] border border-[#FF7900]/40 hover:border-[#FF7900] transition-colors flex items-center gap-1.5 whitespace-nowrap"
             >
               <Globe className={`w-3.5 h-3.5 ${isFetchingLive ? 'animate-spin' : ''}`} />
               <span>{isFetchingLive ? 'Fetching...' : 'Fetch Live URL'}</span>
@@ -656,7 +668,7 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
           </div>
 
           {/* Action Toolbar: Upload JSON, Format, Clear */}
-          <div className="px-4 py-2 bg-[#0d101a] border-b border-[#1f2433] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+          <div className="px-4 py-2 bg-[#101010] border-b border-[#292929] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
             <div className="flex items-center gap-2">
               {/* Hidden File Input */}
               <input
@@ -668,16 +680,16 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
               />
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="px-2.5 py-1 rounded bg-[#161a27] hover:bg-[#20273a] text-zinc-300 hover:text-white transition flex items-center gap-1.5 border border-[#262f44]"
+                className="px-2.5 py-1 rounded-[2px] bg-[#171717] hover:bg-[#202020] text-[#B0B0B0] hover:text-white transition-colors flex items-center gap-1.5 border border-[#292929]"
                 title="Upload REST JSON File (.json)"
               >
-                <Upload className="w-3.5 h-3.5 text-kiwi" />
+                <Upload className="w-3.5 h-3.5 text-[#FF7900]" />
                 <span>Upload JSON</span>
               </button>
 
               <button
                 onClick={handleFormatJson}
-                className="px-2.5 py-1 rounded bg-[#161a27] hover:bg-[#20273a] text-zinc-300 hover:text-white transition flex items-center gap-1.5 border border-[#262f44]"
+                className="px-2.5 py-1 rounded-[2px] bg-[#171717] hover:bg-[#202020] text-[#B0B0B0] hover:text-white transition-colors flex items-center gap-1.5 border border-[#292929]"
                 title="Format and Prettify JSON"
               >
                 <Code2 className="w-3.5 h-3.5" />
@@ -686,7 +698,7 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
 
               <button
                 onClick={() => setJsonInput('{\n  \n}')}
-                className="px-2 py-1 rounded text-zinc-500 hover:text-zinc-300 transition"
+                className="px-2 py-1 rounded-[2px] text-[#858585] hover:text-white transition-colors"
                 title="Clear input"
               >
                 Clear
@@ -695,30 +707,30 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
 
             {/* Directives Toggles */}
             <div className="flex items-center gap-3">
-              <label className="flex items-center gap-1.5 cursor-pointer text-zinc-300 hover:text-white">
+              <label className="flex items-center gap-1.5 cursor-pointer text-[#B0B0B0] hover:text-white">
                 <input
                   type="checkbox"
                   checked={enableKey}
                   onChange={(e) => setEnableKey(e.target.checked)}
-                  className="accent-kiwi"
+                  className="accent-[#FF7900]"
                 />
                 <span>@key</span>
               </label>
-              <label className="flex items-center gap-1.5 cursor-pointer text-zinc-300 hover:text-white">
+              <label className="flex items-center gap-1.5 cursor-pointer text-[#B0B0B0] hover:text-white">
                 <input
                   type="checkbox"
                   checked={enableCache}
                   onChange={(e) => setEnableCache(e.target.checked)}
-                  className="accent-kiwi"
+                  className="accent-[#FF7900]"
                 />
                 <span>@cache</span>
               </label>
-              <label className="flex items-center gap-1.5 cursor-pointer text-zinc-300 hover:text-white">
+              <label className="flex items-center gap-1.5 cursor-pointer text-[#B0B0B0] hover:text-white">
                 <input
                   type="checkbox"
                   checked={enableAuth}
                   onChange={(e) => setEnableAuth(e.target.checked)}
-                  className="accent-kiwi"
+                  className="accent-[#FF7900]"
                 />
                 <span>@auth</span>
               </label>
@@ -754,20 +766,20 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
           )}
 
           {/* JSON Textarea Editor */}
-          <div className="p-4 flex-1 bg-[#090a0f] relative">
+          <div className="p-4 flex-1 bg-[#080808] relative">
             <textarea
               value={jsonInput}
               onChange={(e) => setJsonInput(e.target.value)}
-              className="w-full h-[400px] bg-transparent text-zinc-300 font-mono text-xs leading-relaxed outline-none resize-none"
+              className="w-full h-[280px] lg:h-[400px] bg-transparent text-[#B0B0B0] font-mono text-xs leading-relaxed outline-none resize-none"
               spellCheck="false"
               placeholder='Paste raw REST JSON response payload here (e.g. {"id": 1, "name": "Alex"})...'
             />
           </div>
 
           {/* Action Footer */}
-          <div className="p-3 bg-[#0e111a] border-t border-[#1f2433] flex flex-wrap justify-between items-center gap-3">
-            <div className="flex items-center gap-2 text-[11px] font-mono text-zinc-400">
-              <span className="w-2 h-2 rounded-full bg-kiwi animate-beacon" />
+          <div className="p-3 bg-[#101010] border-t border-[#292929] flex flex-wrap justify-between items-center gap-3">
+            <div className="flex items-center gap-2 text-[11px] font-mono text-[#B0B0B0]">
+              <span className="w-2 h-2 rounded-[1px] bg-[#FF7900]" />
               <span>
                 {synthesisResult
                   ? `${synthesisResult.typesDeduced} Types Deduced • ${synthesisResult.fieldsCount} Fields`
@@ -778,7 +790,7 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
             <button
               onClick={() => executeSynthesis(jsonInput)}
               disabled={isCompiling}
-              className="px-4 py-2 rounded-lg font-mono text-xs font-bold bg-kiwi text-black hover:bg-kiwi-bright transition shadow-[0_0_20px_rgba(184,255,44,0.3)] flex items-center gap-2"
+              className="px-4 py-2 rounded-[2px] font-mono text-xs font-bold bg-[#FF7900] text-black hover:bg-[#E66B00] transition-colors flex items-center gap-2"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isCompiling ? 'animate-spin' : ''}`} />
               <span>{isCompiling ? 'Parsing AST...' : 'Synthesize Schema'}</span>
@@ -789,24 +801,24 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
         {/* Right Pane: Compiled Output Preview */}
         <div className="min-w-0 rounded-[4px] border border-[#292929] bg-[#171717] overflow-hidden flex flex-col shadow-2xl">
           {/* Top Tabs & Actions */}
-          <div className="p-3 bg-[#111420] border-b border-[#1f2433] flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1 bg-[#090a0f] p-1 rounded-lg border border-[#1f2433]">
+          <div className="p-3 bg-[#101010] border-b border-[#292929] flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-1 bg-[#080808] p-1 rounded-[2px] border border-[#292929]">
               <button
                 onClick={() => setOutputTab('sdl')}
-                className={`px-3 py-1 rounded text-xs font-mono font-medium transition ${
+                className={`px-3 py-1 rounded-[2px] text-xs font-mono font-medium transition-colors ${
                   outputTab === 'sdl'
-                    ? 'bg-kiwi text-black font-semibold shadow-[0_0_10px_rgba(184,255,44,0.3)]'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-[#FF7900] text-black font-semibold'
+                    : 'text-[#B0B0B0] hover:text-white'
                 }`}
               >
                 GraphQL SDL
               </button>
               <button
                 onClick={() => setOutputTab('ts')}
-                className={`px-3 py-1 rounded text-xs font-mono font-medium transition ${
+                className={`px-3 py-1 rounded-[2px] text-xs font-mono font-medium transition-colors ${
                   outputTab === 'ts'
-                    ? 'bg-kiwi text-black font-semibold shadow-[0_0_10px_rgba(184,255,44,0.3)]'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-[#FF7900] text-black font-semibold'
+                    : 'text-[#B0B0B0] hover:text-white'
                 }`}
               >
                 TypeScript Types
@@ -817,27 +829,27 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
               {/* Copy Button */}
               <button
                 onClick={handleCopy}
-                className="px-3 py-1.5 rounded bg-[#181d2c] border border-[#273046] text-zinc-300 hover:text-white font-mono text-xs flex items-center gap-1.5 transition"
+                className="px-3 py-1.5 rounded-[2px] bg-[#171717] border border-[#292929] text-[#B0B0B0] hover:text-white font-mono text-xs flex items-center gap-1.5 transition-colors"
                 title="Copy output code"
               >
-                {isCopied ? <Check className="w-3.5 h-3.5 text-kiwi" /> : <Copy className="w-3.5 h-3.5" />}
+                {isCopied ? <Check className="w-3.5 h-3.5 text-[#22C55E]" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{isCopied ? 'Copied' : 'Copy'}</span>
               </button>
 
               {/* Download .graphql File (PRD FR-04) */}
               <button
                 onClick={handleDownloadSchema}
-                className="px-3 py-1.5 rounded bg-[#181d2c] border border-[#273046] text-zinc-300 hover:text-white font-mono text-xs flex items-center gap-1.5 transition"
+                className="px-3 py-1.5 rounded-[2px] bg-[#171717] border border-[#292929] text-[#B0B0B0] hover:text-white font-mono text-xs flex items-center gap-1.5 transition-colors"
                 title="Download .graphql schema file"
               >
-                <Download className="w-3.5 h-3.5 text-sky-400" />
+                <Download className="w-3.5 h-3.5 text-[#FF7900]" />
                 <span className="hidden sm:inline">Export .graphql</span>
               </button>
 
               {/* Save to Vault (PRD FR-05) */}
               <button
                 onClick={handleSaveToVault}
-                className="px-3 py-1.5 rounded bg-[#1a2318] border border-kiwi/40 text-kiwi hover:bg-kiwi hover:text-black font-mono text-xs font-semibold flex items-center gap-1.5 transition shadow-[0_0_10px_rgba(184,255,44,0.15)]"
+                className="px-3 py-1.5 rounded-[2px] bg-[#171717] border border-[#FF7900]/40 text-[#FF7900] hover:bg-[#FF7900] hover:text-black font-mono text-xs font-semibold flex items-center gap-1.5 transition-colors"
                 title="Save schema to Endpoint Vault"
               >
                 <Save className="w-3.5 h-3.5" />

@@ -37,20 +37,20 @@ export default function WorkbenchView({ initialSubTab = 'forge', initialEndpoint
     { id: 'custom', label: 'Custom REST Function', icon: Zap, desc: 'Interactive Function Studio' },
     { id: 'playground', label: 'Query Playground', icon: Play, desc: 'Mock Query Proxy & AST' },
     { id: 'vault', label: 'Endpoint Vault', icon: Database, desc: 'Schema Repository & Sync' },
-    { id: 'rust', label: 'Rust Engine (SIMD)', icon: Cpu, desc: 'Zero-Copy Compiler' },
+    { id: 'rust', label: 'Kiwi Engine (SIMD)', icon: Cpu, desc: 'Zero-Copy Compiler' },
   ];
 
   return (
     <div className="min-h-screen">
       {/* Workbench Sub-Navigation Bar */}
       <div className="bg-[#101010] border-b border-[#292929] px-4 sm:px-6 lg:px-8 py-3">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
+        <div className="max-w-7xl mx-auto flex flex-col xl:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
             <span className="w-2 h-2 rounded-[1px] bg-[#FF7900]" />
             <span className="font-mono text-xs font-bold uppercase tracking-wider text-white">
               Developer Workbench //
             </span>
-            <span className="text-xs font-mono text-[#858585] hidden md:inline">
+            <span className="text-xs font-mono text-[#858585] hidden sm:inline">
               REST-to-GraphQL Studio &amp; Proxy Testing
             </span>
           </div>
