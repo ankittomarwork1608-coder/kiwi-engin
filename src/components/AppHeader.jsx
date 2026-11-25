@@ -83,7 +83,7 @@ export default function AppHeader({
         </div>
 
         {/* Center: Large Desktop Navigation Links — CENTER-ALIGNED & TRANSPARENT */}
-        <nav className="hidden xl:flex items-center justify-center gap-1 bg-white/[0.02] backdrop-blur-md p-1 border border-white/10 rounded-[3px] mx-auto">
+        <nav className="hidden 2xl:flex items-center justify-center gap-1 bg-white/[0.02] backdrop-blur-md p-1 border border-white/10 rounded-[3px] mx-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = currentView === item.id;
@@ -91,7 +91,7 @@ export default function AppHeader({
               <button
                 key={item.id}
                 onClick={() => onNavigate(item.id)}
-                className={`px-3 py-1.5 text-xs font-mono font-medium rounded-[2px] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-1.5 shrink-0 ${
+                className={`px-3 py-1.5 text-xs font-mono font-medium rounded-[2px] transition-all duration-300 ease-in-out hover:-translate-y-0.5 flex items-center gap-1.5 shrink-0 ${
                   active
                     ? 'bg-[#FF7900]/15 text-[#FF7900] border border-[#FF7900]/50 shadow-[0_0_12px_rgba(255,121,0,0.25)] font-bold'
                     : 'bg-transparent text-white/60 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/10'
@@ -140,9 +140,9 @@ export default function AppHeader({
         </div>
       </div>
 
-      {/* Sub-Bar for Screens under xl: Always Visible & CENTER-ALIGNED */}
-      <div className="xl:hidden bg-[#101010] border-t border-[#292929] px-4 py-2 overflow-x-auto scrollbar-none flex justify-center">
-        <div className="flex items-center justify-center gap-1.5 min-w-max mx-auto">
+      {/* Sub-Bar for Navigation — Clean Wrap with 0.3s Transition */}
+      <div className="2xl:hidden bg-[#080808]/75 backdrop-blur-xl border-t border-white/8 px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-5xl mx-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = currentView === item.id;
@@ -150,13 +150,13 @@ export default function AppHeader({
               <button
                 key={item.id}
                 onClick={() => onNavigate(item.id)}
-                className={`px-3 py-1 text-xs font-mono font-semibold rounded-[2px] transition-colors flex items-center gap-1.5 shrink-0 ${
+                className={`px-3 py-1.5 text-xs font-mono font-medium rounded-[2px] transition-all duration-300 ease-in-out hover:-translate-y-0.5 flex items-center gap-1.5 ${
                   active
-                    ? 'bg-[#FF7900] text-black font-bold shadow-sm'
-                    : 'text-[#B0B0B0] bg-[#171717] hover:text-white hover:bg-[#202020] border border-[#292929]'
+                    ? 'bg-[#FF7900]/15 text-[#FF7900] border border-[#FF7900]/50 shadow-[0_0_12px_rgba(255,121,0,0.25)] font-bold'
+                    : 'bg-transparent text-white/60 hover:text-white hover:bg-white/[0.06] border border-white/10 hover:border-white/25'
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${active ? 'text-black' : 'text-[#858585]'}`} />
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#FF7900]' : 'text-white/40'}`} />
                 <span>{item.label}</span>
               </button>
             );

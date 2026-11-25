@@ -43,10 +43,10 @@ export default function WorkbenchView({ initialSubTab = 'forge', initialEndpoint
   return (
     <div className="min-h-screen">
       {/* Workbench Sub-Navigation Bar */}
-      <div className="bg-[#101010] border-b border-[#292929] px-4 sm:px-6 lg:px-8 py-3">
+      <div className="bg-[#080808]/75 backdrop-blur-xl border-b border-white/8 px-4 sm:px-6 lg:px-8 py-3">
         <div className="max-w-7xl mx-auto flex items-center justify-center">
-          {/* Sub-tabs pills */}
-          <div className="flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-[2px] bg-[#080808] border border-[#292929]">
+          {/* Sub-tabs pills with clean wrap & 0.3s transition */}
+          <div className="flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-[3px] bg-white/[0.02] border border-white/10 backdrop-blur-md">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
@@ -54,13 +54,13 @@ export default function WorkbenchView({ initialSubTab = 'forge', initialEndpoint
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3 py-1.5 rounded-[2px] text-xs font-mono font-medium transition-colors flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-[2px] text-xs font-mono font-medium transition-all duration-300 ease-in-out hover:-translate-y-0.5 flex items-center gap-1.5 ${
                     isActive
-                      ? 'bg-[#FF7900] text-black font-bold'
-                      : 'text-[#B0B0B0] hover:text-white hover:bg-[#171717]'
+                      ? 'bg-[#FF7900]/15 text-[#FF7900] border border-[#FF7900]/50 shadow-[0_0_12px_rgba(255,121,0,0.25)] font-bold'
+                      : 'text-white/60 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/10'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-black' : 'text-[#B0B0B0]'}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#FF7900]' : 'text-white/40'}`} />
                   <span>{tab.label}</span>
                 </button>
               );
