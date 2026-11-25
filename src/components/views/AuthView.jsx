@@ -134,16 +134,26 @@ export default function AuthView({ onNavigate }) {
   };
 
   return (
-    <div className="w-full min-h-screen bg-[#080808] text-white flex flex-col justify-between p-6 sm:p-10 relative overflow-x-hidden font-sans">
+    <div className="w-full min-h-screen bg-[#080808] text-white flex flex-col justify-between p-5 sm:p-8 relative overflow-x-hidden font-sans">
+      {/* FULL-SCREEN STRETCHED POSTER BACKGROUND BEHIND LOGIN BOX */}
+      <img
+        src="/assets/kiwi-poster-bg.jpg"
+        alt="Kiwi Engine Full Screen Poster Background"
+        className="fixed inset-0 w-full h-full object-cover object-center pointer-events-none select-none z-0"
+      />
+      {/* Balanced Obsidian Atmospheric Overlay for Readability */}
+      <div className="fixed inset-0 bg-gradient-to-b from-[#080808]/60 via-[#080808]/40 to-[#080808]/80 pointer-events-none z-0" />
+
       {/* Top Bar Header (Editorial Corners) */}
-      <header className="w-full max-w-[1400px] mx-auto flex items-center justify-between relative z-20 pb-6">
+      <header className="w-full max-w-[1400px] mx-auto flex items-center justify-between relative z-20 pb-4">
         <button
           type="button"
           onClick={() => onNavigate && onNavigate('platform')}
           className="inline-flex items-center gap-2.5 group text-left"
         >
+          <KiwiMark className="w-6 h-5" color="#FF7900" />
           <span
-            className="text-xl sm:text-2xl tracking-tight text-white"
+            className="text-xl sm:text-2xl tracking-tight text-white drop-shadow"
             style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
           >
             Kiwi Engine<sup className="text-[10px] font-sans ml-0.5 text-[#B0B0B0]">®</sup>
@@ -153,31 +163,36 @@ export default function AuthView({ onNavigate }) {
         <button
           type="button"
           onClick={() => onNavigate && onNavigate('platform')}
-          className="px-4 py-2 rounded-[2px] bg-[#171717] hover:bg-[#202020] border border-[#292929] text-white font-mono text-xs tracking-wider uppercase flex items-center gap-2.5 transition-colors"
+          className="px-4 py-2 rounded-[2px] bg-[#101010]/85 backdrop-blur-sm hover:bg-[#202020] border border-[#292929] text-white font-mono text-xs tracking-wider uppercase flex items-center gap-2.5 transition-colors"
         >
           <span>HOME</span>
           <LayoutGrid className="w-3.5 h-3.5 text-[#FF7900]" />
         </button>
       </header>
 
-      {/* Main Two-Column Poster + Auth Workspace */}
-      <main className="w-full max-w-[1400px] mx-auto flex-1 grid grid-cols-1 lg:grid-cols-[440px_1fr] xl:grid-cols-[460px_1fr] gap-8 lg:gap-12 items-center py-4 relative z-10">
-        
-        {/* LEFT COLUMN: Editorial Headline + Rectangular Auth Form */}
-        <div className="flex flex-col justify-between space-y-6 order-2 lg:order-1">
-          <div>
-            <p className="text-[#858585] text-sm font-sans tracking-wide mb-1">
-              Developer portal
-            </p>
-            <h1
-              className="text-5xl sm:text-6xl font-normal text-white tracking-tight leading-none mb-6"
-              style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-            >
-              Kiwi <em className="italic text-[#FF7900]">Eng</em>ine
-            </h1>
+      {/* CENTERED AUTH WORKSPACE OVER FULL-SCREEN POSTER */}
+      <main className="w-full max-w-[460px] mx-auto flex-1 flex flex-col items-center justify-center py-4 relative z-10">
+        {/* Crisp Centerpiece Kiwi Mark & Title */}
+        <div className="text-center mb-6 select-none">
+          <div className="inline-flex items-center justify-center gap-3.5 mb-2">
+            <KiwiMark
+              className="w-11 h-10 drop-shadow-[0_6px_24px_rgba(255,121,0,0.55)]"
+              color="#FF7900"
+            />
+            <span className="text-4xl sm:text-5xl font-bold tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
+              Kiwi
+            </span>
+          </div>
+          <p
+            className="text-xl sm:text-2xl text-[#FFFFFF]/90 tracking-wide drop-shadow"
+            style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
+          >
+            Developer <em className="italic text-[#FF7900]">Access</em> Portal
+          </p>
+        </div>
 
-            {/* Rectangular Black & Orange Auth Card */}
-            <div className="bg-[#101010] border border-[#292929] rounded-[3px] p-6 shadow-2xl">
+        {/* Rectangular Black & Orange Auth Card */}
+        <div className="w-full bg-[#101010]/90 backdrop-blur-md border border-[#292929] rounded-[3px] p-6 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.85)]">
               {/* Tab Switcher: Sign In vs Create Account */}
               <div className="grid grid-cols-2 bg-[#080808] p-1 border border-[#292929] rounded-[2px] mb-5">
                 <button
@@ -454,63 +469,19 @@ export default function AuthView({ onNavigate }) {
                   </div>
                 </form>
               )}
-            </div>
-          </div>
-
-          {/* Bottom-Left Editorial Client/Engine Tag (Matches reference layout) */}
-          <div className="flex items-center gap-3.5 pt-2">
-            <div className="w-10 h-10 rounded-[3px] bg-[#171717] border border-[#FF7900]/30 flex items-center justify-center shrink-0">
-              <KiwiMark className="w-5 h-5" color="#FF7900" />
-            </div>
-            <div>
-              <div className="text-[11px] font-mono uppercase tracking-widest text-[#858585]">
-                PLATFORM
-              </div>
-              <div className="text-sm font-semibold text-white">
-                Kiwi Engine
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* RIGHT COLUMN: Cinematic Kiwi Brand Poster */}
-        <div className="order-1 lg:order-2 relative w-full h-[300px] sm:h-[420px] lg:h-[600px] rounded-[6px] overflow-hidden border border-[#292929] bg-[#101010] shadow-2xl flex items-center justify-center">
-          {/* Generated Atmospheric Studio Light-Ray Photography */}
-          <img
-            src="/assets/kiwi-poster-bg.jpg"
-            alt="Kiwi Engine Brand Poster"
-            className="absolute inset-0 w-full h-full object-cover object-center"
-          />
-
-          {/* Balanced Contrast Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/65 via-black/15 to-[#080808]/25" />
-
-          {/* Crisp Centerpiece Kiwi Logo Mark & Bold Wordmark */}
-          <div className="relative z-10 flex items-center gap-4 sm:gap-5 px-6 select-none">
-            <KiwiMark
-              className="w-14 h-12 sm:w-20 sm:h-16 drop-shadow-[0_6px_28px_rgba(255,121,0,0.55)]"
-              color="#FF7900"
-            />
-            <span className="text-5xl sm:text-7xl font-bold tracking-tight text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)]">
-              Kiwi
-            </span>
-          </div>
-
-          {/* Subtle Bottom Poster Meta Strip */}
-          <div className="absolute bottom-5 left-6 right-6 z-10 flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-[#B0B0B0]/90 border-t border-white/10 pt-3">
-            <span>REST ➔ GraphQL Compiler</span>
-            <span className="text-[#FF9F43]">Kiwi Engine v2.4</span>
-          </div>
         </div>
       </main>
 
-      {/* Bottom Footer Assurance */}
-      <footer className="w-full max-w-[1400px] mx-auto pt-4 flex items-center justify-between text-[#858585] text-xs font-mono">
+      {/* Bottom Footer Assurance Strip */}
+      <footer className="w-full max-w-[1400px] mx-auto pt-4 flex flex-wrap items-center justify-between gap-4 text-[#B0B0B0] text-xs font-mono relative z-10 border-t border-white/10">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
           <span>SOC2 Type II &amp; ISO 27001 Cryptographically Enforced</span>
         </div>
-        <span className="hidden sm:inline">Zero-Copy SIMD Gateway</span>
+        <div className="flex items-center gap-4">
+          <span className="hidden sm:inline text-[#858585]">REST ➔ GRAPHQL COMPILER</span>
+          <span className="text-[#FF9F43] font-semibold">KIWI ENGINE V2.4</span>
+        </div>
       </footer>
     </div>
   );
