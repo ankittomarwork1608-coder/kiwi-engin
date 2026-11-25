@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Layers, Terminal, Cpu, FileCode, BookOpen, ShieldCheck,
-  BarChart3, ChevronDown, ChevronUp, Menu, X, UserCheck, MailCheck, LayoutGrid
+  BarChart3, ChevronDown, UserCheck, MailCheck, LayoutGrid
 } from 'lucide-react';
 import storageService from '../services/storageService';
 import { useToast } from '../context/ToastContext';
@@ -9,11 +9,8 @@ import { KiwiMark } from './KiwiLogo';
 
 export default function Navbar({ currentView, onNavigate }) {
   const { showToast } = useToast();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [featuresOpen, setFeaturesOpen] = useState(false);
   const [activeRole, setActiveRole] = useState('Frontend Developer');
   const [roleDropdownOpen, setRoleDropdownOpen] = useState(false);
-  const featurePanelRef = useRef(null);
 
   useEffect(() => {
     const role = storageService.getActiveRole();
@@ -40,7 +37,6 @@ export default function Navbar({ currentView, onNavigate }) {
 
   const handleSelect = (id) => {
     onNavigate(id);
-    setMobileMenuOpen(false);
   };
 
   return (
@@ -62,24 +58,23 @@ export default function Navbar({ currentView, onNavigate }) {
           </span>
         </div>
 
-        {/* Large Desktop Navigation — Minimal Underline Style */}
-        <nav className="hidden xl:flex items-center gap-1">
+        {/* Large Desktop Navigation — Always Visible with Slide-Up Hover */}
+        <nav className="hidden xl:flex flex-wrap items-center justify-center gap-1">
           {navItems.map((item) => {
+            const Icon = item.icon;
             const active = currentView === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => handleSelect(item.id)}
-                className={`px-3.5 py-2 text-[13px] font-medium tracking-wide transition-colors relative ${
+                className={`px-3.5 py-2 text-[13px] font-medium tracking-wide rounded-[2px] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-1.5 relative ${
                   active
-                    ? 'text-white'
-                    : 'text-white/40 hover:text-white/70'
+                    ? 'bg-[#FF7900] text-black font-bold shadow-[0_0_12px_rgba(255,121,0,0.25)]'
+                    : 'text-white/60 hover:text-white hover:bg-white/5'
                 }`}
               >
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-black' : 'text-white/40'}`} />
                 <span>{item.label}</span>
-                {active && (
-                  <span className="absolute bottom-0 left-3.5 right-3.5 h-[1.5px] bg-[#FF7900]" />
-                )}
               </button>
             );
           })}
@@ -137,53 +132,27 @@ export default function Navbar({ currentView, onNavigate }) {
         </div>
       </div>
 
-      {/* Features bar — slides up on hover */}
-      <div
-        className="border-t border-white/5"
-        onMouseEnter={() => setFeaturesOpen(true)}
-        onMouseLeave={() => setFeaturesOpen(false)}
-      >
-        {/* Trigger strip */}
-        <div className="w-full px-6 sm:px-10 lg:px-16 py-2 flex items-center justify-center gap-2 text-[12px] font-mono text-white/35 uppercase tracking-[0.15em] cursor-default bg-[#080808]">
-          <span>Features</span>
-          <ChevronUp
-            className={`w-3.5 h-3.5 transition-transform duration-300 ${
-              featuresOpen ? 'rotate-180' : ''
-            }`}
-          />
-        </div>
-
-        {/* Slide-up Feature Panel with wrap — all features visible */}
-        <div
-          ref={featurePanelRef}
-          className="overflow-hidden transition-all duration-300 ease-in-out"
-          style={{
-            maxHeight: featuresOpen ? (featurePanelRef.current?.scrollHeight || 300) + 'px' : '0px',
-            opacity: featuresOpen ? 1 : 0,
-          }}
-        >
-          <div className="px-6 sm:px-10 lg:px-16 py-4 bg-[#0a0a0a] border-t border-white/5">
-            <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const active = currentView === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => handleSelect(item.id)}
-                    className={`px-4 py-2 text-[12px] font-medium rounded-[2px] transition-all duration-200 flex items-center gap-2 ${
-                      active
-                        ? 'bg-[#FF7900] text-black font-bold shadow-[0_0_12px_rgba(255,121,0,0.3)]'
-                        : 'text-white/45 hover:text-white/80 hover:bg-white/5 border border-white/8'
-                    }`}
-                  >
-                    <Icon className={`w-3.5 h-3.5 ${active ? 'text-black' : 'text-white/30'}`} />
-                    <span>{item.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+      {/* Always-Visible Wrapped Features Bar for Screens under xl */}
+      <div className="xl:hidden border-t border-white/5 bg-[#080808] px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-4xl mx-auto">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = currentView === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => handleSelect(item.id)}
+                className={`px-3 py-1.5 text-[12px] font-medium rounded-[2px] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-1.5 ${
+                  active
+                    ? 'bg-[#FF7900] text-black font-bold shadow-[0_0_12px_rgba(255,121,0,0.25)]'
+                    : 'text-white/60 hover:text-white hover:bg-white/5 border border-white/8'
+                }`}
+              >
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-black' : 'text-white/40'}`} />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </header>
