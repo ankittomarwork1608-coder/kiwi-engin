@@ -49,13 +49,13 @@ export default function AuthView({ onNavigate }) {
         const data = await res.json();
         if (data.user?.role) storageService.setActiveRole(data.user.role);
         showToast(`Welcome back, ${data.user?.name || email}!`, 'success');
-        if (onNavigate) onNavigate('dashboard');
+        if (onNavigate) onNavigate('platform');
         return;
       }
     } catch {}
 
     showToast(`Welcome back! Logged in as ${email}`, 'success');
-    if (onNavigate) onNavigate('dashboard');
+    if (onNavigate) onNavigate('platform');
   };
 
   const handleCreateAccount = async (e) => {
