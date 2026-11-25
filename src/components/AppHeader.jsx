@@ -82,8 +82,8 @@ export default function AppHeader({
           </div>
         </div>
 
-        {/* Center: Large Desktop Navigation Links — CENTER-ALIGNED */}
-        <nav className="hidden xl:flex items-center justify-center gap-1 bg-[#171717] p-1 border border-[#292929] rounded-[3px] mx-auto">
+        {/* Center: Large Desktop Navigation Links — CENTER-ALIGNED & TRANSPARENT */}
+        <nav className="hidden xl:flex items-center justify-center gap-1 bg-white/[0.02] backdrop-blur-md p-1 border border-white/10 rounded-[3px] mx-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = currentView === item.id;
@@ -91,13 +91,13 @@ export default function AppHeader({
               <button
                 key={item.id}
                 onClick={() => onNavigate(item.id)}
-                className={`px-3 py-1 text-xs font-mono font-semibold rounded-[2px] transition-colors flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 text-xs font-mono font-medium rounded-[2px] transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-1.5 shrink-0 ${
                   active
-                    ? 'bg-[#FF7900] text-black font-bold shadow-sm'
-                    : 'text-[#B0B0B0] hover:text-white hover:bg-[#202020]'
+                    ? 'bg-[#FF7900]/15 text-[#FF7900] border border-[#FF7900]/50 shadow-[0_0_12px_rgba(255,121,0,0.25)] font-bold'
+                    : 'bg-transparent text-white/60 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-white/10'
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${active ? 'text-black' : 'text-[#858585]'}`} />
+                <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#FF7900]' : 'text-white/40'}`} />
                 <span>{item.label}</span>
               </button>
             );
