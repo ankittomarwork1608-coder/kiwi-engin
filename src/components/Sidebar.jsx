@@ -26,7 +26,6 @@ export default function Sidebar({
   onCloseMobile
 }) {
   const navItems = [
-    { id: 'platform', label: 'Platform & Engine', icon: Layers },
     { id: 'workbench', label: 'Developer Workbench', icon: Terminal, badge: 'PRD' },
     { id: 'architecture', label: 'Compiler Architecture', icon: Cpu },
     { id: 'functions', label: 'Functions & SDKs', icon: FileCode },

@@ -119,12 +119,6 @@ export default function App() {
                 <div className="hidden sm:flex items-center gap-4">
                   <span className="text-[#B0B0B0]">Security SLA 99.999%</span>
                   <span>SOC2 Type II Enforced</span>
-                  <button
-                    onClick={() => handleNavigate('platform')}
-                    className="hover:text-white transition-colors"
-                  >
-                    Platform Overview
-                  </button>
                 </div>
               </footer>
             </div>

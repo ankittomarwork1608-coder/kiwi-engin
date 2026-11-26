@@ -23,7 +23,6 @@ export default function AppHeader({
   onNavigate
 }) {
   const navItems = [
-    { id: 'platform', label: 'Platform', icon: Layers },
     { id: 'workbench', label: 'Workbench', icon: Terminal },
     { id: 'architecture', label: 'Architecture', icon: Cpu },
     { id: 'functions', label: 'Functions', icon: FileCode },
