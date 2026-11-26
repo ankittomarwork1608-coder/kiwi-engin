@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Sidebar from './components/Sidebar';
 import AppHeader from './components/AppHeader';
@@ -44,10 +43,9 @@ export default function App() {
   return (
     <ToastProvider>
       <div className="min-h-screen bg-[#080808] text-white flex flex-col font-sans selection:bg-[#FF7900] selection:text-black">
-        {/* PUBLIC PLATFORM VIEW: Dedicated top navbar and footer */}
+        {/* PUBLIC PLATFORM VIEW: Full-bleed hero and footer (navbar removed) */}
         {isPlatformView && (
           <>
-            <Navbar currentView={currentView} onNavigate={handleNavigate} />
             <main className="flex-1 bg-[#080808]">
               <PlatformView onNavigate={handleNavigate} />
             </main>
