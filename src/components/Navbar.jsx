@@ -12,18 +12,13 @@ export default function Navbar({ currentView, onNavigate }) {
       {/* Primary Brand & Top Actions Row */}
       <div className="w-full px-6 sm:px-10 lg:px-16 h-18 py-3.5 flex items-center justify-between gap-4">
 
-        {/* Brand: Kiwi Engine — Vivid Motion style serif */}
+        {/* Brand: Kiwi Mark */}
         <div
           onClick={() => handleSelect('platform')}
-          className="flex items-center gap-3 cursor-pointer shrink-0"
+          className="flex items-center cursor-pointer shrink-0"
+          title="Kiwi Engine"
         >
           <KiwiMark className="w-6 h-6" color="#FF7900" />
-          <span
-            className="text-xl sm:text-2xl text-white tracking-tight"
-            style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-          >
-            Kiwi Engine<sup className="text-[10px] font-sans ml-0.5 text-white/40">®</sup>
-          </span>
         </div>
 
         {/* Right Action Section */}
