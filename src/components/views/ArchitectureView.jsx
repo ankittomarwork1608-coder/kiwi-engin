@@ -75,9 +75,6 @@ export default function ArchitectureView() {
                 </span>
                 <h3 className="text-xl font-bold text-white">{phase.name}</h3>
               </div>
-              <span className="font-mono text-xs text-[#B0B0B0] px-3 py-1 rounded-[2px] bg-[#101010] border border-[#292929]">
-                P99 Overhead: <strong className={phase.color}>{phase.latency}</strong>
-              </span>
             </div>
 
             <p className="font-mono text-xs text-[#858585] mb-3">{phase.subtitle}</p>
@@ -109,7 +106,7 @@ export default function ArchitectureView() {
             <div className="text-[#FF7900] font-bold mb-2 text-sm">✅ Kiwi Bun + Rust WASM Engine</div>
             <ul className="space-y-2 text-white">
               <li>• Zero-copy linear memory buffers</li>
-              <li>• Deterministic execution: 0.82ms P99</li>
+              <li>• Deterministic zero-copy execution</li>
               <li>• Automated AST scalar deduction</li>
               <li>• Auto-vectorized DataLoader batching</li>
             </ul>

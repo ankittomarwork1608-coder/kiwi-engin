@@ -22,7 +22,7 @@ const SHOWCASE = [
     description: 'Real-time GraphQL query execution with live schema introspection, syntax highlighting, and performance profiling built in.',
     image: '/assets/kiwi-poster-bg.jpg',
     link: 'playground',
-    stats: ['0.82ms P99', 'Live introspection', 'Visual profiler'],
+    stats: ['Live introspection', 'Visual profiler'],
   },
   {
     client: 'Endpoint Vault',
@@ -68,15 +68,6 @@ const CAPABILITIES = [
   },
 ];
 
-/* ─── Benchmarks ─── */
-const BENCHMARKS = [
-  { metric: 'P99 Latency (10k Concurrency)', legacy: '84.6 ms', kiwi: '0.82 ms', gain: '103×' },
-  { metric: 'Edge Throughput (per Core)', legacy: '1,420 req/s', kiwi: '18,450 req/s', gain: '13×' },
-  { metric: 'Memory Footprint', legacy: '380 MB', kiwi: '14 MB', gain: '96%↓' },
-  { metric: 'N+1 Query Overfetching', legacy: '32 cascades', kiwi: '0', gain: '∞' },
-  { metric: 'Manual Schema Code', legacy: '1,200+ LOC', kiwi: '0 Lines', gain: '100%' },
-];
-
 /* ─── FAQs ─── */
 const FAQS = [
   {
@@ -85,7 +76,7 @@ const FAQS = [
   },
   {
     q: 'Does Kiwi Engine cause any latency overhead?',
-    a: 'No. The compiler produces a native Rust/WASM binary that evaluates queries in 0.82ms P99, compared to 80–120ms with traditional Node.js schema stitchers.',
+    a: 'No. The compiler produces a native Rust/WASM binary that evaluates queries directly in zero-copy linear memory without JavaScript heap allocations or garbage collection pauses.',
   },
   {
     q: 'Can I export the generated schemas?',
@@ -232,48 +223,6 @@ export default function PlatformView({ onNavigate }) {
       </section>
 
       {/* ═══════ BENCHMARK COMPARISON TABLE ═══════ */}
-      <section className="py-24 px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto border-t border-[#292929]">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-16">
-          <div>
-            <span className="text-[13px] font-mono text-white/40 uppercase tracking-[0.2em] block mb-3">
-              Verified benchmarks
-            </span>
-            <h2
-              className="text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white"
-              style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
-            >
-              Kiwi WASM vs.<br />
-              <em className="italic text-[#FF7900]">Legacy</em> Proxies
-            </h2>
-          </div>
-        </div>
-
-        <div className="rounded-[3px] border border-[#292929] bg-[#101010] overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-[14px]">
-              <thead className="bg-[#080808] border-b border-[#292929] text-[11px] font-mono text-white/35 uppercase tracking-wider">
-                <tr>
-                  <th className="py-4 px-6 font-medium">Metric</th>
-                  <th className="py-4 px-6 font-medium text-[#EF4444]/70">Legacy</th>
-                  <th className="py-4 px-6 font-medium text-[#FF7900]">Kiwi</th>
-                  <th className="py-4 px-6 text-right font-medium">Δ</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#292929]/60">
-                {BENCHMARKS.map((b, i) => (
-                  <tr key={i} className="hover:bg-[#171717] transition-colors">
-                    <td className="py-4 px-6 font-medium text-white/90">{b.metric}</td>
-                    <td className="py-4 px-6 text-white/35 font-mono">{b.legacy}</td>
-                    <td className="py-4 px-6 text-[#FF7900] font-bold font-mono">{b.kiwi}</td>
-                    <td className="py-4 px-6 text-right font-bold text-[#22C55E] font-mono">{b.gain}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
       {/* ═══════ FAQ SECTION ═══════ */}
       <section className="py-24 px-6 sm:px-10 lg:px-16 max-w-[900px] mx-auto border-t border-[#292929]">
         <div className="mb-14">
