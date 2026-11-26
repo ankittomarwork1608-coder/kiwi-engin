@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
-  ChevronDown, UserCheck, LayoutGrid
+  ChevronDown, UserCheck, LayoutGrid, RefreshCw
 } from 'lucide-react';
 import storageService from '../services/storageService';
 import { useToast } from '../context/ToastContext';
@@ -86,6 +86,15 @@ export default function Navbar({ currentView, onNavigate }) {
               </div>
             )}
           </div>
+
+          {/* Reload Page Button */}
+          <button
+            onClick={() => window.location.reload()}
+            className="p-2 bg-white/[0.04] hover:bg-white/[0.08] text-white/70 hover:text-white border border-white/10 rounded-[2px] transition-all duration-300"
+            title="Reload Application"
+          >
+            <RefreshCw className="w-3.5 h-3.5 hover:rotate-180 transition-transform duration-500" />
+          </button>
 
           {/* HOME / Sign In pill button */}
           <button

@@ -12,5 +12,22 @@
   <body class="bg-[#080808] text-[#FFFFFF] antialiased overflow-x-hidden selection:bg-[#FF7900] selection:text-black">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Live reload watcher: auto-reloads if build updates
+      let __kiwiLastHtml = null;
+      setInterval(async () => {
+        try {
+          const res = await fetch('/index.html?_reload=' + Date.now(), { cache: 'no-store' });
+          if (res.ok) {
+            const html = await res.text();
+            if (!__kiwiLastHtml) {
+              __kiwiLastHtml = html;
+            } else if (__kiwiLastHtml !== html) {
+              window.location.reload();
+            }
+          }
+        } catch (e) {}
+      }, 1500);
+    </script>
   </body>
 </html>

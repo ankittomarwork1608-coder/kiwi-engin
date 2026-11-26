@@ -13,7 +13,8 @@ import {
   ShieldCheck,
   BarChart3,
   Zap,
-  MailCheck
+  MailCheck,
+  RefreshCw
 } from 'lucide-react';
 
 export default function AppHeader({
@@ -127,6 +128,15 @@ export default function AppHeader({
             <Zap className="w-3.5 h-3.5 text-[#FF7900]" />
             <span>SIMD Active</span>
           </div>
+
+          {/* Quick Reload Button */}
+          <button
+            onClick={() => window.location.reload()}
+            className="p-2 rounded-[2px] bg-[#171717] hover:bg-[#202020] border border-[#292929] hover:border-white/20 text-[#B0B0B0] hover:text-white transition-all duration-300"
+            title="Reload Application"
+          >
+            <RefreshCw className="w-4 h-4 hover:rotate-180 transition-transform duration-500" />
+          </button>
 
           {/* Notifications */}
           <button
