@@ -9,6 +9,15 @@ import sampleData from '../../sample-data.json';
 const VAULT_STORAGE_KEY = 'apiforge_endpoint_vault';
 const ROLE_STORAGE_KEY = 'apiforge_active_role';
 const QUERY_HISTORY_KEY = 'apiforge_query_history';
+const LOCAL_DB_API = 'http://127.0.0.1:8080/api';
+
+function syncRequest(path, options = {}) {
+  if (typeof window === 'undefined' || typeof fetch === 'undefined') return Promise.resolve(null);
+  return fetch(`${LOCAL_DB_API}${path}`, {
+    headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+    ...options,
+  }).catch(() => null);
+}
 
 // Safe cross-environment storage adapter (works in Browser, Bun, Node)
 const memoryStore = new Map();
@@ -130,7 +139,30 @@ class StorageService {
 
     vault.endpoints.unshift(newEndpoint);
     const saveResult = this.saveVault(vault);
+    syncRequest('/endpoints', {
+      method: 'POST',
+      body: JSON.stringify(newEndpoint),
+    });
     return { ...newEndpoint, endpoint: newEndpoint, ...saveResult };
+  }
+
+  /**
+   * Sync endpoints from the local SQLite database (backend/data/kiwi_engine.db)
+   */
+  async syncFromLocalDb() {
+    try {
+      const res = await syncRequest('/endpoints');
+      if (!res || !res.ok) return null;
+      const json = await res.json();
+      if (json && Array.isArray(json.data)) {
+        const vault = this.getVault();
+        this.saveVault({ ...vault, endpoints: json.data });
+        return json.data;
+      }
+    } catch {
+      // Offline or test environment fallback
+    }
+    return null;
   }
 
   /**
@@ -143,6 +175,10 @@ class StorageService {
 
     target.name = newName.trim() || 'Untitled Endpoint';
     this.saveVault(vault);
+    syncRequest('/endpoints', {
+      method: 'POST',
+      body: JSON.stringify(target),
+    });
     return { success: true, endpoint: target };
   }
 
@@ -153,6 +189,9 @@ class StorageService {
     const vault = this.getVault();
     vault.endpoints = vault.endpoints.filter((ep) => ep.id !== id);
     this.saveVault(vault);
+    syncRequest(`/endpoints/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
     return { success: true };
   }
 

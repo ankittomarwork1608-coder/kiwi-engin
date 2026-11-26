@@ -44,6 +44,9 @@ export default function EndpointVaultView({ onOpenPlayground, onOpenForge }) {
   const loadEndpoints = () => {
     const data = storageService.getEndpoints();
     setEndpoints(data);
+    storageService.syncFromLocalDb().then((synced) => {
+      if (synced) setEndpoints(synced);
+    });
   };
 
   // Search and filter logic
