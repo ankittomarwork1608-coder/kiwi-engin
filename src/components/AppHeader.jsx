@@ -2,7 +2,7 @@ import React from 'react';
 import {
   Menu,
   Search,
-  Bell,
+  Settings,
   ChevronRight,
   Shield,
   Layers,
@@ -129,14 +129,13 @@ export default function AppHeader({
             <RefreshCw className="w-4 h-4 hover:rotate-180 transition-transform duration-500" />
           </button>
 
-          {/* Notifications */}
+          {/* Settings */}
           <button
             onClick={() => onNavigate('settings')}
-            className="p-2 rounded-[2px] bg-[#171717] hover:bg-[#202020] border border-[#292929] text-[#B0B0B0] hover:text-white relative transition-colors"
-            title="Notification Center"
+            className="p-2 rounded-[2px] bg-[#171717] hover:bg-[#202020] border border-[#292929] hover:border-white/20 text-[#B0B0B0] hover:text-white transition-all duration-300"
+            title="Settings"
           >
-            <Bell className="w-4 h-4" />
-            <span className="absolute top-1 right-1 w-2 h-2 rounded-[1px] bg-[#FF7900]" />
+            <Settings className="w-4 h-4" />
           </button>
         </div>
       </div>
