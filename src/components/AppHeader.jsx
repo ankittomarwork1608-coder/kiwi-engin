@@ -28,7 +28,6 @@ export default function AppHeader({
     { id: 'functions', label: 'Functions', icon: FileCode },
     { id: 'docs', label: 'Docs', icon: BookOpen },
     { id: 'security', label: 'Security', icon: ShieldCheck },
-    { id: 'verify', label: 'Email Verify', icon: MailCheck },
   ];
 
   const getBreadcrumbTitle = () => {

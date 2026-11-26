@@ -10,7 +10,6 @@ import AuthView from './components/views/AuthView';
 import ArchitectureView from './components/views/ArchitectureView';
 import FunctionsView from './components/views/FunctionsView';
 import DocsView from './components/views/DocsView';
-import EmailVerifyView from './components/views/EmailVerifyView';
 import { ToastProvider } from './context/ToastContext';
 
 export default function App() {
@@ -99,7 +98,6 @@ export default function App() {
                 {currentView === 'architecture' && <ArchitectureView />}
                 {currentView === 'functions' && <FunctionsView />}
                 {currentView === 'docs' && <DocsView onNavigate={handleNavigate} />}
-                {currentView === 'verify' && <EmailVerifyView />}
                 {currentView === 'settings' && (
                   <SettingsView onNavigate={handleNavigate} />
                 )}
