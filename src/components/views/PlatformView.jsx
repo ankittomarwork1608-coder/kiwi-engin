@@ -139,7 +139,7 @@ export default function PlatformView({ onNavigate }) {
               onClick={() => onNavigate(item.link)}
               onMouseEnter={() => setHoveredShowcase(i)}
               onMouseLeave={() => setHoveredShowcase(null)}
-              className="group relative aspect-[16/10] rounded-none overflow-hidden bg-[#101010] border border-[#292929] hover:border-[#FF7900]/40 transition-all duration-300 text-left"
+              className="group relative aspect-[3/4] rounded-none overflow-hidden bg-[#101010] border border-[#292929] hover:border-[#FF7900]/40 transition-all duration-300 text-left"
             >
               {/* Background image */}
               <img
@@ -153,9 +153,9 @@ export default function PlatformView({ onNavigate }) {
               {/* Dark overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/95 via-[#080808]/45 to-transparent" />
 
-              {/* Logo overlay — upper center */}
-              <div className="absolute inset-0 pb-24 flex items-center justify-center opacity-25 group-hover:opacity-45 transition-opacity duration-300">
-                <KiwiMark className="w-12 h-12" color="#FF7900" />
+              {/* Logo overlay — center */}
+              <div className="absolute inset-0 flex items-center justify-center opacity-30 group-hover:opacity-50 transition-opacity duration-300">
+                <KiwiMark className="w-16 h-16" color="#FF7900" />
               </div>
 
               {/* Content overlay — bottom */}
