@@ -169,7 +169,7 @@ export default function PlatformView({ onNavigate }) {
                   {item.stats.map((s, j) => (
                     <span
                       key={j}
-                      className="px-2.5 py-1 text-[10px] font-mono font-bold text-white/70 bg-white/8 backdrop-blur-sm border border-white/10 rounded-none uppercase tracking-wider"
+                      className="px-2.5 py-1 text-[10px] font-mono font-bold text-white/70 bg-white/[0.08] backdrop-blur-sm border border-white/10 rounded-none uppercase tracking-wider"
                     >
                       {s}
                     </span>
@@ -300,7 +300,7 @@ export default function PlatformView({ onNavigate }) {
             </button>
             <button
               onClick={() => onNavigate('login')}
-              className="px-8 py-4 rounded-[2px] font-medium text-[16px] bg-white/8 backdrop-blur-sm text-white border border-white/15 hover:bg-white/15 transition-colors"
+              className="px-8 py-4 rounded-[2px] font-medium text-[16px] bg-white/[0.08] backdrop-blur-sm text-white border border-white/15 hover:bg-white/15 transition-colors"
             >
               Sign In
             </button>

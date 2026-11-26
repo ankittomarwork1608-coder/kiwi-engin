@@ -43,7 +43,7 @@ export default function WorkbenchView({ initialSubTab = 'forge', initialEndpoint
   return (
     <div className="min-h-screen">
       {/* Workbench Sub-Navigation Bar */}
-      <div className="bg-[#080808]/75 backdrop-blur-xl border-b border-white/8 px-4 sm:px-6 lg:px-8 py-3">
+      <div className="bg-[#080808]/75 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-6 lg:px-8 py-3">
         <div className="max-w-7xl mx-auto flex items-center justify-center">
           {/* Sub-tabs pills with clean wrap & 0.3s transition */}
           <div className="flex flex-wrap items-center justify-center gap-1.5 p-1 rounded-[3px] bg-white/[0.02] border border-white/10 backdrop-blur-md">

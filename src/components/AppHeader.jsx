@@ -148,7 +148,7 @@ export default function AppHeader({
       </div>
 
       {/* Sub-Bar for Navigation — Clean Wrap with 0.3s Transition */}
-      <div className="2xl:hidden bg-[#080808]/75 backdrop-blur-xl border-t border-white/8 px-4 py-2.5">
+      <div className="2xl:hidden bg-[#080808]/75 backdrop-blur-xl border-t border-white/[0.08] px-4 py-2.5">
         <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-5xl mx-auto">
           {navItems.map((item) => {
             const Icon = item.icon;

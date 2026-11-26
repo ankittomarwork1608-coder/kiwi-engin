@@ -80,7 +80,7 @@ export default function HeroSection({ onNavigate }) {
 
               <button
                 onClick={() => onNavigate('login')}
-                className="px-7 py-3.5 rounded-[2px] font-medium text-[15px] bg-white/8 backdrop-blur-sm text-white border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-2"
+                className="px-7 py-3.5 rounded-[2px] font-medium text-[15px] bg-white/[0.08] backdrop-blur-sm text-white border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-2"
               >
                 <span>Sign In</span>
                 <ArrowRight className="w-4 h-4" />

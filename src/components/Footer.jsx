@@ -4,7 +4,7 @@ import { KiwiMark } from './KiwiLogo';
 
 export default function Footer({ onNavigate }) {
   return (
-    <footer className="border-t border-white/8 bg-[#080808] text-white/40 font-sans">
+    <footer className="border-t border-white/[0.08] bg-[#080808] text-white/40 font-sans">
       {/* Main footer content */}
       <div className="px-6 sm:px-10 lg:px-16 py-16 max-w-[1400px] mx-auto">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-12">
