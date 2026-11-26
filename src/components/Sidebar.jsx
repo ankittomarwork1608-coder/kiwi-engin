@@ -98,7 +98,7 @@ export default function Sidebar({
           <div className="p-4 border-b border-[#292929]">
             <button
               onClick={() => onNavigate('workbench')}
-              className="w-full py-2.5 px-3 rounded-[2px] bg-[#FF7900] hover:bg-[#E66B00] text-black font-semibold text-sm flex items-center justify-center gap-2 transition-colors shadow-sm"
+              className="w-full py-2.5 px-3 rounded-[2px] bg-[#FF7900] hover:bg-[#FF8C1A] text-black font-semibold text-sm flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_4px_16px_rgba(255,121,0,0.2)] hover:shadow-[0_6px_22px_rgba(255,121,0,0.35)]"
             >
               <Plus className="w-4 h-4 stroke-[2.5]" />
               <span>Forge New Endpoint</span>
@@ -124,10 +124,10 @@ export default function Sidebar({
                   if (onCloseMobile) onCloseMobile();
                 }}
                 title={item.label}
-                className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded-[2px] text-left transition-colors relative ${
+                className={`w-full flex items-center gap-3.5 px-3 py-2.5 rounded-[2px] text-left transition-all duration-300 relative ${
                   isActive
-                    ? 'bg-[#171717] text-white border-l-4 border-[#FF7900] font-semibold'
-                    : 'text-[#B0B0B0] hover:bg-[#171717]/60 hover:text-white font-medium'
+                    ? 'bg-gradient-to-r from-[#FF7900]/15 via-[#171717] to-[#171717] text-white border-l-4 border-[#FF7900] font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]'
+                    : 'text-[#B0B0B0] hover:bg-[#171717]/80 hover:text-white font-medium'
                 }`}
               >
                 <Icon

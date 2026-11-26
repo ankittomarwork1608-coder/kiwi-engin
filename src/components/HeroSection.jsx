@@ -72,23 +72,23 @@ export default function HeroSection({ onNavigate }) {
             <div className="flex flex-wrap items-center gap-4">
               <button
                 onClick={() => onNavigate('workbench')}
-                className="px-7 py-3.5 rounded-[2px] font-semibold text-[15px] bg-[#FF7900] text-black hover:bg-[#E66B00] transition-colors flex items-center gap-2"
+                className="group px-7 py-3.5 rounded-[2px] font-semibold text-[15px] bg-[#FF7900] text-black hover:bg-[#FF8C1A] shadow-[0_0_24px_rgba(255,121,0,0.28)] hover:shadow-[0_0_34px_rgba(255,121,0,0.45)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2"
               >
                 <span>Open Workbench</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </button>
 
               <button
                 onClick={() => onNavigate('login')}
-                className="px-7 py-3.5 rounded-[2px] font-medium text-[15px] bg-white/[0.08] backdrop-blur-sm text-white border border-white/15 hover:bg-white/15 transition-colors flex items-center gap-2"
+                className="group px-7 py-3.5 rounded-[2px] font-medium text-[15px] bg-white/[0.08] backdrop-blur-md text-white border border-white/15 hover:bg-white/[0.14] hover:border-white/30 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2"
               >
                 <span>Sign In</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </button>
             </div>
 
             {/* Copyable CLI */}
-            <div className="mt-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] bg-[#080808]/60 backdrop-blur-sm border border-white/10 text-white/60 font-mono text-xs">
+            <div className="mt-6 inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] bg-[#080808]/70 backdrop-blur-md border border-white/15 hover:border-[#FF7900]/40 text-white/60 font-mono text-xs shadow-[0_8px_30px_rgba(0,0,0,0.45)] transition-colors duration-300">
               <span className="text-[#FF7900] font-bold">$</span>
               <span className="text-white/90">bun add -g @kiwihq/engine</span>
               <button

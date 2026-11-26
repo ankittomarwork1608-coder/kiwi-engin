@@ -130,7 +130,7 @@ export default function PlatformView({ onNavigate }) {
               onClick={() => onNavigate(item.link)}
               onMouseEnter={() => setHoveredShowcase(i)}
               onMouseLeave={() => setHoveredShowcase(null)}
-              className="group relative aspect-[3/4] rounded-none overflow-hidden bg-[#101010] border border-[#292929] hover:border-[#FF7900]/40 transition-all duration-300 text-left"
+              className="group relative aspect-[3/4] rounded-none overflow-hidden bg-[#101010] border border-[#292929] hover:border-[#FF7900]/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] hover:shadow-[0_16px_48px_rgba(0,0,0,0.75)] transition-all duration-300 text-left"
             >
               {/* Background image */}
               <img
@@ -142,11 +142,14 @@ export default function PlatformView({ onNavigate }) {
               />
 
               {/* Dark overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/95 via-[#080808]/45 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/50 to-transparent" />
+
+              {/* Subtle bottom orange hairline accent on hover */}
+              <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FF7900] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 z-10" />
 
               {/* Logo overlay — center */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-30 group-hover:opacity-50 transition-opacity duration-300">
-                <KiwiMark className="w-16 h-16" color="#FF7900" />
+              <div className="absolute inset-0 flex items-center justify-center opacity-30 group-hover:opacity-55 transition-opacity duration-300">
+                <KiwiMark className="w-16 h-16 drop-shadow-[0_0_24px_rgba(255,121,0,0.35)]" color="#FF7900" />
               </div>
 
               {/* Content overlay — bottom */}
@@ -203,19 +206,19 @@ export default function PlatformView({ onNavigate }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#292929] rounded-[3px] overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#292929] border border-[#292929] rounded-[3px] overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
           {CAPABILITIES.map((cap, i) => {
             const Icon = cap.icon;
             return (
               <div
                 key={i}
-                className="p-8 sm:p-10 bg-[#101010] hover:bg-[#171717] transition-colors duration-300 group"
+                className="p-8 sm:p-10 bg-[#101010] hover:bg-[#161616] hover:shadow-[inset_0_1px_0_rgba(255,121,0,0.35)] transition-all duration-300 group"
               >
-                <div className="w-11 h-11 rounded-[2px] bg-[#FF7900]/10 border border-[#FF7900]/25 text-[#FF7900] flex items-center justify-center mb-6 group-hover:bg-[#FF7900]/20 transition-colors">
+                <div className="w-11 h-11 rounded-[2px] bg-[#FF7900]/10 border border-[#FF7900]/25 text-[#FF7900] flex items-center justify-center mb-6 group-hover:bg-[#FF7900]/20 group-hover:border-[#FF7900]/50 group-hover:shadow-[0_0_18px_rgba(255,121,0,0.18)] transition-all duration-300">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-bold text-white mb-3 tracking-tight">{cap.title}</h3>
-                <p className="text-[14px] text-white/50 leading-relaxed">{cap.desc}</p>
+                <h3 className="text-lg font-bold text-white mb-3 tracking-tight group-hover:text-[#FF9F43] transition-colors duration-300">{cap.title}</h3>
+                <p className="text-[14px] text-white/50 group-hover:text-white/65 leading-relaxed transition-colors duration-300">{cap.desc}</p>
               </div>
             );
           })}
@@ -293,14 +296,14 @@ export default function PlatformView({ onNavigate }) {
           <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={() => onNavigate('workbench')}
-              className="px-8 py-4 rounded-[2px] font-semibold text-[16px] bg-[#FF7900] text-black hover:bg-[#E66B00] transition-colors flex items-center gap-2"
+              className="group px-8 py-4 rounded-[2px] font-semibold text-[16px] bg-[#FF7900] text-black hover:bg-[#FF8C1A] shadow-[0_0_24px_rgba(255,121,0,0.28)] hover:shadow-[0_0_34px_rgba(255,121,0,0.45)] hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2"
             >
               <span>Open Developer Workbench</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </button>
             <button
               onClick={() => onNavigate('login')}
-              className="px-8 py-4 rounded-[2px] font-medium text-[16px] bg-white/[0.08] backdrop-blur-sm text-white border border-white/15 hover:bg-white/15 transition-colors"
+              className="px-8 py-4 rounded-[2px] font-medium text-[16px] bg-white/[0.08] backdrop-blur-md text-white border border-white/15 hover:bg-white/[0.14] hover:border-white/30 hover:-translate-y-0.5 transition-all duration-300"
             >
               Sign In
             </button>

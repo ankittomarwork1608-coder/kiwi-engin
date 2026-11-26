@@ -35,6 +35,11 @@
   --line: #292929;
 }
 
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   background-color: #080808;
@@ -44,12 +49,14 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: #080808;
@@ -57,9 +64,20 @@ body {
 ::-webkit-scrollbar-thumb {
   background: #292929;
   border-radius: 2px;
+  transition: background-color 0.2s ease;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3d3d3d;
+  background: #FF7900;
+}
+
+/* Crisp Focus States */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 1px solid rgba(255, 121, 0, 0.75);
+  outline-offset: 2px;
 }
 
 /* Rectangular Box Component Utility */

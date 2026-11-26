@@ -56,7 +56,7 @@ export default function AppHeader({
   };
 
   return (
-    <header className="bg-[#101010] border-b border-[#292929] sticky top-0 z-30 select-none">
+    <header className="bg-[#0e0e0e]/90 backdrop-blur-xl border-b border-[#292929] sticky top-0 z-30 select-none">
       <div className="h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 shrink-0">
           {/* Mobile Hamburger Button */}
@@ -110,7 +110,7 @@ export default function AppHeader({
             <input
               type="text"
               placeholder="Search (⌘K)..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-[2px] bg-[#171717] border border-[#292929] text-xs text-white placeholder-[#858585] focus:outline-none focus:border-[#FF7900]"
+              className="w-full pl-9 pr-3 py-1.5 rounded-[2px] bg-[#171717] border border-[#292929] text-xs text-white placeholder-[#858585] focus:outline-none focus:border-[#FF7900] focus:shadow-[0_0_0_1px_rgba(255,121,0,0.3)] transition-all duration-300"
             />
           </div>
 
