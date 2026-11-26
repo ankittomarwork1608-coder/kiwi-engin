@@ -139,7 +139,7 @@ export default function PlatformView({ onNavigate }) {
               onClick={() => onNavigate(item.link)}
               onMouseEnter={() => setHoveredShowcase(i)}
               onMouseLeave={() => setHoveredShowcase(null)}
-              className="group relative aspect-[4/5] rounded-[3px] overflow-hidden bg-[#101010] border border-[#292929] hover:border-[#FF7900]/40 transition-all duration-500 text-left"
+              className="group relative aspect-[16/10] rounded-none overflow-hidden bg-[#101010] border border-[#292929] hover:border-[#FF7900]/40 transition-all duration-300 text-left"
             >
               {/* Background image */}
               <img
@@ -151,25 +151,25 @@ export default function PlatformView({ onNavigate }) {
               />
 
               {/* Dark overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/95 via-[#080808]/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/95 via-[#080808]/45 to-transparent" />
 
-              {/* Logo overlay — center */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-30 group-hover:opacity-50 transition-opacity duration-500">
-                <KiwiMark className="w-16 h-16" color="#FF7900" />
+              {/* Logo overlay — upper center */}
+              <div className="absolute inset-0 pb-24 flex items-center justify-center opacity-25 group-hover:opacity-45 transition-opacity duration-300">
+                <KiwiMark className="w-12 h-12" color="#FF7900" />
               </div>
 
               {/* Content overlay — bottom */}
-              <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-7">
-                <span className="text-[11px] font-mono text-[#FF7900]/70 uppercase tracking-[0.15em] block mb-2">
+              <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
+                <span className="text-[11px] font-mono text-[#FF7900]/70 uppercase tracking-[0.15em] block mb-1.5">
                   {item.category}
                 </span>
                 <h3
-                  className="text-2xl sm:text-3xl text-white mb-3 tracking-tight"
+                  className="text-2xl sm:text-3xl text-white mb-2 tracking-tight"
                   style={{ fontFamily: "'Instrument Serif', Georgia, serif" }}
                 >
                   {item.client}
                 </h3>
-                <p className="text-[14px] text-white/55 leading-relaxed mb-4 line-clamp-2">
+                <p className="text-[13px] text-white/55 leading-relaxed mb-3 line-clamp-2">
                   {item.description}
                 </p>
 
@@ -178,7 +178,7 @@ export default function PlatformView({ onNavigate }) {
                   {item.stats.map((s, j) => (
                     <span
                       key={j}
-                      className="px-2.5 py-1 text-[10px] font-mono font-bold text-white/70 bg-white/8 backdrop-blur-sm border border-white/10 rounded-[2px] uppercase tracking-wider"
+                      className="px-2.5 py-1 text-[10px] font-mono font-bold text-white/70 bg-white/8 backdrop-blur-sm border border-white/10 rounded-none uppercase tracking-wider"
                     >
                       {s}
                     </span>
@@ -187,7 +187,7 @@ export default function PlatformView({ onNavigate }) {
               </div>
 
               {/* Hover arrow indicator */}
-              <div className="absolute top-5 right-5 w-8 h-8 rounded-[2px] bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="absolute top-4 right-4 w-8 h-8 rounded-none bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 <ArrowRight className="w-4 h-4 text-white" />
               </div>
             </button>
