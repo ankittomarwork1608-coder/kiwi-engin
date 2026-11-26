@@ -49,13 +49,13 @@ export default function AuthView({ onNavigate }) {
         const data = await res.json();
         if (data.user?.role) storageService.setActiveRole(data.user.role);
         showToast(`Welcome back, ${data.user?.name || email}!`, 'success');
-        if (onNavigate) onNavigate('platform');
+        if (onNavigate) onNavigate('workbench');
         return;
       }
     } catch {}
 
     showToast(`Welcome back! Logged in as ${email}`, 'success');
-    if (onNavigate) onNavigate('platform');
+    if (onNavigate) onNavigate('workbench');
   };
 
   const handleCreateAccount = async (e) => {
@@ -147,7 +147,7 @@ export default function AuthView({ onNavigate }) {
       <header className="w-full max-w-[1400px] mx-auto flex items-center justify-between relative z-20 pb-4">
         <button
           type="button"
-          onClick={() => onNavigate && onNavigate('platform')}
+          onClick={() => onNavigate && onNavigate('workbench')}
           className="inline-flex items-center gap-2.5 group text-left"
         >
           <KiwiMark className="w-6 h-5" color="#FF7900" />
@@ -161,7 +161,7 @@ export default function AuthView({ onNavigate }) {
 
         <button
           type="button"
-          onClick={() => onNavigate && onNavigate('platform')}
+          onClick={() => onNavigate && onNavigate('workbench')}
           className="px-4 py-2 rounded-[2px] bg-[#080808]/40 backdrop-blur-md hover:bg-[#080808]/70 border border-white/15 text-white font-mono text-xs tracking-wider uppercase flex items-center gap-2.5 transition-colors"
         >
           <span>HOME</span>
