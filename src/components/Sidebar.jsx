@@ -32,7 +32,6 @@ export default function Sidebar({
     { id: 'docs', label: 'Technical Docs', icon: BookOpen },
     { id: 'security', label: 'Security & Policies', icon: ShieldCheck, badge: 'SOC2' },
     { id: 'verify', label: 'Email Verification', icon: MailCheck, badge: 'PLUNK' },
-    { id: 'dashboard', label: 'Performance Dashboard', icon: BarChart3, badge: 'LIVE' },
     { id: 'settings', label: 'Settings', icon: Settings },
   ];
 

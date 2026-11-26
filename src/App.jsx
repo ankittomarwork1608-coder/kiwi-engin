@@ -3,7 +3,6 @@ import Footer from './components/Footer';
 import Sidebar from './components/Sidebar';
 import AppHeader from './components/AppHeader';
 import PlatformView from './components/views/PlatformView';
-import DashboardView from './components/views/DashboardView';
 import WorkbenchView from './components/views/WorkbenchView';
 import SecurityView from './components/views/SecurityView';
 import SettingsView from './components/views/SettingsView';
@@ -93,10 +92,6 @@ export default function App() {
                     initialSubTab={workbenchSubTab}
                     initialEndpoint={activePlaygroundEndpoint}
                   />
-                )}
-
-                {currentView === 'dashboard' && (
-                  <DashboardView onNavigate={handleNavigate} />
                 )}
 
                 {currentView === 'security' && <SecurityView />}
