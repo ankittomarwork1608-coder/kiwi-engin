@@ -110,7 +110,6 @@ export default function App() {
                   <span>Kiwi Engine v2.4 — Zero-Copy SIMD REST-to-GraphQL Compiler</span>
                 </div>
                 <div className="hidden sm:flex items-center gap-4">
-                  <span className="text-[#B0B0B0]">Security SLA 99.999%</span>
                   <span>SOC2 Type II Enforced</span>
                 </div>
               </footer>

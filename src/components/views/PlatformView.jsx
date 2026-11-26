@@ -30,7 +30,7 @@ const SHOWCASE = [
     description: 'Secure REST endpoint registry with automatic versioning, health monitoring, and one-click GraphQL conversion.',
     image: '/assets/kiwi-poster-bg.jpg',
     link: 'vault',
-    stats: ['99.999% uptime', 'Auto-versioning', 'Health checks'],
+    stats: ['Auto-versioning', 'Health checks'],
   },
 ];
 
@@ -39,7 +39,7 @@ const CAPABILITIES = [
   {
     icon: Zap,
     title: 'Zero-Overhead WASM Core',
-    desc: 'Compiled into pure WebAssembly and native edge targets. 18,450 req/s with 14MB resident memory.',
+    desc: 'Compiled into pure WebAssembly and native edge targets with minimal resident memory.',
   },
   {
     icon: Layers,

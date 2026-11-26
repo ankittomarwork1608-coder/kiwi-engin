@@ -432,7 +432,7 @@ export default function PlaygroundView() {
   const [rustServerOnline, setRustServerOnline] = useState(false);
   const [backendMeta, setBackendMeta] = useState(null);
   const [liveRustOutput, setLiveRustOutput] = useState(null);
-  const [compileLatency, setCompileLatency] = useState('0.82ms');
+  const [compileLatency, setCompileLatency] = useState('Ready');
 
   // Live Fetching States
   const [isFetchingLive, setIsFetchingLive] = useState(false);
@@ -568,7 +568,7 @@ export default function PlaygroundView() {
         enableAuth,
       });
       setLiveRustOutput(dynamic);
-      setCompileLatency('0.82ms (Client Dynamic Emulation)');
+      setCompileLatency('Client Dynamic Emulation');
       await new Promise((r) => setTimeout(r, 200));
     } finally {
       setIsCompiling(false);

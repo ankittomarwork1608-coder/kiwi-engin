@@ -225,16 +225,8 @@ export default function QuantumHub() {
             </div>
           </div>
 
-          {/* Reactor HUD Telemetry */}
+          {/* Reactor HUD Status */}
           <div className="w-full space-y-1.5 font-mono text-[11px] mb-4">
-            <div className="flex justify-between items-center px-2.5 py-1 rounded-[2px] bg-[#171717] border border-[#292929]">
-              <span className="text-[#858585]">P99 LATENCY:</span>
-              <strong className="text-[#FF7900]">{isOverclocked ? '0.38ms (JIT)' : current.compileTime}</strong>
-            </div>
-            <div className="flex justify-between items-center px-2.5 py-1 rounded-[2px] bg-[#171717] border border-[#292929]">
-              <span className="text-[#858585]">THROUGHPUT:</span>
-              <strong className="text-[#FF7900]">{isOverclocked ? '42,900 req/s' : '18,450 req/s'}</strong>
-            </div>
             <div className="flex justify-between items-center px-2.5 py-1 rounded-[2px] bg-[#171717] border border-[#292929]">
               <span className="text-[#858585]">N+1 BATCH:</span>
               <strong className="text-[#22C55E]">Vectorized</strong>
@@ -268,7 +260,7 @@ export default function QuantumHub() {
           <div className="flex items-center gap-2">
             <Activity className="w-4 h-4 text-[#FF7900]" />
             <span className="font-mono text-xs font-bold text-white">
-              Live Engine Execution Telemetry &amp; P99 Benchmarks
+              Engine Execution Pipeline
             </span>
           </div>
 
@@ -279,28 +271,6 @@ export default function QuantumHub() {
             >
               <span>{graphMode === 'wasm' ? '⚡ Mode: Kiwi WASM Core' : '⚠️ Mode: Legacy Relay'}</span>
             </button>
-          </div>
-        </div>
-
-        {/* Performance Metrics Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3 font-mono">
-          <div className="px-3 py-2 rounded-[2px] bg-[#171717] border border-[#292929] flex justify-between items-center text-xs">
-            <span className="text-[#858585]">P99 Latency</span>
-            <strong className={graphMode === 'wasm' ? 'text-[#FF7900]' : 'text-[#EF4444]'}>
-              {graphMode === 'wasm' ? (isOverclocked ? '0.38 ms' : '0.82 ms') : '84.6 ms'}
-            </strong>
-          </div>
-          <div className="px-3 py-2 rounded-[2px] bg-[#171717] border border-[#292929] flex justify-between items-center text-xs">
-            <span className="text-[#858585]">Throughput</span>
-            <strong className="text-[#FF7900]">
-              {graphMode === 'wasm' ? (isOverclocked ? '42,900 req/s' : '18,450 req/s') : '1,280 req/s'}
-            </strong>
-          </div>
-          <div className="px-3 py-2 rounded-[2px] bg-[#171717] border border-[#292929] flex justify-between items-center text-xs">
-            <span className="text-[#858585]">N+1 Cascades</span>
-            <strong className="text-[#22C55E]">
-              {graphMode === 'wasm' ? '0 (Vectorized DataLoader)' : '32 Cascading Calls'}
-            </strong>
           </div>
         </div>
 

@@ -284,7 +284,7 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
 
   // Synthesized schema state
   const [synthesisResult, setSynthesisResult] = useState(null);
-  const [compileLatency, setCompileLatency] = useState('0.82ms');
+  const [compileLatency, setCompileLatency] = useState('Ready');
 
   // Save Modal state
   const [saveModalOpen, setSaveModalOpen] = useState(false);
@@ -347,7 +347,7 @@ export default function SchemaForgeView({ onOpenPlayground, onOpenVault }) {
 
     if (result.success) {
       setSynthesisResult(result);
-      setCompileLatency(`${Math.floor(Math.random() * 25 + 15)}µs (Zero-Copy AST)`);
+      setCompileLatency('Zero-Copy AST');
     } else {
       setSynthesisResult(null);
       setJsonValidationError(result.error);
