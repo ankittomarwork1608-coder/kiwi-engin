@@ -114,12 +114,6 @@ export default function AppHeader({
             />
           </div>
 
-          {/* Environment Badge */}
-          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[#171717] border border-[#292929] text-xs font-mono">
-            <span className="w-2 h-2 rounded-[1px] bg-[#22C55E]" />
-            <span className="text-[#B0B0B0]">Live Core :8080</span>
-          </div>
-
           {/* SIMD Status */}
           <div className="hidden 2xl:flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[#202020] border border-[#292929] text-xs font-mono text-[#FF9F43]">
             <Zap className="w-3.5 h-3.5 text-[#FF7900]" />
