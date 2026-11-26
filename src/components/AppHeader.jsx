@@ -27,7 +27,6 @@ export default function AppHeader({
     { id: 'architecture', label: 'Architecture', icon: Cpu },
     { id: 'functions', label: 'Functions', icon: FileCode },
     { id: 'docs', label: 'Docs', icon: BookOpen },
-    { id: 'security', label: 'Security', icon: ShieldCheck },
   ];
 
   const getBreadcrumbTitle = () => {

@@ -30,7 +30,6 @@ export default function Sidebar({
     { id: 'architecture', label: 'Compiler Architecture', icon: Cpu },
     { id: 'functions', label: 'Functions & SDKs', icon: FileCode },
     { id: 'docs', label: 'Technical Docs', icon: BookOpen },
-    { id: 'security', label: 'Security & Policies', icon: ShieldCheck, badge: 'SOC2' },
     { id: 'settings', label: 'Settings', icon: Settings },
   ];
 

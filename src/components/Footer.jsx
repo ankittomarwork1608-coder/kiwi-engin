@@ -45,7 +45,6 @@ export default function Footer({ onNavigate }) {
             <div>
               <span className="text-[11px] font-mono text-white/25 uppercase tracking-[0.15em] block mb-4">Company</span>
               <div className="space-y-2.5">
-                <button onClick={() => onNavigate('security')} className="block text-[13px] text-white/40 hover:text-white transition-colors">Security</button>
                 <button onClick={() => onNavigate('login')} className="block text-[13px] text-white/40 hover:text-white transition-colors">Sign In</button>
               </div>
             </div>

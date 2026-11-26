@@ -4,7 +4,6 @@ import Sidebar from './components/Sidebar';
 import AppHeader from './components/AppHeader';
 import PlatformView from './components/views/PlatformView';
 import WorkbenchView from './components/views/WorkbenchView';
-import SecurityView from './components/views/SecurityView';
 import SettingsView from './components/views/SettingsView';
 import AuthView from './components/views/AuthView';
 import ArchitectureView from './components/views/ArchitectureView';
@@ -92,8 +91,6 @@ export default function App() {
                     initialEndpoint={activePlaygroundEndpoint}
                   />
                 )}
-
-                {currentView === 'security' && <SecurityView />}
 
                 {currentView === 'architecture' && <ArchitectureView />}
                 {currentView === 'functions' && <FunctionsView />}
